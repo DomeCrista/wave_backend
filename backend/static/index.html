@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182526">
+  <title>Wave | Archivio telemetria</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Wave, archivio telemetria">
+      <span class="brand-mark">W</span>
+      <span>WAVE <small>TELEMETRIA</small></span>
+    </a>
+    <nav class="view-tabs" role="tablist" aria-label="Vista telemetria">
+      <button class="view-tab is-active" id="live-tab" type="button" role="tab" aria-selected="true">Live</button>
+      <button class="view-tab" id="archive-tab" type="button" role="tab" aria-selected="false">Archivio</button>
+    </nav>
+    <div class="topbar-status"><span class="status-dot"></span><span id="backend-status">Connessione al backend</span></div>
+    <button class="icon-button refresh-button" id="refresh-button" type="button" title="Aggiorna archivio" aria-label="Aggiorna archivio">
+      <span aria-hidden="true">↻</span><span class="refresh-label">Aggiorna</span>
+    </button>
+  </header>
+
+  <div class="workspace">
+    <aside class="archive" aria-label="Archivio trip">
+      <div class="archive-heading">
+        <p class="eyebrow">REGISTRAZIONI</p>
+        <h1>Archivio trip</h1>
+      </div>
+      <label class="field-label" for="device-select">Dispositivo</label>
+      <select id="device-select" class="select-control" aria-label="Seleziona dispositivo">
+        <option value="">Caricamento...</option>
+      </select>
+      <div class="trip-list-heading"><span>TRIP</span><span id="trip-count">0</span></div>
+      <div id="trip-list" class="trip-list" aria-live="polite"></div>
+      <p class="archive-footnote">Il Boot ID identifica il viaggio; l'ESP ne genera uno nuovo a ogni avvio.</p>
+    </aside>
+
+    <main class="main-content">
+      <section id="live-banner" class="live-banner" aria-label="Stato telemetria live" hidden>
+        <div class="live-state-wrap">
+          <span id="live-indicator" class="live-indicator"></span>
+          <div><strong id="live-status">In attesa dati ESP</strong><span id="live-age" class="live-age">Nessun publish ricevuto</span></div>
+        </div>
+        <div class="live-trip-meta" id="live-trip-meta">Trip — · SEQ —</div>
+        <label class="live-device-control" for="live-device-select"><span>DISPOSITIVO</span>
+          <select id="live-device-select" class="select-control" aria-label="Seleziona dispositivo live">
+            <option value="">Caricamento...</option>
+          </select>
+        </label>
+      </section>
+
+      <section id="archive-header" class="trip-header" aria-labelledby="trip-title">
+        <div>
+          <p class="eyebrow" id="trip-kicker">SELEZIONA UNA REGISTRAZIONE</p>
+          <h2 id="trip-title">Telemetria</h2>
+          <p class="trip-subtitle" id="trip-subtitle">In attesa dei dati del backend</p>
+        </div>
+        <div class="trip-identity" id="trip-identity"></div>
+      </section>
+
+      <section id="archive-replay" class="replay" aria-label="Riproduzione del trip">
+        <div class="replay-controls">
+          <button class="transport-button" id="previous-button" type="button" title="Publish precedente" aria-label="Publish precedente">|◀</button>
+          <button class="play-button" id="play-button" type="button" title="Riproduci" aria-label="Riproduci"><span aria-hidden="true">▶</span><span id="play-label">Riproduci</span></button>
+          <button class="transport-button" id="next-button" type="button" title="Publish successivo" aria-label="Publish successivo">▶|</button>
+        </div>
+        <div class="timeline">
+          <div class="timeline-meta"><span id="sequence-label">PUBLISH — / —</span><time id="publish-time">--:--:--</time></div>
+          <input id="publish-slider" type="range" min="0" max="0" value="0" aria-label="Seleziona publish del trip" disabled>
+          <div class="timeline-scale"><span id="first-sequence">SEQ —</span><span id="last-sequence">SEQ —</span></div>
+        </div>
+        <button class="step-button" id="step-back-button" type="button" title="Indietro di 10 publish" aria-label="Indietro di 10 publish">−10</button>
+        <button class="step-button" id="step-forward-button" type="button" title="Avanti di 10 publish" aria-label="Avanti di 10 publish">+10</button>
+      </section>
+
+      <div id="replay-options" class="replay-options">
+        <label for="replay-speed">Velocità replay
+          <select id="replay-speed" class="select-control">
+            <option value="0.25">0,25×</option><option value="0.5">0,5×</option>
+            <option value="1" selected>1×</option><option value="2">2×</option>
+            <option value="4">4×</option><option value="8">8×</option>
+          </select>
+        </label>
+        <span id="replay-timing">Tempo UTC/ESP se disponibile; altrimenti ordine dei publish.</span>
+      </div>
+
+      <section class="overview" aria-label="Riepilogo publish">
+        <div class="overview-item overview-speed"><span>VELOCIT&Agrave;</span><strong id="summary-speed">—</strong><small>km/h</small><span id="summary-speed-quality" class="quality-badge is-missing">non osservato</span><span id="summary-speed-age" class="measurement-age">Età CAN non disponibile</span></div>
+        <div class="overview-item"><span>REGIME MOTORE</span><strong id="summary-rpm">—</strong><small>giri/min</small><span id="summary-rpm-quality" class="quality-badge is-missing">non osservato</span><span id="summary-rpm-age" class="measurement-age">Età CAN non disponibile</span></div>
+        <div class="overview-item"><span>MARCIA</span><strong id="summary-gear">—</strong><small>DBC</small><span id="summary-gear-quality" class="quality-badge is-missing">non osservato</span><span id="summary-gear-age" class="measurement-age">Età CAN non disponibile</span></div>
+        <div class="overview-item"><span>TEMPERATURA ESTERNA</span><strong id="summary-temp">—</strong><small>&deg;C</small><span id="summary-temp-quality" class="quality-badge is-missing">non osservato</span><span id="summary-temp-age" class="measurement-age">Età CAN non disponibile</span></div>
+        <div class="overview-item overview-position"><span>POSIZIONE</span><strong id="summary-position">—</strong><small>GPS</small>
+          <div id="summary-gps-indicator" class="rssi-indicator is-muted" role="img" aria-label="GPS: nessun dato">
+            <div class="rssi-bars" aria-hidden="true"><i id="gps-bar-1"></i><i id="gps-bar-2"></i><i id="gps-bar-3"></i><i id="gps-bar-4"></i><i id="gps-bar-5"></i></div>
+            <span id="summary-gps-strength">Nessun dato GPS</span>
+          </div>
+          <span id="summary-gps-detail" class="measurement-age"></span>
+          <details id="summary-gps-guide" class="rssi-guide"><summary>Come leggere il GPS</summary><p>Tacche dei satelliti usati nel fix: 3 → 1; 4–5 → 2; 6–7 → 3; 8–11 → 4; 12 o più → 5. Senza fix le tacche sono vuote.</p><p>Indicano satelliti usati, non potenza radio o precisione in metri. HDOP descrive la geometria: valori più bassi sono migliori. Grigio: ultimo dato ricevuto, ESP non in linea.</p></details>
+        </div>
+        <div class="overview-item"><span>POTENZA RICEVUTA · RSSI</span><strong id="summary-rssi">—</strong><small>dBm</small>
+          <div id="summary-rssi-indicator" class="rssi-indicator is-muted" role="img" aria-label="Potenza ricevuta: nessuna misura">
+            <div class="rssi-bars" aria-hidden="true"><i id="rssi-bar-1"></i><i id="rssi-bar-2"></i><i id="rssi-bar-3"></i><i id="rssi-bar-4"></i><i id="rssi-bar-5"></i></div>
+            <span id="summary-rssi-strength">Nessuna misura</span>
+          </div>
+          <details id="summary-rssi-guide" class="rssi-guide"><summary>Come leggere il segnale</summary><p id="summary-rssi-ranges">La scala richiede la tecnologia osservata.</p><p>Tacche indicative della potenza RSSI. Non garantiscono stabilità o velocità della connessione.</p></details>
+          <span id="summary-rssi-quality" class="quality-badge is-missing">in attesa</span><span id="summary-rssi-age" class="measurement-age">Nessuna osservazione</span><span id="summary-rssi-attempt" class="measurement-age"></span></div>
+        <div class="overview-item"><span>TECNOLOGIA MOBILE</span><strong id="summary-technology">—</strong><small>rete osservata</small><span id="summary-technology-quality" class="quality-badge is-missing">in attesa</span><span id="summary-technology-age" class="measurement-age">Nessuna osservazione</span><span id="summary-technology-attempt" class="measurement-age"></span></div>
+      </section>
+
+      <section class="support-section" aria-labelledby="radio-title">
+        <div class="section-title"><span class="section-index">RETE</span><h2 id="radio-title">Segnale e connessione</h2></div>
+        <button id="radio-toggle" class="step-button" type="button" aria-expanded="false" aria-controls="radio-content">Mostra segnale</button>
+        <div id="radio-content" hidden>
+          <div class="radio-controls">
+            <label>Da uptime (ms)<input id="radio-from" type="text" inputmode="numeric" class="select-control" value="0"></label>
+            <label>A uptime (ms)<input id="radio-to" type="text" inputmode="numeric" class="select-control" value="0"></label>
+            <button id="radio-apply" class="step-button" type="button">Carica intervallo</button>
+            <button id="radio-follow" class="step-button" type="button">Segui publish (60 s)</button>
+          </div>
+          <p id="radio-status" role="status"></p>
+          <p id="radio-current"></p><p id="radio-registration"></p><p id="radio-loss"></p>
+          <p>RSSI indicativo: Debole CSQ 0-9, Medio 10-19, Forte 20-31. Classi locali, non percentuali o soglie LTE universali. RSRP e SINR non disponibili. Un segnale debole non dimostra la causa di una disconnessione.</p>
+          <div id="radio-chart" class="radio-chart" role="img" aria-label="RSSI in dBm e ultime perdite osservate, senza interpolazione"></div>
+          <p id="radio-caption"></p>
+          <div class="table-wrap"><table class="raw-table"><thead><tr><th>Uptime diagnostico (s)</th><th>RSSI / CSQ</th><th>Qualita e eta</th><th>BER</th></tr></thead><tbody id="radio-rows"></tbody></table></div>
+          <button id="radio-next" class="step-button" type="button" disabled>Pagina segnale successiva</button>
+        </div>
+      </section>
+
+
+      <section class="data-toolbar" aria-label="Filtri segnali">
+        <div class="section-title"><span class="section-index">01</span><h2>Dati del publish</h2><span id="visible-count" class="count-label">0 segnali</span></div>
+        <div class="data-filters">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="signal-search" type="search" placeholder="Cerca segnale, ID o famiglia" aria-label="Cerca segnale, ID o famiglia"></label>
+          <label class="toggle-control"><input id="show-missing" type="checkbox"><span class="toggle-track"></span><span>Mostra anche i non ricevuti</span></label>
+        </div>
+      </section>
+      <div id="signal-groups" class="signal-groups" aria-live="polite"></div>
+
+      <section class="support-section" aria-labelledby="gps-title">
+        <div class="section-title"><span class="section-index">02</span><h2 id="gps-title">Posizione e GNSS</h2><span class="count-label">DATI RICEVUTI</span></div>
+        <div class="trip-map-wrap">
+          <div id="trip-map" class="trip-map" role="img" aria-label="Mappa del percorso GPS"></div>
+          <div id="map-empty" class="map-empty">Il trip non contiene coordinate GPS valide.</div>
+        </div>
+        <p id="track-window" class="map-status"></p>
+        <p id="map-status" class="map-status" role="status"></p>
+        <div id="gps-panel" class="support-grid empty-panel">Nessun dato GPS nel publish selezionato</div>
+      </section>
+
+      <section class="support-section" aria-labelledby="health-title">
+        <div class="section-title"><span class="section-index">03</span><h2 id="health-title">Diagnostica</h2><span class="count-label">CAN · RETE · FIRMWARE</span></div>
+        <div id="health-panel" class="health-grid"></div>
+      </section>
+
+      <section class="support-section raw-section" aria-labelledby="raw-title">
+        <div class="section-title"><span class="section-index">04</span><h2 id="raw-title">Frame CAN ricevuti</h2><span id="raw-count" class="count-label">0 frame</span></div>
+        <div class="table-wrap"><table class="raw-table"><thead><tr><th>CAN ID</th><th>Stato</th><th>Dati</th><th>Et&agrave;</th></tr></thead><tbody id="raw-frames"></tbody></table></div>
+      </section>
+      <footer class="page-footer"><span id="dbc-version">DBC —</span><span id="firmware-version">Firmware —</span><span id="record-received">Ricezione —</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

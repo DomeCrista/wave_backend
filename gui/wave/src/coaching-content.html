@@ -1,0 +1,80 @@
+<div id="co-page-bar" class="live-section-nav"></div>
+<p id="co-message" class="notif-message is-error" role="status" hidden></p>
+<div id="co-layout" class="layout-grid">
+  <section id="co-hero" class="m-card layout-card co-hero" aria-labelledby="co-hero-title">
+    <div id="co-hero-pet" class="co-pet co-pet--lg" role="img" aria-label="Il tuo coach"></div>
+    <div class="co-hero__text">
+      <h2 id="co-hero-title" class="m-card__title">Il tuo coach</h2>
+      <p id="co-hero-bubble" class="co-bubble" role="status"><span class="skeleton-line skeleton-line--lg" aria-hidden="true"></span><span class="skeleton-line skeleton-line--md" aria-hidden="true"></span></p>
+      <p id="co-hero-goal" class="co-goal" hidden></p>
+      <button id="co-hero-ask" class="m-btn" type="button"><i class="fa-solid fa-robot" aria-hidden="true"></i> Chiedi al coach</button>
+    </div>
+  </section>
+  <section id="co-filters" class="m-card layout-card costs-filters" aria-labelledby="co-filters-title">
+    <header class="m-card__header"><div><h3 id="co-filters-title" class="m-card__title"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Periodo</h3>
+      <p id="co-updated" class="m-card__subtitle" role="status"></p></div>
+      <button id="co-refresh" class="m-btn m-btn--ghost" type="button"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Aggiorna</button></header>
+    <div id="co-presets" class="costs-presets" role="group" aria-label="Periodo"></div>
+    <p class="subtle co-note">Ogni viaggio è confrontato con la mediana dei tuoi 10 viaggi precedenti: mai con un ideale, solo con te stesso.</p>
+  </section>
+  <article id="co-kpi-trips" class="stat-card trip-kpi" aria-label="Viaggi analizzati"><div class="trip-kpi__body"></div></article>
+  <article id="co-kpi-line" class="stat-card trip-kpi" aria-label="Viaggi in linea col solito"><div class="trip-kpi__body"></div></article>
+  <article id="co-kpi-streak" class="stat-card trip-kpi" aria-label="Viaggi di fila senza correzioni"><div class="trip-kpi__body"></div></article>
+  <article id="co-kpi-improving" class="stat-card trip-kpi" aria-label="Abitudini in miglioramento"><div class="trip-kpi__body"></div></article>
+  <article id="co-kpi-worsening" class="stat-card trip-kpi" aria-label="Abitudini in peggioramento"><div class="trip-kpi__body"></div></article>
+  <article id="co-kpi-focus" class="stat-card trip-kpi" aria-label="Su cosa lavorare"><div class="trip-kpi__body"></div></article>
+  <section id="co-chart-habits" class="m-card layout-card chart-panel" aria-labelledby="co-habits-title">
+    <header class="m-card__header"><div><h3 id="co-habits-title" class="m-card__title"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Abitudini, viaggio per viaggio</h3>
+      <p class="m-card__subtitle">Quanti viaggi da correggere, in linea o migliori del solito</p></div></header>
+    <div class="coach-chart"><canvas id="co-habits-canvas" role="img" aria-label="Per ogni abitudine, quanti viaggi sono migliori, in linea o peggiori del solito"></canvas></div>
+    <p class="empty-state co-empty" hidden>Servono almeno 4 viaggi di almeno 3 km nel periodo.</p>
+  </section>
+  <section id="co-chart-trend" class="m-card layout-card chart-panel" aria-labelledby="co-trend-title">
+    <header class="m-card__header"><div><h3 id="co-trend-title" class="m-card__title"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Andamento di un'abitudine</h3>
+      <p class="m-card__subtitle">Il valore di ogni viaggio e il tuo solito del momento</p></div>
+      <select id="co-habit-select" class="form-select co-select" aria-label="Abitudine"></select></header>
+    <div class="coach-chart"><canvas id="co-trend-canvas" role="img" aria-label="Valore dell'abitudine scelta in ogni viaggio, con il tuo solito"></canvas></div>
+    <p class="empty-state co-empty" hidden>Servono almeno 4 viaggi di almeno 3 km nel periodo.</p>
+  </section>
+  <section id="co-chart-timeline" class="m-card layout-card chart-panel" aria-labelledby="co-timeline-title">
+    <header class="m-card__header"><div><h3 id="co-timeline-title" class="m-card__title"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Settimana per settimana</h3>
+      <p class="m-card__subtitle">Viaggi in linea e viaggi con qualcosa da correggere</p></div></header>
+    <div class="coach-chart"><canvas id="co-timeline-canvas" role="img" aria-label="Viaggi in linea e da correggere per settimana"></canvas></div>
+    <p class="empty-state co-empty" hidden>Nessun viaggio nel periodo.</p>
+  </section>
+  <section id="co-chart-outcome" class="m-card layout-card chart-panel" aria-labelledby="co-outcome-title">
+    <header class="m-card__header"><div><h3 id="co-outcome-title" class="m-card__title"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i> Come sono andati i viaggi</h3>
+      <p class="m-card__subtitle">In linea, da correggere e non ancora confrontabili</p></div></header>
+    <div class="coach-chart"><canvas id="co-outcome-canvas" role="img" aria-label="Quota di viaggi in linea, da correggere e non confrontabili"></canvas></div>
+    <p class="empty-state co-empty" hidden>Nessun viaggio nel periodo.</p>
+  </section>
+  <section id="co-work" class="m-card layout-card ai-panel" aria-labelledby="co-work-title">
+    <div class="m-card__header panel-heading"><h2 id="co-work-title"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Su cosa lavorare</h2></div>
+    <ul id="co-work-list" data-skeleton-rows="2" class="co-habits" aria-label="Abitudini da correggere"></ul>
+    <p id="co-work-empty" class="empty-state" hidden>Nessuna abitudine peggiore del tuo solito nel periodo.</p>
+  </section>
+  <section id="co-strengths" class="m-card layout-card ai-panel" aria-labelledby="co-strengths-title">
+    <div class="m-card__header panel-heading"><h2 id="co-strengths-title"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> I tuoi punti di forza</h2></div>
+    <ul id="co-strengths-list" data-skeleton-rows="2" class="co-habits" aria-label="Punti di forza"></ul>
+    <p id="co-strengths-empty" class="empty-state" hidden>Nessuna abitudine migliore del tuo solito nel periodo.</p>
+  </section>
+  <section id="co-trips" class="m-card layout-card ai-panel" aria-labelledby="co-trips-title">
+    <div class="m-card__header panel-heading"><h2 id="co-trips-title"><i class="fa-solid fa-road" aria-hidden="true"></i> Ultimi viaggi</h2></div>
+    <ul id="co-trips-list" data-skeleton-rows="4" class="ai-recent" aria-label="Ultimi viaggi giudicati"></ul>
+    <p id="co-trips-empty" class="empty-state" hidden>Nessun viaggio nel periodo.</p>
+  </section>
+</div>
+<button id="co-pet-fab" class="co-pet co-fab" type="button" aria-expanded="false" aria-controls="co-chat" aria-label="Apri il coach"></button>
+<section id="co-chat" class="co-chat" role="dialog" aria-modal="false" aria-labelledby="co-chat-title" hidden>
+  <header class="co-chat__head">
+    <div id="co-chat-pet" class="co-pet co-pet--sm" aria-hidden="true"></div>
+    <div><h2 id="co-chat-title">Chiedi al coach</h2><p class="subtle">Risponde con i tuoi dati</p></div>
+    <button id="co-chat-close" class="m-btn m-btn--ghost" type="button" aria-label="Chiudi"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  </header>
+  <ol id="co-chat-log" class="co-chat__log" aria-live="polite"></ol>
+  <div id="co-chat-chips" class="co-chat__chips" role="group" aria-label="Domande suggerite"></div>
+  <form id="co-chat-form" class="co-chat__form" autocomplete="off">
+    <input id="co-chat-input" class="form-control" type="text" maxlength="300" enterkeyhint="send" placeholder="Es. Su cosa devo lavorare?" aria-label="Domanda al coach">
+    <button id="co-chat-send" class="m-btn" type="submit" aria-label="Invia"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+  </form>
+</section>

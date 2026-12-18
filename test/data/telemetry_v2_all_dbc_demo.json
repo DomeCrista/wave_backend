@@ -1,0 +1,3097 @@
+{
+  "schema_version": 2,
+  "device_id": "esp32s3_telem_001",
+  "boot_id": "72623859790382856",
+  "sequence_number": 44,
+  "uptime_ms": "123456",
+  "firmware_version": "0.1.0-dev",
+  "dbc_sha256": "d281a17885237dc11f2e1cb63a7a0c84b2567f9efe37a0efd4170adb72e59755",
+  "measurements": [
+    {
+      "signal_id": "SIGNAL_ID_ENGINE_RPM",
+      "value": 2500.0,
+      "quality": "QUALITY_VALID",
+      "source": "SOURCE_DBC",
+      "age_ms": 100
+    },
+    {
+      "signal_id": "SIGNAL_ID_VEHICLE_SPEED_KMH",
+      "value": 88.5,
+      "quality": "QUALITY_VALID",
+      "source": "SOURCE_DBC",
+      "age_ms": 200
+    },
+    {
+      "signal_id": "SIGNAL_ID_THROTTLE_POSITION_PCT",
+      "value": 31.25,
+      "quality": "QUALITY_STALE",
+      "source": "SOURCE_DBC",
+      "age_ms": 2500
+    },
+    {
+      "signal_id": "SIGNAL_ID_GEAR_POSITION",
+      "value": 4.0,
+      "age_ms": 4294967295
+    },
+    {
+      "signal_id": "SIGNAL_ID_ACCELERATOR_PEDAL_PCT",
+      "value": 52.0,
+      "quality": "QUALITY_OUT_OF_RANGE",
+      "source": "SOURCE_OBD",
+      "age_ms": 50
+    }
+  ],
+  "gps": {
+    "latitude": 45.5,
+    "longitude": 9.25,
+    "sats_total": 8,
+    "fix_mode": 2,
+    "fix_valid": true
+  },
+  "can_health": {
+    "frames_received": "1000",
+    "read_errors": "2",
+    "queue_high_watermark": 7
+  },
+  "network_health": {
+    "state": "NETWORK_STATE_PUBLISH",
+    "action_attempts": 20,
+    "action_failures": 3,
+    "publish_attempts": 10,
+    "publish_failures": 1,
+    "last_publish_uptime_ms": "120000",
+    "last_publish_latency_ms": 45
+  },
+  "dbc_measurements": [
+    {
+      "signal_name": "ADC2_Req_Status",
+      "unit": "-",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 114
+    },
+    {
+      "signal_name": "ADC2_Seed_Byte3",
+      "unit": "-",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 114
+    },
+    {
+      "signal_name": "ADC2_Seed_Byte2",
+      "unit": "-",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 114
+    },
+    {
+      "signal_name": "ADC2_Seed_Byte1",
+      "unit": "-",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 114
+    },
+    {
+      "signal_name": "ADC2_Seed_Byte0",
+      "unit": "-",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 114
+    },
+    {
+      "signal_name": "P__Elec_Int_Cntrl_Word",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 146
+    },
+    {
+      "signal_name": "ADC2_Key_Status",
+      "unit": "-",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 168
+    },
+    {
+      "signal_name": "ADC2_Key_Byte3",
+      "unit": "-",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 168
+    },
+    {
+      "signal_name": "ADC2_Key_Byte2",
+      "unit": "-",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 168
+    },
+    {
+      "signal_name": "ADC2_Key_Byte1",
+      "unit": "-",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 168
+    },
+    {
+      "signal_name": "ADC2_Key_Byte0",
+      "unit": "-",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 168
+    },
+    {
+      "signal_name": "P076_System",
+      "unit": "-",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 264
+    },
+    {
+      "signal_name": "P077_Day",
+      "unit": "-",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 264
+    },
+    {
+      "signal_name": "P078_Month",
+      "unit": "-",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 264
+    },
+    {
+      "signal_name": "P079_Year",
+      "unit": "-",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 264
+    },
+    {
+      "signal_name": "P080_Application",
+      "unit": "-",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 264
+    },
+    {
+      "signal_name": "P081_Version",
+      "unit": "-",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 264
+    },
+    {
+      "signal_name": "P082_Edition",
+      "unit": "-",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 264
+    },
+    {
+      "signal_name": "P083_Calibration",
+      "unit": "-",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 264
+    },
+    {
+      "signal_name": "COUNTER",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 461
+    },
+    {
+      "signal_name": "CHECKSUM",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 461
+    },
+    {
+      "signal_name": "UNCLEAR",
+      "value": 511.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 461
+    },
+    {
+      "signal_name": "ESP_STATUS",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 461
+    },
+    {
+      "signal_name": "ESP_STATUS_INV",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 461
+    },
+    {
+      "signal_name": "Reserved_3",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 488
+    },
+    {
+      "signal_name": "P413_Com_stRstrtStSpPrgs",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 488
+    },
+    {
+      "signal_name": "P426_Com_ctRstrtStSp",
+      "value": 1638375.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 488
+    },
+    {
+      "signal_name": "P000_Com_nEng",
+      "unit": "1/min",
+      "value": 4095.875,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 520
+    },
+    {
+      "signal_name": "P003_Com_trqActOut",
+      "unit": "Nm",
+      "value": 232.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 520
+    },
+    {
+      "signal_name": "P002_Com_rAPP",
+      "unit": "%",
+      "value": 50.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 520
+    },
+    {
+      "signal_name": "P027_ACCtl_stLogicOut",
+      "unit": "-",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 520
+    },
+    {
+      "signal_name": "P014_Brk_stRed",
+      "unit": "-",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 520
+    },
+    {
+      "signal_name": "P037_VehV_stXVV",
+      "unit": "-",
+      "value": 1.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 520
+    },
+    {
+      "signal_name": "P153_Com_bTrqInacc",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 520
+    },
+    {
+      "signal_name": "P042_Inm_bCanMon",
+      "unit": "-",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 520
+    },
+    {
+      "signal_name": "P127_EGT_st_Bit30",
+      "unit": "-",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 520
+    },
+    {
+      "signal_name": "P198_ActMod_trqClthTraIntv",
+      "unit": "Nm",
+      "value": 155.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 520
+    },
+    {
+      "signal_name": "P320_EasyMvTrqInfo",
+      "unit": "Nm",
+      "value": 232.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 552
+    },
+    {
+      "signal_name": "P411_Com_stTrqAvlStSp",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 552
+    },
+    {
+      "signal_name": "P410_Com_stEngTrqStSp",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 552
+    },
+    {
+      "signal_name": "P321_StatusOfEasyMvTrq",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 552
+    },
+    {
+      "signal_name": "P334_ACCPed_Position",
+      "unit": "%",
+      "value": 50.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 552
+    },
+    {
+      "signal_name": "P336_Com_xDyn5CMMChkSum",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 552
+    },
+    {
+      "signal_name": "P335_Com_ctDyn5CMMCntr",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 552
+    },
+    {
+      "signal_name": "P388_Com_rClthPedPos",
+      "value": 50.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 552
+    },
+    {
+      "signal_name": "MDD_DESIRED_DECELERATION",
+      "unit": "m/s2",
+      "value": -4.325,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 694
+    },
+    {
+      "signal_name": "POTENTIAL_WHEEL_TORQUE_REQUEST",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 694
+    },
+    {
+      "signal_name": "MIN_TIME_FOR_DESIRED_GEAR",
+      "unit": "s",
+      "value": 3.1,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 694
+    },
+    {
+      "signal_name": "GMP_POTENTIAL_WHEEL_TORQUE",
+      "unit": "N.m",
+      "value": 3500.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 694
+    },
+    {
+      "signal_name": "ACC_STATUS",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 694
+    },
+    {
+      "signal_name": "GMP_WHEEL_TORQUE",
+      "unit": "N.m",
+      "value": 3500.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 694
+    },
+    {
+      "signal_name": "WHEEL_TORQUE_REQUEST",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 694
+    },
+    {
+      "signal_name": "AUTO_BRAKING_STATUS",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 694
+    },
+    {
+      "signal_name": "MDD_DECEL_TYPE",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 694
+    },
+    {
+      "signal_name": "MDD_DECEL_CONTROL_REQ",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 694
+    },
+    {
+      "signal_name": "GEAR_TYPE",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 694
+    },
+    {
+      "signal_name": "PREFILL_REQUEST",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 694
+    },
+    {
+      "signal_name": "DYN_ACC_CHECKSUM",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 694
+    },
+    {
+      "signal_name": "DYN_ACC_PROCESS_COUNTER",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 694
+    },
+    {
+      "signal_name": "AUTO_BRAKING_PRESSURE",
+      "unit": "bar",
+      "value": 25.3,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 717
+    },
+    {
+      "signal_name": "VITESSE_LACET",
+      "unit": "Degr\u00e9/s",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 717
+    },
+    {
+      "signal_name": "ACC_RELATED",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 728
+    },
+    {
+      "signal_name": "ESP_STATUS_RELATED",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 728
+    },
+    {
+      "signal_name": "ESP_STATUS_RELATED_INV",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 728
+    },
+    {
+      "signal_name": "ACC_ACTIVATION_RELATED",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 728
+    },
+    {
+      "signal_name": "COUNTER",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 757
+    },
+    {
+      "signal_name": "CHECKSUM",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 757
+    },
+    {
+      "signal_name": "DRIVER_TORQUE",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 757
+    },
+    {
+      "signal_name": "ANGLE",
+      "unit": "degrees",
+      "value": -0.05,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 757
+    },
+    {
+      "signal_name": "RATE",
+      "value": 2047.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 757
+    },
+    {
+      "signal_name": "NEW_SIGNAL_1",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 757
+    },
+    {
+      "signal_name": "TARGET_DETECTED",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 758
+    },
+    {
+      "signal_name": "REQUEST_TAKEOVER",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 758
+    },
+    {
+      "signal_name": "BLIND_SENSOR",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 758
+    },
+    {
+      "signal_name": "REQ_VISUAL_COLL_ALERT_ARC",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 758
+    },
+    {
+      "signal_name": "REQ_AUDIO_COLL_ALERT_ARC",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 758
+    },
+    {
+      "signal_name": "REQ_HAPTIC_COLL_ALERT_ARC",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 758
+    },
+    {
+      "signal_name": "INTER_VEHICLE_DISTANCE",
+      "unit": "m",
+      "value": 127.75,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 758
+    },
+    {
+      "signal_name": "ARC_STATUS",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 758
+    },
+    {
+      "signal_name": "AUTO_BRAKING_IN_PROGRESS",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 758
+    },
+    {
+      "signal_name": "AEB_ENABLED",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 758
+    },
+    {
+      "signal_name": "DRIVE_AWAY_REQUEST",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 758
+    },
+    {
+      "signal_name": "DISPLAY_INTERVEHICLE_TIME",
+      "unit": "s",
+      "value": 3.05,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 758
+    },
+    {
+      "signal_name": "MDD_DECEL_CONTROL_REQ",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 758
+    },
+    {
+      "signal_name": "AUTO_BRAKING_STATUS",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 758
+    },
+    {
+      "signal_name": "CHECKSUM_TRANSM_DYN_ACC2",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 758
+    },
+    {
+      "signal_name": "PROCESS_COUNTER_4B_ACC2",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 758
+    },
+    {
+      "signal_name": "TARGET_POSITION",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 758
+    },
+    {
+      "signal_name": "ESP_STATUS_RELATED",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 760
+    },
+    {
+      "signal_name": "ESP_STATUS_RELATED_INV",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 760
+    },
+    {
+      "signal_name": "ACC_ACTIVATION_RELATED",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 760
+    },
+    {
+      "signal_name": "ACC_RELATED",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 770
+    },
+    {
+      "signal_name": "ANGLE",
+      "unit": "degrees",
+      "value": -0.05,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 773
+    },
+    {
+      "signal_name": "RATE",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 773
+    },
+    {
+      "signal_name": "RATE_SIGN",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 773
+    },
+    {
+      "signal_name": "0_COUNTER",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 773
+    },
+    {
+      "signal_name": "0_CHECKSUM",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 773
+    },
+    {
+      "signal_name": "RATE_ALT",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 773
+    },
+    {
+      "signal_name": "P263_VehV_VPsvValWhlFrtL",
+      "unit": "km/h",
+      "value": 327.675,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 781
+    },
+    {
+      "signal_name": "P264_VehV_VPsvValWhlFrtR",
+      "unit": "km/h",
+      "value": 327.675,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 781
+    },
+    {
+      "signal_name": "P265_VehV_VPsvValWhlBckL",
+      "unit": "km/h",
+      "value": 327.675,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 781
+    },
+    {
+      "signal_name": "P266_VehV_VPsvValWhlBckR",
+      "unit": "km/h",
+      "value": 327.675,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 781
+    },
+    {
+      "signal_name": "ACC_RELATED",
+      "value": 4095.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 792
+    },
+    {
+      "signal_name": "ACC_RELATED_2",
+      "value": 4095.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 792
+    },
+    {
+      "signal_name": "ACC_GO_RELATED",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 792
+    },
+    {
+      "signal_name": "P230_Com_ctGbxCnt3",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 809
+    },
+    {
+      "signal_name": "P340_Com_xChkSum3",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 809
+    },
+    {
+      "signal_name": "P441_Com_bGbxAuthRstrtRaw",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 809
+    },
+    {
+      "signal_name": "P444_Com_bGbxSysFaultRaw",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 809
+    },
+    {
+      "signal_name": "P443_Com_bGbxRstrtReq",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 809
+    },
+    {
+      "signal_name": "P442_Com_bGbxAuthStopRaw",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 809
+    },
+    {
+      "signal_name": "ACCEL_LONGI_CALIB",
+      "unit": "m/s2",
+      "value": -0.02,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 813
+    },
+    {
+      "signal_name": "VAL_INFO_VIT_LACET",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 813
+    },
+    {
+      "signal_name": "EFFORT_FREIN",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 813
+    },
+    {
+      "signal_name": "FA_ETAT_DECEL",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 813
+    },
+    {
+      "signal_name": "APPUI_FREIN_RECONSTRUIT",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 813
+    },
+    {
+      "signal_name": "PREFILL_EN_COURS",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 813
+    },
+    {
+      "signal_name": "ACC_ETAT_DECEL_OR_ESP_STATUS",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 813
+    },
+    {
+      "signal_name": "VEHICLE_STANDSTILL",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 813
+    },
+    {
+      "signal_name": "FREINAGE_DYN_EN_COURS",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 813
+    },
+    {
+      "signal_name": "BRAKE_RELEASED_FAILSAFE",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 813
+    },
+    {
+      "signal_name": "EFFORT_FREIN_ERRONE",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 813
+    },
+    {
+      "signal_name": "ARRET_VHL_ADAS",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 813
+    },
+    {
+      "signal_name": "DEFAUT_ACC_FREIN",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 813
+    },
+    {
+      "signal_name": "VITESSE_LACET_BRUTE",
+      "unit": "Degr\u00e9/s",
+      "value": -0.08,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 813
+    },
+    {
+      "signal_name": "CHKSUM_TRME_DYN_UCF_ACC",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 813
+    },
+    {
+      "signal_name": "CPT_PROCESS_4B_UC_FREIN",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 813
+    },
+    {
+      "signal_name": "P165_FlFCD_stWtLvlSensDebVal",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 840
+    },
+    {
+      "signal_name": "P152_Gearbx_stGear",
+      "unit": "-",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 840
+    },
+    {
+      "signal_name": "P019_Com_trqPrp",
+      "unit": "Nm",
+      "value": 155.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 840
+    },
+    {
+      "signal_name": "P211_AirC_pClnt",
+      "unit": "kpa",
+      "value": 1507.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 840
+    },
+    {
+      "signal_name": "P017_Com_trqFrc",
+      "unit": "Nm",
+      "value": 154.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 840
+    },
+    {
+      "signal_name": "P026_Com_bESPAck",
+      "unit": "-",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 840
+    },
+    {
+      "signal_name": "P025_Com_stESPErr",
+      "unit": "-",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 840
+    },
+    {
+      "signal_name": "P091_ConvCD_stDebVal",
+      "unit": "-",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 840
+    },
+    {
+      "signal_name": "P212_Comp_load_shed",
+      "value": 3.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 840
+    },
+    {
+      "signal_name": "P134_Com_stEng",
+      "unit": "-",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 840
+    },
+    {
+      "signal_name": "P343_Com_bOBDErr",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 840
+    },
+    {
+      "signal_name": "P344_Com_bMILOn",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 840
+    },
+    {
+      "signal_name": "P345_Com_bMILBln",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 840
+    },
+    {
+      "signal_name": "P370_Com_bWUC",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 840
+    },
+    {
+      "signal_name": "P371_Com_bDrivingCycl",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 840
+    },
+    {
+      "signal_name": "P372_T15_st",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 840
+    },
+    {
+      "signal_name": "P207_Fan_rAct",
+      "value": 50.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 840
+    },
+    {
+      "signal_name": "P269_StSys_stStrtBVMPAuth",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 840
+    },
+    {
+      "signal_name": "P030_Gbx_stDrvTrnEgd",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 841
+    },
+    {
+      "signal_name": "P360_Com_stIntvTyp",
+      "value": 3.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 841
+    },
+    {
+      "signal_name": "P440_Com_bUCAPSWkUpReqRaw",
+      "value": 3.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 841
+    },
+    {
+      "signal_name": "P057_Com_xTrqTIIDes",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 841
+    },
+    {
+      "signal_name": "P009_Com_bGearShftActv",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 841
+    },
+    {
+      "signal_name": "P362_Com_bGearShftExpt",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 841
+    },
+    {
+      "signal_name": "P333_Com_stGbxTrqIntv",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 841
+    },
+    {
+      "signal_name": "P085_Com_bGbxACCmprShOff",
+      "unit": "-",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 841
+    },
+    {
+      "signal_name": "P167_Com_stEngSpdCtl",
+      "unit": "-",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 841
+    },
+    {
+      "signal_name": "P287_Com_stGearRat",
+      "unit": "-",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 841
+    },
+    {
+      "signal_name": "P283_Com_stGearTrgtPos",
+      "unit": "-",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 841
+    },
+    {
+      "signal_name": "P230_Com_ctTSCCntr",
+      "unit": "-",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 841
+    },
+    {
+      "signal_name": "P340_Com_xTSCChkSum",
+      "unit": "-",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 841
+    },
+    {
+      "signal_name": "P166_Com_nEngTSC",
+      "unit": "RPM",
+      "value": 3912.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 841
+    },
+    {
+      "signal_name": "P047_Com_stESPIntv",
+      "unit": "-",
+      "value": 3.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 845
+    },
+    {
+      "signal_name": "P088_CutOffForbidden_OR_ESP_STATUS_INV",
+      "unit": "-",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 845
+    },
+    {
+      "signal_name": "P147_Com_bESPIntvActv",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 845
+    },
+    {
+      "signal_name": "P043_Com_xTCSStatRaw",
+      "unit": "Nm",
+      "value": 231.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 845
+    },
+    {
+      "signal_name": "P044_Com_trqTCSRaw",
+      "unit": "Nm",
+      "value": 155.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 845
+    },
+    {
+      "signal_name": "P045_Com_trqDCSRaw",
+      "unit": "Nm",
+      "value": 155.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 845
+    },
+    {
+      "signal_name": "P157_Com_ctESP",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 845
+    },
+    {
+      "signal_name": "P352_StbIntv_bTCSIntvActv",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 845
+    },
+    {
+      "signal_name": "P353_StbIntv_bESPExclvIntvActv",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 845
+    },
+    {
+      "signal_name": "P060_vECU",
+      "unit": "km/h",
+      "value": 327.67,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 904
+    },
+    {
+      "signal_name": "P062_sECU",
+      "unit": "m",
+      "value": 3276.75,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 904
+    },
+    {
+      "signal_name": "P066_aECU",
+      "unit": "m/s**2",
+      "value": -3.84,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 904
+    },
+    {
+      "signal_name": "VITESSE_VEHICULE_ROUES",
+      "unit": "km/h",
+      "value": 327.67,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 909
+    },
+    {
+      "signal_name": "DISTANCE_ROUES",
+      "unit": "m",
+      "value": 3276.75,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 909
+    },
+    {
+      "signal_name": "P052_Com_aLng",
+      "unit": "m/s**2",
+      "value": -3.84,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 909
+    },
+    {
+      "signal_name": "ACCEL_LONGI_ROUES",
+      "unit": "m/s2",
+      "value": -3.84,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 909
+    },
+    {
+      "signal_name": "CHECKSUM",
+      "value": 3.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 909
+    },
+    {
+      "signal_name": "COUNTER",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 909
+    },
+    {
+      "signal_name": "VHL_MVT",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 909
+    },
+    {
+      "signal_name": "VVH_INDISP",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 909
+    },
+    {
+      "signal_name": "SENS_ROULAGE",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 909
+    },
+    {
+      "signal_name": "AUTOR_ARRET_HILL_STT",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 909
+    },
+    {
+      "signal_name": "REQ_LAMPE_WARNING",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 909
+    },
+    {
+      "signal_name": "HADC_FAULTY",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 909
+    },
+    {
+      "signal_name": "HADC_STATUS",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 909
+    },
+    {
+      "signal_name": "HADC_SPEED_CONDITION",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 909
+    },
+    {
+      "signal_name": "HADC_CLUTCH_CONDITION",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 909
+    },
+    {
+      "signal_name": "P299_Com_bCrCtlInhib",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 941
+    },
+    {
+      "signal_name": "P337_Com_stPrkBrk",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 941
+    },
+    {
+      "signal_name": "P412_Com_stDeadPnt",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 968
+    },
+    {
+      "signal_name": "P428_Com_stCDTReq",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 968
+    },
+    {
+      "signal_name": "P291_Com_trqMaxConv",
+      "value": 232.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 969
+    },
+    {
+      "signal_name": "P__Rapport_cible",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 969
+    },
+    {
+      "signal_name": "P230_Com_ctGbxCnt2",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 969
+    },
+    {
+      "signal_name": "P340_Com_xChkSum2",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 969
+    },
+    {
+      "signal_name": "P293_Com_stGbxEngShOff",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 969
+    },
+    {
+      "signal_name": "P226_Com_stBrkActv",
+      "value": 2.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 973
+    },
+    {
+      "signal_name": "P225_Com_stBrkRaw_0",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 973
+    },
+    {
+      "signal_name": "P224_Com_stBrkRaw_1",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 973
+    },
+    {
+      "signal_name": "BRAKE_PRESSURE",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 973
+    },
+    {
+      "signal_name": "P319_FrmMng_rClthPos",
+      "unit": "%",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 973
+    },
+    {
+      "signal_name": "DRIVE",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1010
+    },
+    {
+      "signal_name": "COUNTER",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1010
+    },
+    {
+      "signal_name": "CHECKSUM",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1010
+    },
+    {
+      "signal_name": "unknown2",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1010
+    },
+    {
+      "signal_name": "TORQUE",
+      "value": 1023.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1010
+    },
+    {
+      "signal_name": "LANE_DEPARTURE",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1010
+    },
+    {
+      "signal_name": "STATUS",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1010
+    },
+    {
+      "signal_name": "LXA_ACTIVATION",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1010
+    },
+    {
+      "signal_name": "TORQUE_FACTOR",
+      "value": 63.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1010
+    },
+    {
+      "signal_name": "SET_ANGLE",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1010
+    },
+    {
+      "signal_name": "unknown4",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1010
+    },
+    {
+      "signal_name": "P040_MainBrakeFault",
+      "unit": "-",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1042
+    },
+    {
+      "signal_name": "P103_Com_bRevGear",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1042
+    },
+    {
+      "signal_name": "PARKING_BRAKE",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1042
+    },
+    {
+      "signal_name": "P013_MainBrake",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1042
+    },
+    {
+      "signal_name": "P277_Com_bOilLvlDem",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1042
+    },
+    {
+      "signal_name": "P298_Req_RTE_Ena",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1042
+    },
+    {
+      "signal_name": "P012_Com_bFlMin",
+      "unit": "-",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1042
+    },
+    {
+      "signal_name": "P086_Com_stFlLvlDia",
+      "unit": "-",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1042
+    },
+    {
+      "signal_name": "P328_Com_stEHRPmp",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1042
+    },
+    {
+      "signal_name": "P104_Dspl_stAOHt",
+      "unit": "-",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1042
+    },
+    {
+      "signal_name": "DRIVER_DOOR",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1042
+    },
+    {
+      "signal_name": "PASSENGER_DOOR",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1042
+    },
+    {
+      "signal_name": "COUNTER",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1069
+    },
+    {
+      "signal_name": "CHECKSUM",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1069
+    },
+    {
+      "signal_name": "ACC_RELATED",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1069
+    },
+    {
+      "signal_name": "P249_Com_stEngStopReq",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1074
+    },
+    {
+      "signal_name": "P216_Com_bSiaWkUp",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1074
+    },
+    {
+      "signal_name": "P214_Com_stMnWkUp",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1074
+    },
+    {
+      "signal_name": "P402_Com_stStaDemActv",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1074
+    },
+    {
+      "signal_name": "P253_Com_bEngPrepReq",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1074
+    },
+    {
+      "signal_name": "P267_Exh_volRefl",
+      "unit": "l",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1074
+    },
+    {
+      "signal_name": "P276_Com_bOilWkUp",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1074
+    },
+    {
+      "signal_name": "P274_Exh_ctRefl",
+      "value": 3.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1074
+    },
+    {
+      "signal_name": "P403_Com_stStaReq",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1074
+    },
+    {
+      "signal_name": "P439_Com_bUCAPSWkUpReqRaw",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1074
+    },
+    {
+      "signal_name": "P350_Com_bPstVtln",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1074
+    },
+    {
+      "signal_name": "P368_Com_stMnSEVRaw",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1074
+    },
+    {
+      "signal_name": "P367_Com_stCtxJDDRaw",
+      "value": 31.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1074
+    },
+    {
+      "signal_name": "P369_Com_stElecNetRaw",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1074
+    },
+    {
+      "signal_name": "P330_VehV_vWhlRrL",
+      "unit": "km/h",
+      "value": 327.67,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1101
+    },
+    {
+      "signal_name": "P331_VehV_vWhlRrR",
+      "unit": "km/h",
+      "value": 327.67,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1101
+    },
+    {
+      "signal_name": "P354_VehV_nWhlAvrg",
+      "unit": "rpm",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1101
+    },
+    {
+      "signal_name": "LONGITUDINAL_REGULATION_TYPE",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1106
+    },
+    {
+      "signal_name": "TURN_SIGNAL_STATUS",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1106
+    },
+    {
+      "signal_name": "FRONT_WIPER_STATUS",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1106
+    },
+    {
+      "signal_name": "SPEED_SETPOINT",
+      "unit": "km/h",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1106
+    },
+    {
+      "signal_name": "CHECKSUM_CONS_RVV_LVV2",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1106
+    },
+    {
+      "signal_name": "BRAKE_ONLY_CMD_BSI",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1106
+    },
+    {
+      "signal_name": "LVV_ACTIVATION_REQ",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1106
+    },
+    {
+      "signal_name": "RVV_ACC_ACTIVATION_REQ",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1106
+    },
+    {
+      "signal_name": "ARC_HABIT_SENSITIVITY",
+      "value": 3.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1106
+    },
+    {
+      "signal_name": "ARC_HABIT_ACTIVATION_REQ",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1106
+    },
+    {
+      "signal_name": "COUNTER",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1106
+    },
+    {
+      "signal_name": "FRONT_WASH_STATUS",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1106
+    },
+    {
+      "signal_name": "FORCE_ACTIVATION_HAB_CMD",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1106
+    },
+    {
+      "signal_name": "INTER_VEHICLE_TIME_SETPOINT",
+      "unit": "s",
+      "value": 3.05,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1106
+    },
+    {
+      "signal_name": "CHECKSUM",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1106
+    },
+    {
+      "signal_name": "COCKPIT_GO_ACC_REQUEST",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1106
+    },
+    {
+      "signal_name": "ACC_PROGRAM_MODE",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1106
+    },
+    {
+      "signal_name": "P247_Com_stStaFunc",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1128
+    },
+    {
+      "signal_name": "P246_Com_bStaPrt",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1128
+    },
+    {
+      "signal_name": "P245_Com_stRedBrkPlaus",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1128
+    },
+    {
+      "signal_name": "P244_Com_bSta",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1128
+    },
+    {
+      "signal_name": "P400_Com_stDrvTrnTx",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1128
+    },
+    {
+      "signal_name": "P401_Com_stStrtAuth",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1128
+    },
+    {
+      "signal_name": "P234_Com_stAcvWarn",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1128
+    },
+    {
+      "signal_name": "P347_Alt_uSetPoint",
+      "value": 31.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1128
+    },
+    {
+      "signal_name": "P346_Alt_enumPwrProd",
+      "unit": "-",
+      "value": 3.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1128
+    },
+    {
+      "signal_name": "P408_Com_bRly3CtlReq",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1128
+    },
+    {
+      "signal_name": "P005_CEngDst_tSens",
+      "unit": "\u00b0C",
+      "value": 87.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1160
+    },
+    {
+      "signal_name": "P021_Com_volFlCons",
+      "unit": "mm^3",
+      "value": 10200.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1160
+    },
+    {
+      "signal_name": "P022_Com_nSetPLo",
+      "unit": "1/min",
+      "value": 1016.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1160
+    },
+    {
+      "signal_name": "P032_Com_bEngStrt",
+      "unit": "-",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1160
+    },
+    {
+      "signal_name": "P031_GlwLmp_st",
+      "unit": "-",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1160
+    },
+    {
+      "signal_name": "P105_Com_bTtLmp",
+      "unit": "-",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1160
+    },
+    {
+      "signal_name": "P108_Fid_ComAddPmpLvl",
+      "unit": "-",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1160
+    },
+    {
+      "signal_name": "P296_AOHt_stPmp",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1160
+    },
+    {
+      "signal_name": "P063_vehV_bXVVErr",
+      "unit": "-",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1160
+    },
+    {
+      "signal_name": "P233_Fid_PFltDef_mp",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1160
+    },
+    {
+      "signal_name": "P053_ACCtl_stHys",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1160
+    },
+    {
+      "signal_name": "P051_ACCD_stPres",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1160
+    },
+    {
+      "signal_name": "P154_PFlt_bPFltClnReq",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1160
+    },
+    {
+      "signal_name": "P011_Oil_tSwmp",
+      "value": 86.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1160
+    },
+    {
+      "signal_name": "P056_ACCD_p",
+      "unit": "kPa",
+      "value": 1600.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1160
+    },
+    {
+      "signal_name": "P158_Air_tAFS",
+      "unit": "\u00b0C",
+      "value": 87.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1160
+    },
+    {
+      "signal_name": "P374_Com_bOBDRdy",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1161
+    },
+    {
+      "signal_name": "P029_Com_stPrg",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1161
+    },
+    {
+      "signal_name": "P282_Com_stGbxErr",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1161
+    },
+    {
+      "signal_name": "P375_Com_bMILDem",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1161
+    },
+    {
+      "signal_name": "P376_Com_bMILcntResDemRaw",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1161
+    },
+    {
+      "signal_name": "P285_Com_bPNDia",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1161
+    },
+    {
+      "signal_name": "P218_Com_stDrvIdx",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1161
+    },
+    {
+      "signal_name": "EPS_TORQUE",
+      "unit": "Nm",
+      "value": -0.25,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1173
+    },
+    {
+      "signal_name": "ETAT_DA_2004",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1173
+    },
+    {
+      "signal_name": "ETAT_DA_DYN",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1173
+    },
+    {
+      "signal_name": "ETAT_DA_2010",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1173
+    },
+    {
+      "signal_name": "TRQ_LIMIT_STATE",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1173
+    },
+    {
+      "signal_name": "STEERWHL_HOLD_BY_DRV",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1173
+    },
+    {
+      "signal_name": "EPS_STATE_LKA",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1173
+    },
+    {
+      "signal_name": "AUTOR_ARRET_MOT_DA",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1173
+    },
+    {
+      "signal_name": "STEERING_REBOOT_REQUEST",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1173
+    },
+    {
+      "signal_name": "Reserved",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1173
+    },
+    {
+      "signal_name": "Reserved_1",
+      "unit": "-",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1224
+    },
+    {
+      "signal_name": "P223_CrashInfo",
+      "unit": "-",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1224
+    },
+    {
+      "signal_name": "Reserved_2",
+      "unit": "-",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1224
+    },
+    {
+      "signal_name": "P434_Com_rBattChHiRes",
+      "value": 50.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1266
+    },
+    {
+      "signal_name": "P429_Com_stSOCInfoInvldRaw",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1266
+    },
+    {
+      "signal_name": "P435_Com_stUCAPRechCrntRaw",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1266
+    },
+    {
+      "signal_name": "P438_Com_uBattIntRstnRaw",
+      "value": 5.115,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1266
+    },
+    {
+      "signal_name": "P437_Com_uBattOpnCir",
+      "value": 7.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1266
+    },
+    {
+      "signal_name": "P493_Com_stPrioVoltMin",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1266
+    },
+    {
+      "signal_name": "P490_Com_uVoltCtlProdMin",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1266
+    },
+    {
+      "signal_name": "P494_Com_stPrioVoltMax",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1266
+    },
+    {
+      "signal_name": "P491_Com_uVoltCtlProdMax",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1266
+    },
+    {
+      "signal_name": "P492_Com_uVarProdMax",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1266
+    },
+    {
+      "signal_name": "TIME_GAP",
+      "unit": "s",
+      "value": 12.7,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1270
+    },
+    {
+      "signal_name": "DISTANCE_GAP",
+      "unit": "m",
+      "value": 126.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1270
+    },
+    {
+      "signal_name": "RELATIVE_SPEED",
+      "unit": "m/s",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1270
+    },
+    {
+      "signal_name": "ARTIV_SENSOR_STATE",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1270
+    },
+    {
+      "signal_name": "TARGET_DETECTED",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1270
+    },
+    {
+      "signal_name": "ARTIV_TARGET_CHANGE_INFO",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1270
+    },
+    {
+      "signal_name": "TRAFFIC_DIRECTION",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1270
+    },
+    {
+      "signal_name": "P351_Com_bABSIntvActv",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1293
+    },
+    {
+      "signal_name": "P415_Com_stABSSTTReqRaw",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1293
+    },
+    {
+      "signal_name": "P050_Com_stAC",
+      "unit": "-",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1294
+    },
+    {
+      "signal_name": "P209_Com_stACRaw",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1294
+    },
+    {
+      "signal_name": "P433_Com_bCmptEngStopReqRaw",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1294
+    },
+    {
+      "signal_name": "P232_Com_stXVVChkSum",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1294
+    },
+    {
+      "signal_name": "P046_Com_rFanClgDes",
+      "unit": "%",
+      "value": 55.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1294
+    },
+    {
+      "signal_name": "P164_Com_stPFltFan",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1294
+    },
+    {
+      "signal_name": "P144_Com_bPFltGlw",
+      "unit": "-",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1294
+    },
+    {
+      "signal_name": "P189_Com_stEEMIdlDem",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1294
+    },
+    {
+      "signal_name": "P432_Com_bCmptEngRstrtReqRaw",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1294
+    },
+    {
+      "signal_name": "P417_Com_stDrvPrsRaw",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1294
+    },
+    {
+      "signal_name": "P210_Com_pwrACDem",
+      "unit": "W",
+      "value": 3175.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1294
+    },
+    {
+      "signal_name": "P208_Com_nACIdlDem",
+      "value": 1016.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1294
+    },
+    {
+      "signal_name": "P219_Com_xPrpReqRaw",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1294
+    },
+    {
+      "signal_name": "P231_Com_ctBSIFrm",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1294
+    },
+    {
+      "signal_name": "P222_Typ_PrpCtl_Req",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1294
+    },
+    {
+      "signal_name": "P221_Speed_setPoint_Typ",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1294
+    },
+    {
+      "signal_name": "P220_Com_stPrpMsgRaw",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1294
+    },
+    {
+      "signal_name": "AUTONOMY_KM",
+      "unit": "km",
+      "value": 32767.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1326
+    },
+    {
+      "signal_name": "P325_Com_tiEngOff",
+      "value": 500.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1362
+    },
+    {
+      "signal_name": "P015_Com_lTotDst",
+      "unit": "km",
+      "value": 8388607.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1362
+    },
+    {
+      "signal_name": "P326_Com_ctTmrRst",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1362
+    },
+    {
+      "signal_name": "P__JDD_Com_stFaultAck",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1375
+    },
+    {
+      "signal_name": "NEW_SIGNAL_3",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1390
+    },
+    {
+      "signal_name": "BRIGHTNESS_SETTING",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1390
+    },
+    {
+      "signal_name": "NEW_SIGNAL_2",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1390
+    },
+    {
+      "signal_name": "GAS_PEDAL",
+      "unit": "%",
+      "value": 49.75,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1390
+    },
+    {
+      "signal_name": "PASSENGER_SEATBELT",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1394
+    },
+    {
+      "signal_name": "DRIVER_SEATBELT",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1394
+    },
+    {
+      "signal_name": "NEW_SIGNAL_1",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1394
+    },
+    {
+      "signal_name": "IGNITION",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1394
+    },
+    {
+      "signal_name": "P275_EngOilLvl",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1416
+    },
+    {
+      "signal_name": "P268_AdPmp_volAddInjStp",
+      "unit": "mm3",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1416
+    },
+    {
+      "signal_name": "P278_Oil_stPSwmp",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1416
+    },
+    {
+      "signal_name": "P424_Com_bMMIClthReq",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1416
+    },
+    {
+      "signal_name": "P423_Com_bMMIStSpAvl",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1416
+    },
+    {
+      "signal_name": "P316_FlSys_volFlConsVirt",
+      "unit": "mm^3",
+      "value": 10200.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1416
+    },
+    {
+      "signal_name": "P373_CoETS_rTrq",
+      "unit": "%",
+      "value": 50.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1416
+    },
+    {
+      "signal_name": "P414_Com_stSTTFunc",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1416
+    },
+    {
+      "signal_name": "P338_EnvP_p",
+      "value": 560.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1416
+    },
+    {
+      "signal_name": "P288_Com_bSVSLmp",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1416
+    },
+    {
+      "signal_name": "P366_CoEom_stEngOpm",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1416
+    },
+    {
+      "signal_name": "P446_Com_bAuthAdPmp",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1416
+    },
+    {
+      "signal_name": "P425_Com_stVltgSysLd",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1416
+    },
+    {
+      "signal_name": "P422_Com_bSyncDlyStSp",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1416
+    },
+    {
+      "signal_name": "P359_SITUATION_VIE",
+      "value": 3.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1416
+    },
+    {
+      "signal_name": "P358_SENS_CHGMT_RAP",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1416
+    },
+    {
+      "signal_name": "P357_RAP_CIBLE_TRANSMIS",
+      "value": 3.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1416
+    },
+    {
+      "signal_name": "P272_Com_rBattCh",
+      "unit": "%",
+      "value": 50.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1426
+    },
+    {
+      "signal_name": "P273_Com_tBatt",
+      "unit": "deg C",
+      "value": 33.75,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1426
+    },
+    {
+      "signal_name": "P418_Com_uBattRaw",
+      "value": 15.235,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1426
+    },
+    {
+      "signal_name": "P349_EEM_stAltCtlType",
+      "value": 3.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1426
+    },
+    {
+      "signal_name": "P420_Com_stBattCrntMeasRaw",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1426
+    },
+    {
+      "signal_name": "P419_Com_stSTTActvRaw",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1426
+    },
+    {
+      "signal_name": "P421_Com_xBattCrnt",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1426
+    },
+    {
+      "signal_name": "P146_Com_tEnvT",
+      "unit": "\u00b0C",
+      "value": 23.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1458
+    },
+    {
+      "signal_name": "P100_Com_stAddPmpDef",
+      "unit": "-",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1458
+    },
+    {
+      "signal_name": "P__Com_stEOBD",
+      "unit": "-",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1458
+    },
+    {
+      "signal_name": "ESP_STATUS_RELATED_1",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1475
+    },
+    {
+      "signal_name": "ESP_STATUS_RELATED_2",
+      "value": 0.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1475
+    },
+    {
+      "signal_name": "P__LID_No",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1544
+    },
+    {
+      "signal_name": "P__Data1_PID",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1544
+    },
+    {
+      "signal_name": "P__Data2_PID",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1544
+    },
+    {
+      "signal_name": "P__Data3_PID",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1544
+    },
+    {
+      "signal_name": "P__Data4_PID",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1544
+    },
+    {
+      "signal_name": "P__Data5_PID",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1544
+    },
+    {
+      "signal_name": "P__Data6_PID",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1544
+    },
+    {
+      "signal_name": "P__Data7_PID",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1544
+    },
+    {
+      "signal_name": "INH_ECLAIRAGE_VIRAGE_DYN",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1554
+    },
+    {
+      "signal_name": "INH_ECLAIRAGE_AUTOROUTE",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1554
+    },
+    {
+      "signal_name": "INH_DIURNE_ECLRGE",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1554
+    },
+    {
+      "signal_name": "ETAT_FEUX_CROIST",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1554
+    },
+    {
+      "signal_name": "ETAT_FEUX_ROUTE",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1554
+    },
+    {
+      "signal_name": "MODE_CONF_VEH",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1554
+    },
+    {
+      "signal_name": "CDE_CLG_ET_HDC",
+      "value": 1.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1554
+    },
+    {
+      "signal_name": "MODE_ECO",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1554
+    },
+    {
+      "signal_name": "MODE_ASR_PLUS_SELECT",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1554
+    },
+    {
+      "signal_name": "DEF_FEU_ROUTE_G",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1554
+    },
+    {
+      "signal_name": "DEF_FEU_ROUTE_D",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1554
+    },
+    {
+      "signal_name": "DEF_FEU_CROISMNT_G",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1554
+    },
+    {
+      "signal_name": "DEF_FEU_CROISMNT_D",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1554
+    },
+    {
+      "signal_name": "INFO_NIV_CARB",
+      "unit": "L",
+      "value": 63.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1554
+    },
+    {
+      "signal_name": "U_PRED_DEMARRAGE",
+      "unit": "V",
+      "value": 6.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1554
+    },
+    {
+      "signal_name": "POS_DEFLEC_MOBILE",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1554
+    },
+    {
+      "signal_name": "INFO_REQ_OLVI_REAR_ACT",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1554
+    },
+    {
+      "signal_name": "UB_D_LIGNE_REL_RX",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1554
+    },
+    {
+      "signal_name": "D_LIGNE_REL_R2",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1554
+    },
+    {
+      "signal_name": "D_LIGNE_REL_R1",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1554
+    },
+    {
+      "signal_name": "CONFIG_VHL",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1554
+    },
+    {
+      "signal_name": "D_LIGNE_REL_R3",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1554
+    },
+    {
+      "signal_name": "P__BSI_FaultLog_Header",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1896
+    },
+    {
+      "signal_name": "P__BSI_FaultLog_DTC1",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1896
+    },
+    {
+      "signal_name": "P__BSI_FaultLog_DTC2",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1896
+    },
+    {
+      "signal_name": "P__BSI_FaultLog_Env1",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1896
+    },
+    {
+      "signal_name": "P__BSI_FaultLog_Env2",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1896
+    },
+    {
+      "signal_name": "P__BSI_FaultLog_Env3",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1896
+    },
+    {
+      "signal_name": "P__BSI_FaultLog_Env4",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1896
+    },
+    {
+      "signal_name": "P__BSI_FaultLog_Env5",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1896
+    },
+    {
+      "signal_name": "P__FaultLog_Ack",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1906
+    },
+    {
+      "signal_name": "P073_SupervisionFaultCodes",
+      "unit": "-",
+      "value": 127.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1928
+    },
+    {
+      "signal_name": "P071_ConfirmedAbsentFlags",
+      "unit": "-",
+      "value": 2147483600.0,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1928
+    },
+    {
+      "signal_name": "P284_T15CD_stPart",
+      "value": 2047.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1928
+    },
+    {
+      "signal_name": "P242_T15CD_stElec",
+      "value": 7.5,
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1928
+    },
+    {
+      "signal_name": "FAULT_CODE",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1942
+    },
+    {
+      "signal_name": "STATUS_NO_CONFIG",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1942
+    },
+    {
+      "signal_name": "STATUS_PARTIAL_WAKEUP_GMP",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1942
+    },
+    {
+      "signal_name": "UCE_ELECTR_STATE",
+      "quality": "QUALITY_VALID",
+      "age_ms": 100,
+      "can_id": 1942
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+ "apiVersion": 1,
+ "templates": [
+  {
+   "orgId": 1,
+   "name": "wave.message",
+   "template": "{{ define \"wave.message\" }}{{ range .Alerts.Firing }}🔴 {{ .Labels.alertname }}\n{{ .Annotations.summary }}\n{{ end }}{{ range .Alerts.Resolved }}✅ Risolto: {{ .Labels.alertname }}\n{{ end }}{{ end }}"
+  }
+ ]
+}

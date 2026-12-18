@@ -1,0 +1,209 @@
+// WAVE Next — stili dell'interfaccia (skin), ADR-0135. Si scelgono da «Altro» (o dal pulsante palette in alto) e sono salvati in
+// localStorage `wave-next-skin`; `html[data-skin]` vale uguale per /next e /next/app/. «next» è l'interfaccia attuale e non ha regole qui.
+// Ogni stile rimappa i token del design system (colori, raggi, font) e, in più, il vetro delle schede e la barra di navigazione.
+// Il modo chiaro/scuro è fisso per stile (core.js: Theme.apply). Font solo di sistema (il sito è offline-first).
+
+@mixin tokens($m) { @each $k, $v in $m { --#{$k}: #{$v}; } }
+
+// ---- palette ---------------------------------------------------------------------------------------------------------
+// C · Vetro e dock (ricetta raycast): grafite, vetro, corallo
+:root[data-skin="c"] {
+  @include tokens((
+    r-s: 8px, r-m: 14px, r-l: 22px, r-xl: 30px,
+    display: ('"Segoe UI Variable Display"', '"SF Pro Display"', '"Helvetica Neue"', 'system-ui', 'sans-serif'),
+    bg: #0f0f11, bg-2: #121214, surface: rgba(255, 255, 255, .06), surface-2: rgba(255, 255, 255, .06), surface-3: rgba(255, 255, 255, .10), solid: #1a1a1e,
+    text: #fff, text-2: #d8dade, muted: #b0b3b8, faint: #82868d, line: rgba(255, 255, 255, .10), line-2: rgba(255, 255, 255, .20),
+    accent: #ff6363, accent-2: #ff9a6b, accent-soft: rgba(255, 99, 99, .17), accent-text: #ff8f8f, on-accent: #1d0606,
+    ok: #5be3a8, ok-soft: rgba(91, 227, 168, .14), warn: #ffc45c, warn-soft: rgba(255, 196, 92, .15), bad: #ff4d6d, on-bad: #230609, bad-soft: rgba(255, 77, 109, .16),
+    shadow-m: '0 18px 40px -22px #000', shadow-l: '0 30px 70px -20px #000',
+    glow-a: rgba(255, 99, 99, .22), glow-b: rgba(120, 100, 255, .18), glow-c: rgba(40, 200, 220, .12),
+    chart-1: #ff6363, chart-2: #5be3a8, chart-3: #ffc45c, chart-4: #9b8cff, chart-5: #c4a4ff, chart-6: #5fd0e8, chart-7: #ff9ec2, chart-8: #a9adb5, chart-grid: rgba(255, 255, 255, .08),
+    brand-gradient: 'radial-gradient(120% 90% at 0% 0%, #6a2a35 0%, transparent 60%), radial-gradient(90% 80% at 100% 100%, #2c2a6a 0%, transparent 60%), #0f0f11',
+    scene-glow-a: #ff6363, scene-glow-b: #7864ff, scene-tint: '1.35 .92 .88', hero-warn: #ffc45c, hero-bad: #ff8a8a, hero-accent: #ff8f8f, brand-glow: 'radial-gradient(circle, rgba(255, 99, 99, .30), transparent 65%)', dock-bg: rgba(30, 30, 34, .72), dock-active: #ff6363, dock-active-text: #1d0606, blur: 24px,
+    mesh: 'radial-gradient(40% 40% at 15% 20%, rgba(255, 99, 99, .38), transparent 70%), radial-gradient(35% 35% at 85% 30%, rgba(120, 100, 255, .32), transparent 70%), radial-gradient(40% 40% at 60% 95%, rgba(40, 200, 220, .25), transparent 70%)'
+  ));
+}
+// E · HUD mesh (ricetta vercel-mesh): nero puro, filetti, blu elettrico
+:root[data-skin="e"] {
+  @include tokens((
+    r-s: 6px, r-m: 10px, r-l: 12px, r-xl: 18px,
+    display: ('"Geist"', '"Segoe UI Variable Display"', 'system-ui', 'sans-serif'),
+    bg: #000, bg-2: #050505, surface: #0a0a0a, surface-2: #111, surface-3: #1a1a1a, solid: #0d0d0d,
+    text: #ededed, text-2: #c4c4c4, muted: #9c9c9c, faint: #707070, line: #1f1f1f, line-2: #333,
+    accent: #3291ff, accent-2: #ff4da6, accent-soft: rgba(50, 145, 255, .15), accent-text: #6cb2ff, on-accent: #00101f,
+    ok: #50e3a4, ok-soft: rgba(80, 227, 164, .13), warn: #f5a623, warn-soft: rgba(245, 166, 35, .14), bad: #ff4d6a, on-bad: #230609, bad-soft: rgba(255, 77, 106, .15),
+    shadow-m: 'none', shadow-l: '0 30px 70px -20px #000',
+    glow-a: rgba(0, 112, 243, .26), glow-b: rgba(255, 0, 128, .12), glow-c: rgba(245, 166, 35, .08),
+    chart-1: #3291ff, chart-2: #50e3a4, chart-3: #f5a623, chart-4: #ff4da6, chart-5: #a78bfa, chart-6: #38d0e8, chart-7: #ff7ac0, chart-8: #8b8b8b, chart-grid: rgba(255, 255, 255, .07),
+    brand-gradient: 'radial-gradient(120% 90% at 0% 0%, #0b2a5e 0%, transparent 60%), radial-gradient(90% 80% at 100% 100%, #4a0f34 0%, transparent 60%), #000',
+    scene-glow-a: #3291ff, scene-glow-b: #ff4da6, scene-tint: '.85 1 1.2', hero-warn: #f5a623, hero-bad: #ff6a82, hero-accent: #6cb2ff, brand-glow: 'radial-gradient(circle, rgba(50, 145, 255, .28), transparent 65%)', dock-bg: rgba(0, 0, 0, .66), dock-active: #1a1a1a, dock-active-text: #ededed, blur: 0px,
+    mesh: 'radial-gradient(40% 70% at 25% 0, rgba(0, 112, 243, .30), transparent 70%), radial-gradient(35% 60% at 70% 0, rgba(255, 0, 128, .16), transparent 70%), radial-gradient(30% 50% at 95% 20%, rgba(245, 166, 35, .14), transparent 70%)'
+  ));
+}
+// F · Vetro chiaro (ricetta apple-hig): luminoso, vetro bianco, blu di sistema
+:root[data-skin="f"] {
+  @include tokens((
+    r-s: 10px, r-m: 16px, r-l: 24px, r-xl: 32px,
+    display: ('"SF Pro Display"', '"Segoe UI Variable Display"', '"Helvetica Neue"', 'system-ui', 'sans-serif'),
+    bg: #f5f5f7, bg-2: #ececf0, surface: rgba(255, 255, 255, .66), surface-2: rgba(29, 29, 31, .05), surface-3: rgba(29, 29, 31, .08), solid: #fff,
+    text: #1d1d1f, text-2: #3a3a3c, muted: #636368, faint: #86868b, line: rgba(29, 29, 31, .09), line-2: rgba(29, 29, 31, .2),
+    accent: #0071e3, accent-2: #7b61ff, accent-soft: rgba(0, 113, 227, .10), accent-text: #0062c4, on-accent: #fff,
+    ok: #17793f, ok-soft: rgba(23, 121, 63, .12), warn: #8a4f00, warn-soft: rgba(138, 79, 0, .13), bad: #d1283a, bad-soft: rgba(209, 40, 58, .11),
+    shadow-m: '0 20px 40px -26px rgba(30, 40, 80, .4)', shadow-l: '0 30px 70px -24px rgba(30, 40, 80, .45)',
+    glow-a: rgba(0, 113, 227, .14), glow-b: rgba(123, 97, 255, .10), glow-c: rgba(255, 170, 120, .10),
+    chart-1: #0071e3, chart-2: #1c8a4a, chart-3: #c47a00, chart-4: #d1283a, chart-5: #6c4de0, chart-6: #0a90b0, chart-7: #c2307a, chart-8: #7d7d85, chart-grid: rgba(29, 29, 31, .08),
+    brand-gradient: 'radial-gradient(120% 90% at 0% 0%, #1d3f78 0%, transparent 60%), radial-gradient(90% 80% at 100% 100%, #3a2b78 0%, transparent 60%), #14151c',
+    scene-glow-a: #3b8cff, scene-glow-b: #8b6bff, scene-tint: '.95 1 1.15', hero-warn: #e9b872, hero-bad: #e88c8c, hero-accent: #7db6ff, brand-glow: 'radial-gradient(circle, rgba(0, 113, 227, .30), transparent 65%)', dock-bg: rgba(255, 255, 255, .74), dock-active: #1d1d1f, dock-active-text: #fff, blur: 30px,
+    mesh: 'radial-gradient(35% 35% at 12% 15%, rgba(140, 190, 255, .55), transparent 70%), radial-gradient(30% 30% at 88% 22%, rgba(255, 200, 170, .5), transparent 70%), radial-gradient(35% 35% at 60% 100%, rgba(190, 170, 255, .4), transparent 70%)'
+  ));
+}
+// G · Mesh e vetro (ibrido raycast + vercel-mesh): bagliore blu-magenta-ambra, vetro, dock
+:root[data-skin="g"] {
+  @include tokens((
+    r-s: 8px, r-m: 14px, r-l: 20px, r-xl: 28px,
+    display: ('"Geist"', '"Segoe UI Variable Display"', 'system-ui', 'sans-serif'),
+    bg: #04040a, bg-2: #08080f, surface: rgba(255, 255, 255, .05), surface-2: rgba(255, 255, 255, .05), surface-3: rgba(255, 255, 255, .09), solid: #14141c,
+    text: #ededed, text-2: #cfcfd6, muted: #a2a2ac, faint: #767680, line: rgba(255, 255, 255, .09), line-2: rgba(255, 255, 255, .2),
+    accent: #4c9bff, accent-2: #ff3d9a, accent-soft: rgba(76, 155, 255, .16), accent-text: #86bcff, on-accent: #001225,
+    ok: #50e3a4, ok-soft: rgba(80, 227, 164, .13), warn: #f5a623, warn-soft: rgba(245, 166, 35, .15), bad: #ff4d6a, on-bad: #230609, bad-soft: rgba(255, 77, 106, .16),
+    shadow-m: '0 18px 40px -22px #000', shadow-l: '0 30px 70px -20px #000',
+    glow-a: rgba(0, 112, 243, .26), glow-b: rgba(255, 0, 128, .16), glow-c: rgba(245, 166, 35, .10),
+    chart-1: #4c9bff, chart-2: #50e3a4, chart-3: #f5a623, chart-4: #ff3d9a, chart-5: #a78bfa, chart-6: #38d0e8, chart-7: #ff7ac0, chart-8: #8e8e99, chart-grid: rgba(255, 255, 255, .08),
+    brand-gradient: 'radial-gradient(120% 90% at 0% 0%, #0b3a8a 0%, transparent 60%), radial-gradient(90% 80% at 100% 100%, #7a1060 0%, transparent 60%), #04040a',
+    scene-glow-a: #4c9bff, scene-glow-b: #ff3d9a, scene-tint: '1.1 .85 1.3', hero-warn: #f5a623, hero-bad: #ff6a8a, hero-accent: #86bcff, brand-glow: 'radial-gradient(circle, rgba(255, 61, 154, .26), transparent 65%)', dock-bg: rgba(20, 20, 26, .62), dock-active: #ededed, dock-active-text: #000, blur: 24px,
+    mesh: 'radial-gradient(38% 38% at 20% 18%, rgba(0, 112, 243, .55), transparent 70%), radial-gradient(34% 34% at 80% 25%, rgba(255, 0, 128, .38), transparent 70%), radial-gradient(36% 36% at 55% 90%, rgba(245, 166, 35, .3), transparent 70%)'
+  ));
+}
+// J · Aurora: i colori del marchio WAVE (ciano + menta) su verde profondo
+:root[data-skin="j"] {
+  @include tokens((
+    r-s: 10px, r-m: 16px, r-l: 24px, r-xl: 32px,
+    display: ('"Plus Jakarta Sans"', '"Segoe UI Variable Display"', '"Segoe UI"', 'system-ui', 'sans-serif'),
+    bg: #06100f, bg-2: #091514, surface: rgba(255, 255, 255, .055), surface-2: rgba(255, 255, 255, .055), surface-3: rgba(255, 255, 255, .09), solid: #0f1f1e,
+    text: #eafaf7, text-2: #cbe5e0, muted: #9fbab5, faint: #6f8d88, line: rgba(190, 255, 240, .10), line-2: rgba(190, 255, 240, .22),
+    accent: #3fd0f0, accent-2: #5ff0b8, accent-soft: rgba(63, 208, 240, .15), accent-text: #7fe0f7, on-accent: #04202a,
+    ok: #5ff0b8, ok-soft: rgba(95, 240, 184, .13), on-bad: #230609, warn: #f2c35a, warn-soft: rgba(242, 195, 90, .14), bad: #ff7076, bad-soft: rgba(255, 112, 118, .15),
+    shadow-m: '0 20px 40px -26px #000', shadow-l: '0 30px 70px -20px #000',
+    glow-a: rgba(63, 208, 240, .24), glow-b: rgba(95, 240, 184, .14), glow-c: rgba(30, 90, 200, .14),
+    chart-1: #3fd0f0, chart-2: #5ff0b8, chart-3: #f2c35a, chart-4: #ff7076, chart-5: #9d8dff, chart-6: #5ff0b8, chart-7: #f08ab8, chart-8: #8fb0aa, chart-grid: rgba(190, 255, 240, .08),
+    brand-gradient: 'radial-gradient(120% 90% at 0% 0%, #0f5f78 0%, transparent 60%), radial-gradient(90% 80% at 100% 100%, #0f6a52 0%, transparent 60%), #06100f',
+    scene-glow-a: #3fd0f0, scene-glow-b: #5ff0b8, scene-tint: '.8 1.18 1.05', hero-warn: #f2c35a, hero-bad: #ff8e92, hero-accent: #7fe0f7, brand-glow: 'radial-gradient(circle, rgba(95, 240, 184, .26), transparent 65%)', dock-bg: rgba(10, 24, 24, .62), dock-active: 'linear-gradient(135deg, #3fd0f0, #5ff0b8)', dock-active-text: #04202a, blur: 26px,
+    mesh: 'radial-gradient(40% 40% at 20% 10%, rgba(63, 208, 240, .42), transparent 70%), radial-gradient(35% 40% at 85% 35%, rgba(40, 220, 160, .28), transparent 70%), radial-gradient(40% 40% at 40% 100%, rgba(30, 90, 200, .35), transparent 70%)'
+  ));
+}
+// i font con virgole nelle mappe SCSS arrivano come lista: li riportiamo a stringa CSS valida
+:root[data-skin="c"], :root[data-skin="f"] { --font: ui-sans-serif, -apple-system, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Roboto, sans-serif; }
+:root[data-skin="e"], :root[data-skin="g"] { --font: "Geist", ui-sans-serif, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, sans-serif; }
+
+// ---- comune a tutti gli stili: vetro, sfondo, tipografia ---------------------------------------------------------------
+:root[data-skin]:not([data-skin="next"]) {
+  body::before { content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none; background: var(--mesh); filter: blur(46px); animation: skin-drift 26s ease-in-out infinite alternate; }
+  body { background: var(--bg); }
+  .card, .hero { background: var(--surface); -webkit-backdrop-filter: blur(var(--blur)) saturate(1.5); backdrop-filter: blur(var(--blur)) saturate(1.5); }
+  .sheet, .modal { background: var(--solid); }
+  .top, .bar { background: color-mix(in srgb, var(--bg) 55%, transparent); }
+  h1 { font-family: var(--display); letter-spacing: -.035em; }
+  .content { max-width: 2200px; }
+  .kpi__value, .dl dd { letter-spacing: -.03em; }
+  .tabbar { background: var(--dock-bg); border-color: var(--line-2); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); }
+  .tab.is-on { background: var(--dock-active); color: var(--dock-active-text); }
+}
+@keyframes skin-drift { to { transform: translate(4%, -3%) scale(1.08); } }
+// su telefono meno sfocatura e nessuna deriva: la scena 3D e il vetro insieme costano molto alla GPU
+@media (max-width: 760px) {
+  :root[data-skin]:not([data-skin="next"]) { body::before { filter: blur(30px); animation: none; } .card, .hero { --blur: 14px; } }
+}
+@media (prefers-reduced-motion: reduce) { :root[data-skin] body::before { animation: none; } }
+:root[data-skin="e"] body::before { inset: 0 0 auto 0; height: 560px; }
+
+// ---- navigazione: dock fluttuante a icone (C, F, G, J) ----------------------------------------------------------------
+@each $s in c, f, g, j {
+  :root[data-skin="#{$s}"] {
+    .shell { grid-template-columns: minmax(0, 1fr); padding-bottom: calc(96px + var(--safe-b)); }
+    .side {
+      position: fixed; top: auto; bottom: calc(18px + var(--safe-b)); left: 50%; right: auto; transform: translateX(-50%); height: auto; width: max-content; max-width: calc(100vw - 16px);
+      flex-direction: row; align-items: center; gap: 6px; padding: 7px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--dock-bg);
+      -webkit-backdrop-filter: blur(var(--blur)) saturate(1.6); backdrop-filter: blur(var(--blur)) saturate(1.6); box-shadow: var(--shadow-l); overflow-x: auto; scrollbar-width: none; z-index: 40;
+    }
+    .side::-webkit-scrollbar { display: none; }
+    .brand { display: none; }
+    .nav { flex-direction: row; gap: 2px; width: auto; justify-content: flex-start; }
+    .side__foot { display: flex; margin-top: 0; flex-direction: row; gap: 2px; padding-left: 6px; border-left: 1px solid var(--line); }
+    .nav a, .side__foot a { padding: 10px 12px; border-radius: 999px; gap: 8px; white-space: nowrap; justify-content: center; }
+    .nav a span, .side__foot a span { display: none; }
+    .nav a[aria-current="page"] span, .side__foot a[aria-current="page"] span { display: inline; }
+    .nav a[aria-current="page"], .side__foot a[aria-current="page"]:not(.side__user) { background: var(--dock-active); color: var(--dock-active-text); }
+    .nav a[aria-current="page"]::before { display: none; }
+    .side__foot a.side__user { margin: 0; padding: 3px; border: 0; background: none; }
+    .side__foot a.side__user[aria-current="page"] { background: none; outline: 2px solid var(--accent); }
+    .side__user .side__who { display: none; }
+    .nav .badge { position: absolute; top: 2px; right: 2px; margin: 0; }
+    .toasts { bottom: calc(96px + var(--safe-b)); }
+    .grid-tools { bottom: calc(100px + var(--safe-b)); }
+    .top { padding-inline: clamp(20px, 3vw, 56px); }
+    .content { padding-inline: clamp(20px, 3vw, 56px); max-width: 2200px; }
+  }
+}
+// J: il dock sta in alto
+:root[data-skin="j"] {
+  .shell { padding-bottom: 32px; padding-top: 72px; }
+  .side { top: calc(14px + var(--safe-t)); bottom: auto; }
+  .top { top: 72px; }
+  .toasts { bottom: calc(24px + var(--safe-b)); } .grid-tools { bottom: 16px; }
+}
+
+// ---- navigazione: barra in alto (E), solo da tablet in su; sul telefono resta la barra in basso di sempre --------------------
+@media (min-width: 761px) {
+  :root[data-skin="e"] {
+    // due righe: la barra alta quanto il suo contenuto, la pagina prende il resto (con righe «auto» una pagina corta allungava la barra)
+    .shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+    .side { position: sticky; top: 0; height: auto; align-self: start; flex-direction: row; align-items: center; gap: 4px; padding: 9px clamp(16px, 2vw, 32px); border-right: 0; border-bottom: 1px solid var(--line);
+      background: var(--dock-bg); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); z-index: 40; }
+    .brand { padding: 0 18px 0 0; }
+    .nav { flex-direction: row; gap: 2px; width: auto; }
+    .side__foot { margin: 0 0 0 auto; flex-direction: row; gap: 2px; }
+    .nav a, .side__foot a { padding: 8px 12px; border-radius: 8px; font-size: .88rem; gap: 8px; white-space: nowrap; }
+    .nav a[aria-current="page"], .side__foot a[aria-current="page"]:not(.side__user) { background: var(--dock-active); color: var(--dock-active-text); }
+    .nav a[aria-current="page"]::before { display: none; }
+    .side__foot a.side__user { margin: 0; padding: 3px; border: 0; background: none; }
+    .side__user .side__who { display: none; }
+    .top { position: static; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding-inline: clamp(20px, 3vw, 56px); }
+    .top h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: .95; letter-spacing: -.06em; }
+    .content { padding-inline: clamp(20px, 3vw, 56px); max-width: 2200px; }
+  }
+}
+// con poco spazio le etichette restano solo sulla voce attiva
+@media (min-width: 761px) and (max-width: 1500px) {
+  :root[data-skin="e"] { .brand span:last-child { display: none; } .nav a span, .side__foot a span { display: none; } .nav a[aria-current="page"] span, .side__foot a[aria-current="page"] span { display: inline; } }
+}
+
+// ---- finiture per stile ----------------------------------------------------------------------------------------------
+:root[data-skin="c"], :root[data-skin="g"], :root[data-skin="j"] { .card, .hero { box-shadow: inset 0 1px rgba(255, 255, 255, .10), var(--shadow-m); } }
+:root[data-skin="f"] .card, :root[data-skin="f"] .hero { border-color: rgba(255, 255, 255, .85); box-shadow: var(--shadow-m); }
+:root[data-skin="e"] .card:hover { border-color: var(--line-2); }
+:root[data-skin="j"] h1 { background: linear-gradient(90deg, #fff, #9fe9f7); -webkit-background-clip: text; background-clip: text; color: transparent; padding-block: .12em; }   // il colore sta solo nel riquadro: spazio per le gambe delle lettere
+:root[data-skin="j"] .btn:not(.btn--ghost):not(.btn--soft):not(.btn--danger) { background: linear-gradient(135deg, #3fd0f0, #5ff0b8); }
+:root[data-skin="j"] .meter > i { background: linear-gradient(90deg, #3fd0f0, #5ff0b8); }
+:root[data-skin="g"] .meter > i { background: linear-gradient(90deg, #4c9bff, #ff3d9a); }
+:root[data-skin="g"] .chart .line { filter: drop-shadow(0 0 5px rgba(76, 155, 255, .6)); }
+:root[data-skin="c"] .chart .line { filter: drop-shadow(0 0 5px rgba(255, 99, 99, .5)); }
+:root[data-skin="f"] .home-hero { background: linear-gradient(145deg, #1d1d1f, #2c3a58); color: #fff; --text: #fff; --muted: #b6c0d6; --text-2: #dfe5f2; --line: rgba(255, 255, 255, .14); --surface-3: rgba(255, 255, 255, .12); }
+:root[data-skin="f"] .sheet, :root[data-skin="f"] .modal { box-shadow: var(--shadow-l); }
+:root[data-skin="f"] .scrim { background: rgba(30, 40, 70, .35); }
+
+// ---- selettore di stile (core.js: skinPicker) --------------------------------------------------------------------------
+.skins { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.skin { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--r-m); border: 1px solid var(--line); background: var(--surface-2); text-align: left; color: inherit;
+  transition: border-color .2s, background-color .2s, transform .2s var(--spring); }
+@media (hover: hover) { .skin:hover { border-color: var(--line-2); } }
+.skin:active { transform: scale(.97); }
+.skin[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.skin__sw { position: relative; flex: none; width: 52px; height: 38px; border-radius: 11px; overflow: hidden; border: 1px solid var(--line-2); }
+.skin__sw i { position: absolute; left: 7px; right: 7px; bottom: 6px; height: 16px; border-radius: 6px; }
+.skin__sw b { position: absolute; top: 6px; left: 7px; width: 18px; height: 6px; border-radius: 3px; }
+.skin__txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.skin__txt strong { font-size: .9rem; font-weight: 650; }
+.skin__txt small { font-size: .74rem; color: var(--muted); }
+
+// ---- misure: le schede con angoli molto tondi hanno più margine interno, così il testo non tocca la curva -----------------------
+:root[data-skin="c"] .card, :root[data-skin="f"] .card, :root[data-skin="j"] .card { padding: 20px 22px; }

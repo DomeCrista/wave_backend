@@ -1,0 +1,118 @@
+// WAVE Next — Replay del viaggio (GUI-069, ADR-0138). Spazi dalla scala 4/8/12/16, colori solo dai token: vale per tutti gli stili, chiari e scuri.
+// Le superfici sopra la mappa usano --solid (gli stili a vetro hanno --surface trasparente). Bersagli da toccare: almeno 44 px.
+
+// ---- schede in alto nel viaggio: Riepilogo e Replay ------------------------------------------------------------------------------------------
+.trip-tabs { margin-bottom: -8px; min-height: 40px; }
+.trip-tabs > div:first-child { min-width: 0; max-width: 100%; }
+.trip-tabs__tools:empty { display: none; }
+.wide-btn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-text); }
+.split.is-wide { grid-template-columns: minmax(0, 1fr); }
+.split.is-wide .split__list { display: none; }
+@media (max-width: 1000px) { .wide-btn { display: none; } }
+.man-watch { align-self: flex-start; }
+
+// ---- mappa e quadro sopra la mappa ------------------------------------------------------------------------------------------------------------
+.wg > .rp-player { justify-content: flex-start; }
+.rp-player .b-body { gap: 12px; }
+.rp-head { gap: 0; margin: -8px -8px -4px 0; }
+.rp-head .icon-btn[aria-pressed="true"] { color: var(--accent-text); background: var(--accent-soft); }
+.rp-map-wrap { margin: 0; flex: 1 0 auto; display: flex; }
+.rp-player .map.rp-map { flex: 1; width: 100%; height: auto; min-height: clamp(300px, 46vh, 520px); border-radius: 0; }
+.rp-hud { position: absolute; z-index: 500; left: 12px; bottom: 12px; min-width: 148px; padding: 8px 16px 12px; border-radius: var(--r-m); background: color-mix(in srgb, var(--solid, var(--surface)) 92%, transparent); border: 1px solid var(--line); box-shadow: var(--shadow-m); pointer-events: none; }
+.rp-hud__v { display: flex; align-items: baseline; gap: 8px; } .rp-hud__v > span { color: var(--muted); font-weight: 600; font-size: .88rem; }
+.rp-hud__n { font: 700 3.2rem/1 var(--display); font-variant-numeric: tabular-nums; min-width: 2ch; letter-spacing: -.01em; }
+.rp-hud__sub { display: block; min-height: 1.3em; font-size: .82rem; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: pre; }
+.rp-state { position: absolute; z-index: 600; inset: 0; display: grid; place-items: center; padding: 16px; background: var(--solid, var(--surface-2)); }
+.rp-state[hidden] { display: none; }
+.rp-part { position: absolute; z-index: 500; left: 12px; top: 12px; max-width: calc(100% - 24px); padding: 4px 12px; border-radius: 999px; background: var(--solid, var(--surface)); border: 1px solid var(--line); font-size: .82rem; color: var(--text-2); }
+.rp-state__in { display: flex; flex-direction: column; align-items: center; gap: 12px; width: min(260px, 100%); text-align: center; color: var(--text-2); } .rp-state__in .meter { width: 100%; }
+.rp-state__in .meter > i { transition-duration: .3s; }
+// l'auto sulla mappa: freccia nel verso di marcia; sbiadita dove non c'è posizione registrata
+.rp-car { display: block; width: 36px; height: 36px; }
+.rp-car svg { display: block; width: 36px; height: 36px; overflow: visible; }
+.rp-car circle { fill: color-mix(in srgb, var(--accent) 26%, transparent); } .rp-car path { fill: var(--accent); stroke: #fff; stroke-width: 2.4; stroke-linejoin: round; }
+.rp-car.is-lost { opacity: .35; }
+
+// ---- nastro del tempo: la velocità del viaggio intero, colorata fin dove sei ------------------------------------------------------------------
+.rp-times { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: -8px; font-size: .88rem; color: var(--muted); font-variant-numeric: tabular-nums; min-height: 1.5em; }
+.rp-times strong { font: 600 1.35rem/1.15 var(--display); color: var(--text); }
+.rp-ribbon { position: relative; height: 76px; border-radius: var(--r-s); touch-action: pan-y; cursor: pointer; outline-offset: 4px; opacity: .4; transition: opacity .3s; -webkit-user-select: none; user-select: none; }
+.rp-ribbon.is-ready { opacity: 1; }
+.rp-ribbon canvas { position: absolute; left: 0; top: 0; display: block; }
+.rp-ribbon__clip { position: absolute; left: 0; top: 0; bottom: 0; width: 0; overflow: hidden; pointer-events: none; }
+.rp-ribbon__head { position: absolute; left: -1px; top: 12px; bottom: 0; width: 2px; border-radius: 2px; background: var(--text); pointer-events: none; }
+.rp-ribbon__head::after { content: ""; position: absolute; left: 50%; bottom: 11px; width: 14px; height: 14px; border-radius: 50%; background: var(--text); border: 3px solid var(--solid, var(--surface)); transform: translateX(-50%); box-sizing: border-box; }
+.rp-ribbon__tip { position: absolute; left: 0; bottom: calc(100% + 4px); padding: 4px 8px; border-radius: 8px; background: var(--text); color: var(--bg); font-size: .78rem; font-weight: 600; white-space: pre; pointer-events: none; z-index: 3; }
+
+// ---- comandi ----------------------------------------------------------------------------------------------------------------------------------
+.rp-ctl { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; }
+.rp-ctl__mid { display: flex; align-items: center; gap: 8px; } .rp-ctl__end { display: flex; justify-content: flex-end; min-width: 0; }
+.rp-step { width: 44px; height: 44px; }
+.rp-play { width: 56px; height: 56px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); transition: transform .2s var(--spring), filter .2s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.rp-play svg { width: 1.7em; height: 1.7em; fill: currentColor; } .rp-play svg path { stroke-width: 2.6; }
+@media (hover: hover) { .rp-play:hover { filter: brightness(1.08); } }
+.rp-play:active { transform: scale(.93); } .rp-play:disabled { opacity: .5; }
+.rp-play--sm { width: 44px; height: 44px; } .rp-play--sm svg { width: 1.35em; height: 1.35em; }
+.rp-reel, .rp-rate__chip { min-height: 40px; }
+.rp-reel[aria-pressed="true"] svg { fill: currentColor; }
+.rp-rate__chip { min-width: 52px; justify-content: center; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) {
+  .rp-ctl { gap: 8px; } .rp-ctl__mid { gap: 4px; } .rp-reel { padding: 0 12px; } .rp-reel svg { display: none; } .rp-rate__chip, .rp-reel { min-height: 44px; }
+  .rp-hud { left: 8px; bottom: 8px; padding: 8px 12px; min-width: 128px; } .rp-hud__n { font-size: 2.6rem; }
+  .rp-player .map.rp-map { min-height: clamp(260px, 38vh, 380px); }
+}
+
+// ---- 3D: auto, strada e corsie (sfondo sempre scuro, come la scheda Auto) -----------------------------------------------------------------------
+.wg .rp-scene-card .b-chart { justify-content: stretch; }
+.rp-scene { position: relative; flex: 1; min-height: 260px; border-radius: var(--r-m); overflow: hidden; background: var(--brand-gradient); color: #eef7fb; isolation: isolate; }
+.rp-scene__3d { position: absolute; inset: 0; opacity: 0; transition: opacity .8s var(--ease); } .rp-scene__3d.is-ready { opacity: 1; }
+// le scritte sopra la strada si leggono sempre
+.rp-scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(5, 12, 16, .62), transparent 18%, transparent 74%, rgba(5, 12, 16, .72)); }
+.rp-scene__bar, .rp-scene__legend { z-index: 1; }
+.rp-scene__3d canvas { width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; } .rp-scene__3d[data-dragging] canvas { cursor: grabbing; }
+.rp-scene__3d[data-state="unavailable"] { opacity: 1; display: grid; place-items: center; } .rp-scene__3d[data-state="unavailable"]::after { content: "Il 3D non è disponibile su questo dispositivo"; font-size: .88rem; color: #98aeb9; }
+.rp-scene__bar { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 12px; pointer-events: none; } .rp-scene__bar button { pointer-events: auto; }
+.rp-scene__note { font-size: .88rem; font-weight: 600; text-shadow: 0 1px 10px rgba(0, 0, 0, .7); font-variant-numeric: tabular-nums; }
+.rp-scene__legend { position: absolute; left: 12px; top: 12px; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .74rem; color: #c7d9e1; pointer-events: none; text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
+.rp-scene__legend span { display: inline-flex; align-items: center; gap: 6px; } .rp-scene__legend i { width: 18px; height: 0; border-top: 3px solid #eef4f7; border-radius: 2px; }
+.rp-scene__legend .is-lka { border-color: var(--hero-accent); } .rp-scene__legend .is-est { border-top: 2px dotted var(--hero-warn); }
+.rp-scene .rp-play { background: var(--hero-accent); color: #06141a; }
+
+// ---- cruscotto ----------------------------------------------------------------------------------------------------------------------------------
+.rp-cp { display: flex; flex-direction: column; gap: 12px; flex: 1; justify-content: center; container-type: inline-size; }
+.rp-cp__main { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: center; }
+.rp-cp .cp-speed { max-width: 260px; } .rp-cp .cp-speed__n { font-size: clamp(2.6rem, 17cqw, 4.6rem); } .rp-cp .cp-gear { margin-top: 8px; padding: 4px 12px; }
+.rp-cp__side { display: flex; flex-direction: column; gap: 12px; min-width: 0; align-items: stretch; }
+.rp-cp .cp-stat { align-items: stretch !important; text-align: left; } .rp-cp .cp-stat strong { font-size: 1.2rem; white-space: nowrap; } .rp-cp .cp-stat .row { gap: 8px; min-height: 28px; }
+.rp-cp .meter > i { transition: none; }
+.rp-cp .cp-arc__val { transition: stroke .3s; }
+.rp-wheel { display: grid; place-items: center; width: 28px; height: 28px; color: var(--accent-text); flex: none; } .rp-wheel svg { width: 28px; height: 28px; } .rp-wheel { transition: transform .14s linear; } .rp-wheel.is-off { opacity: .35; }
+.rp-cp .cp-stat__u { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rp-cp .cp-stat strong { font-variant-numeric: tabular-nums; }
+@container (max-width: 330px) { .rp-cp__main { grid-template-columns: minmax(0, 1fr); } .rp-cp__side { display: grid; grid-template-columns: 1fr 1fr; } }
+
+// ---- elenchi: la riga del momento in cui sei ------------------------------------------------------------------------------------------------------
+.rp-row { border-radius: var(--r-m); }
+.wg .b-list > .rp-row { min-height: 44px; padding-inline: 8px; }
+.rp-row.is-now { background: var(--accent-soft); }
+.rp-row .item__side .pill--ok { color: var(--ok); } .rp-row .item__side .pill--warn { color: var(--warn); } .rp-row .item__side .pill--bad { color: var(--bad); }
+.rp-row .item__side strong { font: 600 1rem/1.2 var(--display); }
+.man-row.rp-row { border-left: 3px solid var(--sc); border-radius: 2px; } .man-row.rp-row .item__icon { background: color-mix(in srgb, var(--sc) 14%, transparent); color: var(--sc); }
+.item__icon.is-ok { background: var(--ok-soft); color: var(--ok); } .item__icon.is-warn { background: var(--warn-soft); color: var(--warn); } .item__icon.is-off { background: var(--surface-3); color: var(--muted); }
+.rp-now__t { display: flex; align-items: center; gap: 12px; } .rp-now__t .b-stat__t { flex: 1; min-width: 0; } .rp-now__t .b-stat__t strong { font: 700 1.2rem/1.2 var(--display); display: block; } .rp-now__t .b-stat__t span { color: var(--muted); font-size: .82rem; }
+.rp-now__bar > i { background: var(--sc); transition: none; }
+
+// i valori cambiano di continuo: larghezza fissa, così la scheda non cambia forma
+.rp-lane .b-kv dd { min-width: 11.5em; }
+
+// ---- andamento, forze, tessere -----------------------------------------------------------------------------------------------------------------------
+.rp-trend__seg { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; } .rp-trend__seg .seg { flex: 0 1 auto; width: auto; }
+.rp-trend { position: relative; } .rp-trend svg { cursor: pointer; }
+.rp-trend__head { position: absolute; left: -1px; top: 4px; bottom: 18px; width: 2px; border-radius: 2px; background: var(--text); pointer-events: none; }
+.rp-trend__val { font: 600 1.05rem/1 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 6.5em; text-align: right; }
+.rp-forces { position: relative; flex: 1; min-height: 168px; } .rp-forces canvas { position: absolute; inset: 0; }
+.rp-forces__v { display: flex; justify-content: space-around; gap: 16px; } .rp-forces__v > span { display: flex; flex-direction: column; align-items: center; font: 600 1.35rem/1.15 var(--display); font-variant-numeric: tabular-nums; min-width: 5.4em; }
+.rp-forces__v small { font: 600 .74rem var(--font); color: var(--muted); }
+
+// ---- Caricamento del replay (GUI-073): il riquadro condiviso `.load-cover` (views.scss) copre tutte le schede
+.view-replay { position: relative; }

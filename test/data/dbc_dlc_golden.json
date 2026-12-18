@@ -1,0 +1,8 @@
+[
+  {"can_id": 1293, "csv_timestamp": "116637", "data_hex": "1000000000999079",
+   "expected": {"P351_Com_bABSIntvActv": 0, "P415_Com_stABSSTTReqRaw": 1}},
+  {"can_id": 1390, "csv_timestamp": "424032", "data_hex": "9c200002000000",
+   "expected": {"GAS_PEDAL": 1}},
+  {"can_id": 757, "csv_timestamp": "1004267", "data_hex": "609000",
+   "expected": {}}
+]

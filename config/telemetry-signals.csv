@@ -1,0 +1,27 @@
+can_id,dbc_signal,unit,semantic_key,status,target,notes
+0x208,P000_Com_nEng,1/min,engine.rpm,verified,engine_rpm,Observed in corpus; decoder cross-checked with cantools
+0x208,P003_Com_trqActOut,Nm,engine.actual_torque_nm,observed,none,No compatible VehicleState field; never map to engine load
+0x208,P002_Com_rAPP,%,pedal.ecu_calculated_position_pct,verified,none,Calculated pedal position per DBC; numeric formula verified; legacy throttle mapping retired in ADR-0020; vehicle validation pending
+0x208,P014_Brk_stRed,-,brake.redundant_switch,observed,none,Boolean brake-related signal; not brake pressure
+0x228,P334_ACCPed_Position,%,pedal.accelerator_position_pct,unobserved,none,DBC candidate not present in current corpus
+0x228,P388_Com_rClthPedPos,,pedal.clutch_position_pct,unobserved,none,DBC candidate not present in current corpus; never map to brake
+0x30D,P263_VehV_VPsvValWhlFrtL,km/h,vehicle.speed_kmh,verified,vehicle_speed_kmh,Provisional vehicle-speed proxy from front-left wheel
+0x30D,P264_VehV_VPsvValWhlFrtR,km/h,wheel.front_right_speed_kmh,observed,none,Observed values require on-vehicle plausibility validation
+0x30D,P265_VehV_VPsvValWhlBckL,km/h,wheel.rear_left_speed_kmh,observed,none,Observed values require on-vehicle plausibility validation
+0x30D,P266_VehV_VPsvValWhlBckR,km/h,wheel.rear_right_speed_kmh,observed,none,Observed values require on-vehicle plausibility validation
+0x348,P152_Gearbx_stGear,-,transmission.detected_gear_code,verified,gear_position,DBC code detected from speed/RPM ratio; no gear label table; numeric formula verified; vehicle validation pending
+0x348,P019_Com_trqPrp,Nm,engine.proposed_torque_nm,observed,none,No compatible VehicleState field
+0x348,P017_Com_trqFrc,Nm,engine.forced_torque_nm,observed,none,No compatible VehicleState field
+0x348,P091_ConvCD_stDebVal,-,pedal.clutch_switch_state,observed,none,Enumerated clutch state; not brake pressure
+0x348,P134_Com_stEng,-,engine.state,observed,none,Observed enumeration needs semantic validation
+0x388,P060_vECU,km/h,vehicle.speed_kmh,unobserved,none,Preferred direct vehicle speed when validated
+0x388,P062_sECU,m,vehicle.distance_m,unobserved,none,DBC candidate not present in current corpus
+0x388,P066_aECU,m/s**2,vehicle.longitudinal_acceleration_m_s2,unobserved,none,DBC candidate not present in current corpus
+0x412,P040_MainBrakeFault,-,brake.main_switch_fault,observed,none,Observed boolean diagnostic
+0x412,P103_Com_bRevGear,,transmission.reverse_active,observed,none,Observed boolean state
+0x412,PARKING_BRAKE,,brake.parking_active,observed,none,Observed boolean state
+0x412,P013_MainBrake,,brake.main_active,observed,none,Boolean state; no compatible brake-pressure field
+0x412,P012_Com_bFlMin,-,fuel.minimum_level_active,observed,none,Threshold flag; not fuel level percentage
+0x488,P005_CEngDst_tSens,°C,engine.coolant_temperature_c,unobserved,none,DBC candidate not present in current corpus
+0x488,P158_Air_tAFS,°C,engine.intake_air_temperature_c,unobserved,none,DBC candidate not present in current corpus
+0x56E,GAS_PEDAL,%,pedal.accelerator_position_pct,verified,accelerator_pedal_pct,Sole source for semantic ID 5; not assumed equivalent to P002; numeric formula verified; vehicle validation pending

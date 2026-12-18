@@ -1,0 +1,805 @@
+{
+ "apiVersion": 1,
+ "groups": [
+  {
+   "orgId": 1,
+   "name": "wave",
+   "folder": "WAVE",
+   "interval": "1m",
+   "rules": [
+    {
+     "uid": "wave-backend-down",
+     "title": "Backend giù",
+     "condition": "C",
+     "for": "2m",
+     "noDataState": "OK",
+     "execErrState": "Error",
+     "isPaused": false,
+     "labels": {
+      "severity": "critical"
+     },
+     "annotations": {
+      "summary": "Il backend non risponde alle metriche da 2 minuti: il sito e la ricezione dei dati potrebbero essere fermi."
+     },
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "wave-prometheus",
+       "model": {
+        "refId": "A",
+        "expr": "count(up{job=\"wave-backend\"} == 0)",
+        "instant": true,
+        "intervalMs": 1000,
+        "maxDataPoints": 43200
+       }
+      },
+      {
+       "refId": "B",
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "B",
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "last",
+        "settings": {
+         "mode": "dropNN"
+        },
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        }
+       }
+      },
+      {
+       "refId": "C",
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "C",
+        "type": "threshold",
+        "expression": "B",
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        },
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "gt",
+           "params": [
+            0
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "uid": "wave-mqtt-down",
+     "title": "MQTT scollegato",
+     "condition": "C",
+     "for": "5m",
+     "noDataState": "OK",
+     "execErrState": "Error",
+     "isPaused": false,
+     "labels": {
+      "severity": "critical"
+     },
+     "annotations": {
+      "summary": "Il backend non è collegato al broker MQTT: l'auto non sta inviando dati."
+     },
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "wave-prometheus",
+       "model": {
+        "refId": "A",
+        "expr": "count(wave_mqtt_enabled == 1 and (wave_mqtt_connected == 0 or wave_mqtt_subscribed == 0))",
+        "instant": true,
+        "intervalMs": 1000,
+        "maxDataPoints": 43200
+       }
+      },
+      {
+       "refId": "B",
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "B",
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "last",
+        "settings": {
+         "mode": "dropNN"
+        },
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        }
+       }
+      },
+      {
+       "refId": "C",
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "C",
+        "type": "threshold",
+        "expression": "B",
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        },
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "gt",
+           "params": [
+            0
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "uid": "wave-mqtt-queue",
+     "title": "Coda MQTT piena",
+     "condition": "C",
+     "for": "2m",
+     "noDataState": "OK",
+     "execErrState": "Error",
+     "isPaused": false,
+     "labels": {
+      "severity": "warning"
+     },
+     "annotations": {
+      "summary": "La coda di elaborazione MQTT è oltre l'80%: il backend non tiene il passo."
+     },
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "wave-prometheus",
+       "model": {
+        "refId": "A",
+        "expr": "count(wave_mqtt_queue_depth / wave_mqtt_queue_capacity > 0.8)",
+        "instant": true,
+        "intervalMs": 1000,
+        "maxDataPoints": 43200
+       }
+      },
+      {
+       "refId": "B",
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "B",
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "last",
+        "settings": {
+         "mode": "dropNN"
+        },
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        }
+       }
+      },
+      {
+       "refId": "C",
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "C",
+        "type": "threshold",
+        "expression": "B",
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        },
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "gt",
+           "params": [
+            0
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "uid": "wave-mqtt-dropped",
+     "title": "Messaggi scartati",
+     "condition": "C",
+     "for": "0s",
+     "noDataState": "OK",
+     "execErrState": "Error",
+     "isPaused": false,
+     "labels": {
+      "severity": "warning"
+     },
+     "annotations": {
+      "summary": "Messaggi MQTT scartati o non salvati negli ultimi 10 minuti."
+     },
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "wave-prometheus",
+       "model": {
+        "refId": "A",
+        "expr": "count(increase(wave_mqtt_dropped_total[10m]) > 0 or increase(wave_mqtt_storage_errors_total[10m]) > 0)",
+        "instant": true,
+        "intervalMs": 1000,
+        "maxDataPoints": 43200
+       }
+      },
+      {
+       "refId": "B",
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "B",
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "last",
+        "settings": {
+         "mode": "dropNN"
+        },
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        }
+       }
+      },
+      {
+       "refId": "C",
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "C",
+        "type": "threshold",
+        "expression": "B",
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        },
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "gt",
+           "params": [
+            0
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "uid": "wave-http-5xx",
+     "title": "Errori 5xx",
+     "condition": "C",
+     "for": "5m",
+     "noDataState": "OK",
+     "execErrState": "Error",
+     "isPaused": false,
+     "labels": {
+      "severity": "warning"
+     },
+     "annotations": {
+      "summary": "Il backend sta rispondendo con errori 5xx."
+     },
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "wave-prometheus",
+       "model": {
+        "refId": "A",
+        "expr": "count(sum(rate(wave_http_requests_total{status=~\"5..\"}[5m])) > 0.05)",
+        "instant": true,
+        "intervalMs": 1000,
+        "maxDataPoints": 43200
+       }
+      },
+      {
+       "refId": "B",
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "B",
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "last",
+        "settings": {
+         "mode": "dropNN"
+        },
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        }
+       }
+      },
+      {
+       "refId": "C",
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "C",
+        "type": "threshold",
+        "expression": "B",
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        },
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "gt",
+           "params": [
+            0
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "uid": "wave-disk-low",
+     "title": "Disco quasi pieno",
+     "condition": "C",
+     "for": "10m",
+     "noDataState": "OK",
+     "execErrState": "Error",
+     "isPaused": false,
+     "labels": {
+      "severity": "warning"
+     },
+     "annotations": {
+      "summary": "Meno del 15% di spazio libero sul volume dei dati."
+     },
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "wave-prometheus",
+       "model": {
+        "refId": "A",
+        "expr": "count(wave_disk_free_bytes / wave_disk_total_bytes < 0.15)",
+        "instant": true,
+        "intervalMs": 1000,
+        "maxDataPoints": 43200
+       }
+      },
+      {
+       "refId": "B",
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "B",
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "last",
+        "settings": {
+         "mode": "dropNN"
+        },
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        }
+       }
+      },
+      {
+       "refId": "C",
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "C",
+        "type": "threshold",
+        "expression": "B",
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        },
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "gt",
+           "params": [
+            0
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "uid": "wave-analytics-down",
+     "title": "Analisi viaggi ferma",
+     "condition": "C",
+     "for": "5m",
+     "noDataState": "OK",
+     "execErrState": "Error",
+     "isPaused": false,
+     "labels": {
+      "severity": "warning"
+     },
+     "annotations": {
+      "summary": "Il thread di analisi dei viaggi è fermo o in errore."
+     },
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "wave-prometheus",
+       "model": {
+        "refId": "A",
+        "expr": "count(wave_analytics_alive == 0 or wave_analytics_error == 1)",
+        "instant": true,
+        "intervalMs": 1000,
+        "maxDataPoints": 43200
+       }
+      },
+      {
+       "refId": "B",
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "B",
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "last",
+        "settings": {
+         "mode": "dropNN"
+        },
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        }
+       }
+      },
+      {
+       "refId": "C",
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "C",
+        "type": "threshold",
+        "expression": "B",
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        },
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "gt",
+           "params": [
+            0
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "uid": "wave-telegram-failed",
+     "title": "Telegram non consegna",
+     "condition": "C",
+     "for": "15m",
+     "noDataState": "OK",
+     "execErrState": "Error",
+     "isPaused": false,
+     "labels": {
+      "severity": "warning"
+     },
+     "annotations": {
+      "summary": "Ci sono messaggi Telegram del backend non consegnati."
+     },
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "wave-prometheus",
+       "model": {
+        "refId": "A",
+        "expr": "count(wave_telegram_deliveries{status=\"failed\"} > 0)",
+        "instant": true,
+        "intervalMs": 1000,
+        "maxDataPoints": 43200
+       }
+      },
+      {
+       "refId": "B",
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "B",
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "last",
+        "settings": {
+         "mode": "dropNN"
+        },
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        }
+       }
+      },
+      {
+       "refId": "C",
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "C",
+        "type": "threshold",
+        "expression": "B",
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        },
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "gt",
+           "params": [
+            0
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "uid": "wave-mimit-failed",
+     "title": "Import prezzi fallito",
+     "condition": "C",
+     "for": "1h",
+     "noDataState": "OK",
+     "execErrState": "Error",
+     "isPaused": false,
+     "labels": {
+      "severity": "warning"
+     },
+     "annotations": {
+      "summary": "L'ultimo import dei prezzi MIMIT è fallito."
+     },
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "wave-prometheus",
+       "model": {
+        "refId": "A",
+        "expr": "count(wave_fuel_price_import_error == 1)",
+        "instant": true,
+        "intervalMs": 1000,
+        "maxDataPoints": 43200
+       }
+      },
+      {
+       "refId": "B",
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "B",
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "last",
+        "settings": {
+         "mode": "dropNN"
+        },
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        }
+       }
+      },
+      {
+       "refId": "C",
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "C",
+        "type": "threshold",
+        "expression": "B",
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        },
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "gt",
+           "params": [
+            0
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "uid": "wave-maintenance-overdue",
+     "title": "Manutenzione scaduta",
+     "condition": "C",
+     "for": "0s",
+     "noDataState": "OK",
+     "execErrState": "Error",
+     "isPaused": false,
+     "labels": {
+      "severity": "warning"
+     },
+     "annotations": {
+      "summary": "Ci sono voci di manutenzione scadute."
+     },
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "wave-prometheus",
+       "model": {
+        "refId": "A",
+        "expr": "count(wave_maintenance_items{level=\"overdue\"} > 0)",
+        "instant": true,
+        "intervalMs": 1000,
+        "maxDataPoints": 43200
+       }
+      },
+      {
+       "refId": "B",
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "B",
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "last",
+        "settings": {
+         "mode": "dropNN"
+        },
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        }
+       }
+      },
+      {
+       "refId": "C",
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "C",
+        "type": "threshold",
+        "expression": "B",
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        },
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "gt",
+           "params": [
+            0
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "uid": "wave-target-down",
+     "title": "Sorgente di metriche giù",
+     "condition": "C",
+     "for": "5m",
+     "noDataState": "OK",
+     "execErrState": "Error",
+     "isPaused": false,
+     "labels": {
+      "severity": "warning"
+     },
+     "annotations": {
+      "summary": "Una sorgente del monitoraggio (Caddy, cAdvisor, node-exporter, Grafana) non risponde."
+     },
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+       },
+       "datasourceUid": "wave-prometheus",
+       "model": {
+        "refId": "A",
+        "expr": "count(up{job!=\"wave-backend\"} == 0)",
+        "instant": true,
+        "intervalMs": 1000,
+        "maxDataPoints": 43200
+       }
+      },
+      {
+       "refId": "B",
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "B",
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "last",
+        "settings": {
+         "mode": "dropNN"
+        },
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        }
+       }
+      },
+      {
+       "refId": "C",
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "C",
+        "type": "threshold",
+        "expression": "B",
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        },
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "gt",
+           "params": [
+            0
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

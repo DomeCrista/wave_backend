@@ -1,0 +1,33 @@
+{
+  "id": "/app",
+  "name": "WAVE · la tua 208",
+  "short_name": "WAVE",
+  "description": "Stato dell'auto, viaggi, costi e assistente",
+  "lang": "it",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b5561",
+  "theme_color": "#0f6b78",
+  "icons": [
+    {
+      "src": "/gui/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/gui/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/gui/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

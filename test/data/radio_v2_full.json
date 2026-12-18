@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "power": {
+    "observation": {
+      "has_observation": true,
+      "observed_uptime_ms": "9000",
+      "has_attempt": true,
+      "attempt_uptime_ms": "9000",
+      "attempt_status": "OK"
+    },
+    "csq_code": 20,
+    "rssi_dbm": -73
+  },
+  "connection": {
+    "observation": {
+      "has_observation": true,
+      "observed_uptime_ms": "9000",
+      "has_attempt": true,
+      "attempt_uptime_ms": "9000",
+      "attempt_status": "OK"
+    },
+    "cops_act": 7,
+    "technology": "FOUR_G"
+  }
+}

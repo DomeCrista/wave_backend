@@ -1,0 +1,18 @@
+# Keep authored build inputs portable and generated assets byte reproducible.
+gui/wave/** text eol=lf
+backend/static/*.html -text
+backend/static/sw.js -text
+backend/static/manifest.webmanifest -text
+backend/static/next-app-sw.js -text
+backend/static/next-app.webmanifest -text
+backend/static/gui/** -text
+# Preserve the exact canonical firmware input and reproducible driving artifacts.
+proto/driving_events.proto -text
+backend/generated/driving_events_pb2.py -text
+test/data/driving_v1_packets.json text eol=lf
+# The decoder checks the SHA-256 of this file (vehicle_signal_extensions.SOURCE_DBC_SHA256): CRLF would silently disable the extensions.
+dbc/psa_aee2010_r3.dbc text eol=lf
+# Hash-checked / byte-compared files: identical bytes on every checkout (WI-174).
+proto/driving_v3.proto text eol=lf
+docs/telemetry/dbc-signal-reference.csv text eol=lf
+docs/telemetry/dbc-signal-reference.md text eol=lf

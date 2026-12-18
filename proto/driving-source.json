@@ -1,0 +1,7 @@
+{
+  "source": "wave_test/proto/driving_events.proto",
+  "sha256": "a871d0b96f6266ded3e51b5838a4210c54ebe1c21acede6bf2cc2549a89fa9e4",
+  "schema_version": 1,
+  "transport": "QoS0 RAM/PSRAM",
+  "verified_on": "2026-11-01"
+}

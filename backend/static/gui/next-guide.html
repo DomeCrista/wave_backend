@@ -1,0 +1,398 @@
+<section id="guida-avanzamento" class="card guide-section" aria-labelledby="guida-avanzamento-title" data-guide-section>
+  <div class="sec-head"><div><h2 id="guida-avanzamento-title">Avanzamento del sito</h2><p class="subtle">Che cosa è già disponibile e che cosa è ancora sperimentale o in attesa di specifica.</p></div></div>
+<div class="tscroll"><table class="gtable guide-table"><thead><tr><th scope="col">Area</th><th scope="col">Stato</th><th scope="col">Note</th></tr></thead><tbody><tr><th scope="row">Live</th><td><span class="pill pill--ok">Operativa</span></td><td>Stato ESP/backend, viaggio in corso con titolo modificabile, livello carburante, mappa con eventi di guida, misure con grafici, catalogo segnali e diagnostica.</td></tr><tr><th scope="row">Manovre di guida</th><td><span class="pill pill--warn">Sperimentale</span></td><td>Frenate, accelerazioni, sterzate e strattoni rilevati dall’ESP, con dettaglio, mappa di inizio/fine e traccia a 20 Hz, in Live e nel dettaglio viaggio. Verificate sul sito con dati di prova, non ancora con veicolo e broker reali; soglie non calibrate.</td></tr><tr><th scope="row">Driving Events (v2)</th><td><span class="pill pill--warn">Deprecata</span></td><td>Sostituita dalle manovre: la GUI non la usa più. Il codice e i dati restano consultabili finché non è decisa la rimozione.</td></tr><tr><th scope="row">Storico Viaggi</th><td><span class="pill pill--ok">Operativa</span></td><td>Ricerca, filtri, preferiti, griglia/lista, dettaglio con replay, modifiche con anteprima, export.</td></tr><tr><th scope="row">Guida</th><td><span class="pill pill--ok">Operativa</span></td><td>Questa pagina: significato di nomi, etichette e indicatori del sito. Si apre dalla voce in basso a sinistra nel menu.</td></tr><tr><th scope="row">Debug / Backup</th><td><span class="pill pill--ok">Operativa (legacy)</span></td><td>Interfaccia storica con archivio e replay, mantenuta come strumento di verifica.</td></tr><tr><th scope="row">Notifiche e Telegram</th><td><span class="pill pill--ok">Operativa</span></td><td>Eventi automatici e regole a soglia, avvisi sul sito e su Telegram, comandi del bot, cronologia.</td></tr><tr><th scope="row">Assistente</th><td><span class="pill pill--warn">Operativa (con limiti)</span></td><td>Commento di Gemini su ogni viaggio e cruscotto con richieste, successi, errori, token e latenza per modello. I testi sono stime; la quota del piano gratuito è limitata.</td></tr><tr><th scope="row">Coaching</th><td><span class="pill pill--warn">Operativa (con limiti)</span></td><td>Le abitudini di guida di ogni viaggio contro il tuo solito (mediana dei 10 viaggi precedenti), con KPI, grafici, obiettivo e un coach a cui fare domande. Le soglie sono prudenti e da tarare sull'uso reale.</td></tr><tr><th scope="row">Costi</th><td><span class="pill pill--ok">Operativa</span></td><td>Rifornimenti rilevati dal livello del serbatoio, prezzo MIMIT dal GPS, costo dei viaggi (FIFO). Litri consumati e costi dei viaggi sono stime.</td></tr><tr><th scope="row">Manutenzione</th><td><span class="pill pill--warn">Operativa (con limiti)</span></td><td>Scadenze per km e mesi, interventi con fatture e foto, componenti sul modello 3D. Gli intervalli preimpostati vanno confermati sul libretto.</td></tr><tr><th scope="row">Impostazioni</th><td><span class="pill pill--ok">Operativa</span></td><td>Rilevamento dei rifornimenti, carburante e prezzi ufficiali.</td></tr><tr><th scope="row">Sistema</th><td><span class="pill pill--ok">Operativa</span></td><td>Salute del backend (database, disco, memoria, MQTT, code) con card, grafici, controlli di salute e avviso sul disco. Memoria e carico solo sul server Linux.</td></tr><tr><th scope="row">Drive Score</th><td><span class="pill">Non valutabile</span></td><td>Il modello non è calibrato: non è uno zero e non è un giudizio sulla guida.</td></tr><tr><th scope="row">Modello carburante</th><td><span class="pill pill--warn">Sperimentale</span></td><td>Stima da modello empirico fornito dall’utente, senza correzione di temperatura, non validato.</td></tr><tr><th scope="row">Percentuale carburante</th><td><span class="pill pill--warn">Derivata</span></td><td>Calcolata dai litri del galleggiante e dalla capacità del serbatoio (44 L); il frame della percentuale (0x161) non è ancora acquisito.</td></tr><tr><th scope="row">Ricezione MQTT</th><td><span class="pill pill--warn">Dipende dal broker</span></td><td>Il sito mostra solo i dati effettivamente arrivati; ESP offline oltre 2 s senza nuovi publish.</td></tr></tbody></table></div><p class="subtle guide-footnote">Legenda stati: <span class="pill pill--ok">Operativa</span> disponibile · <span class="pill pill--warn">Sperimentale / derivata</span> disponibile con limiti dichiarati · <span class="pill">Da definire</span> non disponibile.</p>
+</section>
+<section id="guida-principi" class="card guide-section" aria-labelledby="guida-principi-title" data-guide-section>
+  <div class="sec-head"><div><h2 id="guida-principi-title">Come leggere i dati</h2><p class="subtle">Regole valide in tutte le pagine.</p></div></div>
+<div class="guide-group" data-guide-group><h3>Principi</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Personalizza pagina</dt><dd>Live, dettaglio viaggio, Costi, Manutenzione e Assistente sono a griglia: puoi spostare e ridimensionare le sezioni, nasconderle e ripristinarle. Il layout è salvato solo in questo browser.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Assente non significa zero</dt><dd>Se un dato non è arrivato il sito mostra «—» o «Non disponibile», mai 0. Uno zero è mostrato solo quando è stato davvero ricevuto.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Scaduto non significa valido</dt><dd>Un valore più vecchio di 2 secondi è «scaduto»: resta visibile in grigio con la sua età, ma non è presentato come attuale.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Stima non significa misura</dt><dd>I valori calcolati (carburante consumato, percentuale del serbatoio, tratti di percorso ricostruiti) sono sempre etichettati come stime o derivati.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Nessuna interpolazione silenziosa</dt><dd>Le lacune dei dati sono visibili (gap nei grafici, tratto rosso sul percorso) invece di essere riempite.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Raw non modificato</dt><dd>I dati ricevuti restano intatti; misure, eventi e viaggi sono letture ricalcolabili. Le modifiche ai viaggi hanno anteprima, conferma e annullamento.</dd></div>
+</dl></div><div class="guide-group" data-guide-group><h3>Qualità e freschezza</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>aggiornato</dt><dd>Qualità 1 · il valore è valido ed è stato osservato da meno di 2 secondi, con ESP online.</dd></div>
+  <div class="guide-term" data-guide-term><dt>scaduto</dt><dd>Qualità 2 · il valore ha 2 secondi o più oppure l’ESP è offline: è l’ultima lettura nota.</dd></div>
+  <div class="guide-term" data-guide-term><dt>fuori intervallo</dt><dd>Qualità 3 · il valore decodificato è fuori dai limiti del file DBC e non viene usato come misura.</dd></div>
+  <div class="guide-term" data-guide-term><dt>non osservato</dt><dd>Nessun frame ricevuto per quel segnale: non è un valore zero.</dd></div>
+  <div class="guide-term" data-guide-term><dt>ESP online / offline</dt><dd>Online se l’ultimo messaggio ricevuto ha età ≤ 2 secondi; ogni messaggio in arrivo (anche ripetuto o non salvato) riavvia il timer.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Età</dt><dd>Tempo trascorso da quando il segnale è stato osservato dal dispositivo, aggiornato localmente mentre aspetti il publish successivo.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Ultima ricezione</dt><dd>Orario in cui il backend ha ricevuto l’ultimo publish, con tempo trascorso.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Servizio telemetria</dt><dd>Stato del backend con HTTP e MQTT distinti: «Backend connesso · MQTT attivo», «Backend attivo · broker MQTT non raggiungibile (N tentativi falliti)» (il server funziona ma l’ESP non può consegnare dati nuovi), «MQTT disattivato», «degradato» o «Backend non raggiungibile».</dd></div>
+</dl></div>
+</section>
+<section id="guida-live" class="card guide-section" aria-labelledby="guida-live-title" data-guide-section>
+  <div class="sec-head"><div><h2 id="guida-live-title">Live</h2><p class="subtle">La pagina principale: telemetria in tempo reale del dispositivo selezionato.</p></div><span class="pill pill--ok">Operativa</span></div>
+<div class="guide-group" data-guide-group><h3>Sessione</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Dispositivo</dt><dd>Il dispositivo ESP selezionato. Il sito mostra un dispositivo alla volta; i dispositivi nascosti per scelta non compaiono nell’elenco ma i loro dati restano.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Stato ESP</dt><dd>«ESP online» se arrivano publish recenti, «ESP offline» altrimenti, «In attesa ESP» prima del primo dato.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Riprova</dt><dd>Rilancia subito la richiesta dati e conferma con un avviso; non cambia i dati.</dd></div>
+</dl></div><div class="guide-group" data-guide-group><h3>Panoramica · Viaggio in corso</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Viaggio in corso</dt><dd>Il viaggio legacy identificato da dispositivo, avvio (boot) e numero interno: un nuovo avvio dell’ESP inizia un nuovo viaggio. Non coincide per forza con un «viaggio» dello Storico, che si chiude a quadro spento o dopo 15 minuti di sosta.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Titolo del viaggio</dt><dd>Se non hai scelto un nome, è «Percorso» più la fascia oraria in cui il viaggio è iniziato: Mattutino (05–12), Pomeridiano (12–18), Serale (18–22), Notturno (22–05), ora locale del browser. Con la matita puoi dargli un nome (fino a 80 caratteri); il nome salvato sostituisce quello automatico.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Stato (badge in alto)</dt><dd>«Dati CAN» quando il viaggio è letto correttamente, «Recupero storico» durante il calcolo iniziale, «Publish interrotto» se l’ESP è offline, «In attesa» prima dei dati.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Distanza CAN</dt><dd>Somma dei progressi del contatore DISTANCE_ROUES (0x38D). È sempre «parziale»: il primo valore ricevuto non è lo zero dell’avvio. Gli intervalli non contigui sono omessi, non interpolati.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Dall’accensione ESP</dt><dd>Tempo trascorso dall’avvio dell’ESP (uptime), non dalla partenza dell’auto.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Carburante consumato · stimato</dt><dd>Litri stimati dal modello utente «user_puretech_warm_v1» su regime, coppia, pedale, aria e velocità. Esclude la correzione di temperatura e non è una misura.</dd></div>
+  <div class="guide-term" data-guide-term><dt>L/100 km (consumo medio)</dt><dd>Accanto ai litri consumati: litri stimati ÷ distanza, solo se carburante e distanza coprono esattamente lo stesso tempo osservato; altrimenti «—».</dd></div>
+  <div class="guide-term" data-guide-term><dt>Velocità</dt><dd>Proxy della velocità della ruota anteriore sinistra, non velocità GPS né tachimetro.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Livello carburante · galleggiante</dt><dd>Mostra due valori nello stesso riquadro: percentuale e litri. I litri sono quelli del galleggiante (segnale INFO_NIV_CARB, 0x612, passi di 0,5 L). La percentuale è litri ÷ 44 L (capacità del serbatoio dell’auto).</dd></div>
+  <div class="guide-term" data-guide-term><dt>Barra del livello</dt><dd>Rappresenta la percentuale; diventa grigia se il dato è scaduto o l’ESP è offline.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Modalità di guida</dt><dd>NORMAL, SPORT o ECO dal frame 0x56E, solo con DBC atteso; altri codici sono «non definito».</dd></div>
+  <div class="guide-term" data-guide-term><dt>Cinture</dt><dd>Guida e Passeggero: «Inserita» (codice 2) o «Non inserita» (codice 1). Le posteriori non sono disponibili.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Origine e qualità dei dati</dt><dd>Sezione a comparsa con i frame CAN usati e i limiti del calcolo.</dd></div>
+</dl></div><div class="guide-group" data-guide-group><h3>Posizione · Navigazione</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Badge GPS</dt><dd>«GPS valido» con fix attuale; «Fix assente» senza fix; «Ultima posizione» quando mostra l’ultimo punto noto.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Ultima posizione: … fa</dt><dd>Età dell’ultimo punto GPS valido, anche con ESP offline.</dd></div>
+  <div class="guide-term" data-guide-term><dt>2D / 3D</dt><dd>Vista piatta o inclinata con edifici in rilievo. Gli edifici sono un overlay opzionale e non cambiano le coordinate.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Segui / Percorso</dt><dd>Interruttore in alto: Segui centra la mappa sull’auto; Percorso mostra l’intero tragitto. Muovere la mappa a mano sospende l’inseguimento.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Centra</dt><dd>Riporta la vista sull’ultima posizione.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Schermo intero</dt><dd>Ingrandisce il pannello; Esc per tornare.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Eventi di guida (pulsante triangolo)</dt><dd>Mostra o nasconde sulla mappa gli eventi del viaggio in corso che hanno una posizione osservata. La scelta resta salvata nel browser.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Marker evento</dt><dd>Cerchio colorato con l’intensità più alta: rosso = Severa, arancione = Elevata, giallo = Moderata. Un numero indica più eventi vicini sullo schermo; toccandolo la mappa si avvicina. Un evento singolo apre il suo dettaglio in Driving Events.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Linea verde</dt><dd>Percorso costruito da posizioni GPS ricevute.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Tratto con gradiente rosso</dt><dd>Collegamento ricostruito tra due posizioni valide: il tragitto reale durante la lacuna non è noto.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Partenza / Ultimo punto</dt><dd>Primo punto valido del viaggio e ultima posizione valida ricevuta.</dd></div>
+</dl></div><div class="guide-group" data-guide-group><h3>Misure in tempo reale</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Regime motore</dt><dd>Giri al minuto del motore (giri/min).</dd></div>
+  <div class="guide-term" data-guide-term><dt>Temperatura esterna</dt><dd>Temperatura ambiente in °C dal quadro.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Carburante</dt><dd>Litri nel serbatoio dal galleggiante (0x612 INFO_NIV_CARB): è la stessa sorgente del riquadro «Livello carburante», con andamento.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Autonomia</dt><dd>Chilometri residui stimati dall’auto (AUTONOMY_KM).</dd></div>
+  <div class="guide-term" data-guide-term><dt>Marcia</dt><dd>Codice DBC della marcia; la traduzione in numero di marcia non è verificata.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Rete mobile</dt><dd>Potenza del segnale (RSSI in dBm) e tecnologia. Le cinque tacche sono indicative: non misurano velocità o qualità LTE.</dd></div>
+  <div class="guide-term" data-guide-term><dt>GNSS Fix</dt><dd>Stato del fix GPS, satelliti usati e HDOP. Le tacche contano i satelliti usati, non la potenza radio né la precisione.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Batteria ESP</dt><dd>Carica stimata in % della batteria del dispositivo (sensore MAX17048).</dd></div>
+  <div class="guide-term" data-guide-term><dt>Tensione batteria</dt><dd>Tensione della cella della batteria dell’ESP, in volt.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Variazione carica</dt><dd>Variazione media della carica in %/h: positiva = in carica stimata, negativa = in scarica stimata.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Stato batteria ESP</dt><dd>Sintesi di carica/scarica; sorgente di alimentazione e caricatore non sono rilevabili.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Sparkline (mini grafico)</dt><dd>Curva dei campioni ricevuti; il rosso indica tratti ricostruiti. Il numero di campioni dipende dalla «Finestra grafici».</dd></div>
+  <div class="guide-term" data-guide-term><dt>Personalizza misure e grafici</dt><dd>Scegli la finestra (campioni) e aggiungi, sposta o rimuovi i widget; le preferenze restano nel browser.</dd></div>
+</dl></div><div class="guide-group" data-guide-group><h3>Dati e diagnostica</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Andamento</dt><dd>Grafico di un segnale a scelta sui campioni reali ricevuti, con gap interrotti.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Tutti i segnali</dt><dd>Catalogo ricercabile dei segnali decodificati dal DBC, raggruppati per categoria, con ID CAN e livello di verifica.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Mostra non ricevuti</dt><dd>Include anche i segnali previsti ma non ancora arrivati.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Diagnostica</dt><dd>Salute di CAN, modem/MQTT, GNSS, firmware, identità del publish e snapshot dei frame CAN grezzi.</dd></div>
+  <div class="guide-term" data-guide-term><dt>ID CAN</dt><dd>Identificativo esadecimale del messaggio sul bus (per esempio 0x612).</dd></div>
+  <div class="guide-term" data-guide-term><dt>DLC</dt><dd>Numero di byte del frame CAN.</dd></div>
+</dl></div>
+</section>
+<section id="guida-manovre" class="card guide-section" aria-labelledby="guida-manovre-title" data-guide-section>
+  <div class="sec-head"><div><h2 id="guida-manovre-title">Manovre di guida</h2><p class="subtle">Frenate, accelerazioni, sterzate e strattoni rilevati dall’ESP e inviati a fine manovra, con la traccia di ciò che è successo. Nessun punteggio: le soglie non sono ancora calibrate.</p></div><span class="pill pill--warn">Sperimentale</span></div>
+<div class="guide-group" data-guide-group><h3>Elenco</h3><p class="subtle">Una riga per manovra, dalla più recente. La lista è alta quanto il dettaglio e scorre al suo interno; su schermi stretti passa sopra il dettaglio.</p>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Icona a sinistra</dt><dd>Tipo della manovra: freno (frenata), tachimetro (accelerazione), frecce (sterzata), fulmine (strattone). Se la manovra ha più componenti, al suo posto compare uno stack di livelli con il numero, per esempio «×3».</dd></div>
+  <div class="guide-term" data-guide-term><dt>Fila di piccole icone</dt><dd>Un cerchietto per ciascun componente, in ordine di tempo (fino a 4, poi «+N»). Il colore indica l’intensità; passando il mouse si leggono tipo, inizio e durata.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Bordo colorato e badge</dt><dd>Intensità della manovra: Lieve (azzurro), Media (giallo), Forte (rosso). Sotto il badge c’è la durata.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Orario non disponibile</dt><dd>L’ESP non aveva l’ora UTC: è noto solo l’orologio del dispositivo, quindi non c’è una data.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Triangolo di avviso</dt><dd>Dati incompleti: alcuni segnali usati dalla manovra sono mancati, la misura è meno affidabile.</dd></div>
+</dl></div><div class="guide-group" data-guide-group><h3>Dettaglio</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Velocità (inizio → fine)</dt><dd>Velocità del veicolo all’inizio e alla fine della manovra, in km/h.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Decel. max</dt><dd>Massima decelerazione longitudinale, in m/s².</dd></div>
+  <div class="guide-term" data-guide-term><dt>Acc. laterale max</dt><dd>Massima accelerazione laterale, in m/s².</dd></div>
+  <div class="guide-term" data-guide-term><dt>Velocità massima di sterzo</dt><dd>Massima velocità di rotazione dello sterzo, in gradi al secondo.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Cambi di marcia</dt><dd>Numero di cambi marcia durante la manovra.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Componente</dt><dd>Parte della manovra con un tipo e un’intensità propri. Il picco è in m/s² per frenate e accelerazioni, in m/s³ per sterzate e strattoni.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Quando nella manovra</dt><dd>Barra che mostra dove cade il componente rispetto alla durata totale: la parte colorata va dall’inizio alla fine del componente (almeno il 3% della barra per renderla visibile).</dd></div>
+  <div class="guide-term" data-guide-term><dt>Segnale perso</dt><dd>Durante il componente un segnale necessario è mancato: nel grafico appare come interruzione, non come zero.</dd></div>
+</dl></div><div class="guide-group" data-guide-group><h3>Mappa e traccia</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Mappa con A e B</dt><dd>A (verde) è l’inizio della manovra, B (rosso) la fine; sotto la mappa le coordinate. Se manca una delle due posizioni si vede solo l’altra; se mancano entrambe, o la mappa non si carica, compare un messaggio.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Segnale della traccia</dt><dd>Le pillole sotto il dettaglio scelgono il segnale del grafico: velocità, accelerazione longitudinale e laterale, imbardata, angolo sterzo, pressione freno, pedale, giri motore, marcia.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Grafico a 20 Hz</dt><dd>Asse orizzontale in secondi dall’inizio della manovra (può partire da valori negativi: il prima). Gli interstizi restano vuoti, senza collegare i punti.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Stato della traccia</dt><dd>Completa, in arrivo, incompleta, incoerente o non disponibile; compare tra i badge di qualità.</dd></div>
+</dl></div><div class="guide-group" data-guide-group><h3>Qualità</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Dati completi / incompleti</dt><dd>Badge verde se tutti i segnali usati sono arrivati, giallo se qualcuno è mancato. Gli altri badge elencano campioni persi e limiti della manovra (per esempio manovra lunga divisa in due o posizione non disponibile).</dd></div>
+</dl></div>
+</section>
+<section id="guida-driving" class="card guide-section" aria-labelledby="guida-driving-title" data-guide-section>
+  <div class="sec-head"><div><h2 id="guida-driving-title">Driving Events (v2)</h2><p class="subtle">Eventi di guida del vecchio rilevatore (v2), sostituiti dalle manovre di guida e non più mostrati dalla GUI: queste voci restano come riferimento per i dati già registrati.</p></div><span class="pill pill--warn">Deprecata</span></div>
+<div class="guide-group" data-guide-group><h3>Le 23 categorie evento</h3><p class="subtle">Il numero è l’identificativo wire della categoria, non un punteggio. Un solo episodio può attivare più categorie, quindi i conteggi non sono manovre indipendenti.</p>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>1 · Accelerazione brusca</dt><dd>Aumento di velocità con accelerazione longitudinale sopra la soglia più alta. Non richiede di premere bruscamente il pedale.</dd></div>
+  <div class="guide-term" data-guide-term><dt>2 · Accelerazione moderata</dt><dd>Accelerazione sopra una soglia inferiore a quella brusca; può descrivere la stessa manovra.</dd></div>
+  <div class="guide-term" data-guide-term><dt>3 · Frenata brusca</dt><dd>Decelerazione elevata. Il nome non prova da solo l’uso del pedale freno.</dd></div>
+  <div class="guide-term" data-guide-term><dt>4 · Frenata moderata</dt><dd>Decelerazione sopra una soglia inferiore a quella brusca.</dd></div>
+  <div class="guide-term" data-guide-term><dt>5 · Curva intensa</dt><dd>Accelerazione laterale sopra la soglia più alta: classifica il segnale, non giudica la sicurezza della curva.</dd></div>
+  <div class="guide-term" data-guide-term><dt>6 · Accelerazione laterale elevata</dt><dd>Spinta laterale sopra una soglia inferiore a Curva intensa.</dd></div>
+  <div class="guide-term" data-guide-term><dt>7 · Variazione brusca di accelerazione</dt><dd>Jerk longitudinale (m/s³): l’accelerazione avanti/indietro cambia in fretta, per esempio uno strattone entrando o uscendo da un’accelerata o da una frenata. La tile indica il verso (accelerazione in aumento o in diminuzione), la fase prima → dopo (accelerazione o decelerazione, dal segno dell’accelerazione misurata) e i valori di acceleratore e freno prima → dopo.</dd></div>
+  <div class="guide-term" data-guide-term><dt>8 · Variazione brusca della spinta laterale</dt><dd>Jerk laterale (m/s³): l’accelerazione destra/sinistra cambia rapidamente.</dd></div>
+  <div class="guide-term" data-guide-term><dt>9 · Applicazione pedale</dt><dd>Aumento rapido della posizione dell’acceleratore; il picco è in %/s.</dd></div>
+  <div class="guide-term" data-guide-term><dt>10 · Rilascio pedale</dt><dd>Riduzione rapida della posizione dell’acceleratore; il picco è in %/s.</dd></div>
+  <div class="guide-term" data-guide-term><dt>11 · Sterzo brusco</dt><dd>Volante che cambia rapidamente (veicolo ad almeno 10 km/h); la misura è la velocità di sterzo in °/s.</dd></div>
+  <div class="guide-term" data-guide-term><dt>12 · Frenata in curva</dt><dd>Decelerazione e accelerazione laterale insieme sopra i criteri; il picco è un indice combinato.</dd></div>
+  <div class="guide-term" data-guide-term><dt>13 · Accelerazione e frenata</dt><dd>Accelerazione seguita da una decelerazione qualificata entro 5 s.</dd></div>
+  <div class="guide-term" data-guide-term><dt>14 · Frenata e accelerazione</dt><dd>Decelerazione seguita da accelerazione qualificata entro 5 s.</dd></div>
+  <div class="guide-term" data-guide-term><dt>15 · Stop e ripartenze</dt><dd>Ripetute transizioni fermo/movimento in una finestra recente (traffico o coda); conta transizioni, non cicli.</dd></div>
+  <div class="guide-term" data-guide-term><dt>16 · Sosta al minimo</dt><dd>Velocità sotto 1 km/h e regime sopra 500 giri/min per almeno 60 s.</dd></div>
+  <div class="guide-term" data-guide-term><dt>17 · Regime elevato</dt><dd>Regime motore sopra la soglia del detector; la metrica può essere ponderata.</dd></div>
+  <div class="guide-term" data-guide-term><dt>18 · Cambio marcia inferito</dt><dd>Non è una lettura diretta del cambio: il firmware nota che il segnale marcia (0x348, indici 0–6) cambia e, entro 500 ms, vede un jerk longitudinale di almeno 5 m/s³ (con il segnale frizione valido). È un’inferenza: non rileva ogni cambio e può scambiare per cambio uno strattone. La tile mostra picco di jerk, indice marcia e segnale frizione al picco (codici non tradotti nella marcia innestata), regime e velocità prima → dopo.</dd></div>
+  <div class="guide-term" data-guide-term><dt>19 · Probabile freno motore</dt><dd>Inferenza: acceleratore rilasciato, veicolo in marcia, coppia negativa e decelerazione, freni inattivi.</dd></div>
+  <div class="guide-term" data-guide-term><dt>20 · Carico elevato</dt><dd>Richiederebbe un segnale di carico motore elevato. Non disponibile nel profilo attuale; non indica il peso trasportato.</dd></div>
+  <div class="guide-term" data-guide-term><dt>21 · Disaccordo velocità ruote</dt><dd>Differenza persistente tra le velocità delle quattro ruote; indicatore sperimentale, non prova di slittamento o guasto.</dd></div>
+  <div class="guide-term" data-guide-term><dt>22 · Possibile intervento stabilità</dt><dd>Richiederebbe un segnale validato del sistema di stabilità. Non disponibile nel profilo attuale.</dd></div>
+  <div class="guide-term" data-guide-term><dt>23 · Sequenza inefficiente</dt><dd>Bassa velocità, giri elevati e acceleratore premuto per un tempo prolungato; non misura lo spreco di carburante.</dd></div>
+</dl></div><div class="guide-group" data-guide-group><h3>Intensità e misure</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Intensità</dt><dd>Livello interno dell’evento rispetto alle soglie del detector: Moderata, Elevata o Severa. Non è una scala di rischio validata. Nome della categoria e intensità sono campi distinti: una «Frenata brusca» può avere intensità Moderata.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Severa</dt><dd>Colore rosso sulla mappa. È l’intensità più alta.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Elevata</dt><dd>Colore arancione sulla mappa.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Moderata</dt><dd>Colore giallo sulla mappa.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Massima: …</dt><dd>In un gruppo di eventi vicini, l’intensità più alta tra le rilevazioni.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Picco</dt><dd>Valore massimo della metrica del detector nell’evento. Non sempre è una misura fisica diretta (indici combinati o ponderati).</dd></div>
+  <div class="guide-term" data-guide-term><dt>Velocità ai campioni</dt><dd>Velocità prima → dopo l’evento (per esempio 16,3 → 13 km/h) dai campioni iniziale e finale.</dd></div>
+</dl></div><div class="guide-group" data-guide-group><h3>Famiglie di eventi</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Accelerazioni e pedale</dt><dd>Categorie 1, 2, 9, 10.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Frenate</dt><dd>Categorie 3, 4, 19.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Curve e sterzo</dt><dd>Categorie 5, 6, 11.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Jerk</dt><dd>Categorie 7, 8.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Manovre combinate e traffico</dt><dd>Categorie 12, 13, 14, 15.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Motore e trasmissione</dt><dd>Categorie 16, 17, 18, 20, 23.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Ruote e stabilità</dt><dd>Categorie 21, 22.</dd></div>
+</dl></div><div class="guide-group" data-guide-group><h3>Badge «Dati ricevuti»</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Evidenza completa</dt><dd>Trasporto completo e contesto/frame originali presenti.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Evidenza ridotta</dt><dd>Compare su quasi tutti gli eventi: il firmware segnala sempre contesto e frame raw troncati (circa 8 campioni di contesto e 40 frame CAN per evento, limite di memoria dell’ESP). Il riepilogo è completo e arrivato per intero; non indica pacchetti persi né un evento meno affidabile.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Solo riepilogo</dt><dd>Manca la finestra di contesto, ma restano campioni iniziale/finale e picco.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Dati in arrivo / incompleti</dt><dd>La ricezione della revisione non è ancora completa.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Dati da verificare</dt><dd>Il riepilogo non è utilizzabile per l’analisi descrittiva; i motivi sono nei dettagli.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Riepilogo in attesa</dt><dd>L’evento è noto ma il riepilogo non è ancora arrivato.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Analisi disponibile / non disponibile</dt><dd>Indica se l’evento può contribuire ai conteggi sperimentali (serve la revisione 2 coerente).</dd></div>
+</dl></div><div class="guide-group" data-guide-group><h3>Elenco, filtri e dettaglio</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Viaggio in corso</dt><dd>In questa pagina compaiono solo gli eventi dell’avvio (boot) attuale del dispositivo; quelli dei viaggi passati si consultano nello Storico Viaggi.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Sequenza ravvicinata / gruppo visivo</dt><dd>Raggruppamento solo grafico di eventi caricati: intervallo ≤ 3 s, durata ≤ 12 s e distanza ≤ 100 m quando la posizione è nota. Non fonde i dati: ogni rilevazione resta consultabile.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Raggruppa eventi vicini</dt><dd>Interruttore che attiva o disattiva il gruppo visivo.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Griglia / Lista</dt><dd>Due modi di vedere gli stessi eventi; la lista ha colonne Evento, Momento, Durata, Intensità, Dati ricevuti.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Momento</dt><dd>Orario reale dell’evento (ora locale, con data se non è di oggi) quando il dispositivo ha un riferimento UTC valido; altrimenti «13:07 dall’avvio» = minuti:secondi dall’avvio del dispositivo.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Durata</dt><dd>Secondi tra inizio e fine dell’evento (o del gruppo).</dd></div>
+  <div class="guide-term" data-guide-term><dt>Dati ricevuti</dt><dd>Il badge di qualità/evidenza (sezione precedente).</dd></div>
+  <div class="guide-term" data-guide-term><dt>Valore principale</dt><dd>Misura più coerente con la categoria: per accelerazioni e frenate la velocità di partenza → arrivo dell’evento; per curve, sterzo, jerk e pedale il picco della categoria (con la velocità come secondo riquadro). Per un gruppo mostra il numero di rilevazioni.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Rilevazioni in ordine cronologico</dt><dd>In una sequenza ravvicinata ogni occorrenza è elencata nell’ordine in cui è avvenuta, con orario, valore principale e intensità.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Selezione dalla mappa</dt><dd>Toccando un evento sulla mappa Live la sezione Driving Events si apre sulla sua scheda espansa e chiude tutte le altre.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Mappa dell’evento</dt><dd>Mappa OpenStreetMap navigabile (trascina, zoom con più/meno, rotella o pizzico) con il punto GNSS osservato all’inizio dell’evento; in un gruppo i punti sono numerati in ordine cronologico. Non indica il percorso.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Direzione</dt><dd>Per sterzo brusco e curve è il segno del picco misurato (velocità di sterzo o accelerazione laterale). Segno positivo = destra (senso orario), negativo = sinistra; l’angolo del volante prima e dopo non è registrato nell’evento.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Dettagli evento</dt><dd>Apre il pannello «Dettaglio evento» in fondo alla sezione, con campioni, grafico per segnale e frame CAN originali dell’evento.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Boot / avvio</dt><dd>Una sessione di accensione dell’ESP. Identifica il viaggio in corso; viene riazzerata a ogni riavvio del dispositivo.</dd></div>
+  <div class="guide-term" data-guide-term><dt>ID evento</dt><dd>Numero dell’evento nella sessione di acquisizione dell’ESP (per esempio «evento 7142»).</dd></div>
+  <div class="guide-term" data-guide-term><dt>Famiglia di eventi</dt><dd>Insieme di categorie affini, usato come scelta rapida (vedi elenco sotto).</dd></div>
+  <div class="guide-term" data-guide-term><dt>Ricezione dei dati</dt><dd>Filtro: «Completa» o «Dati mancanti».</dd></div>
+  <div class="guide-term" data-guide-term><dt>Disponibilità dell’analisi</dt><dd>Filtro: eventi con o senza analisi descrittiva disponibile.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Dettaglio evento / Evidenze</dt><dd>Campioni originali e frame CAN registrati attorno all’evento, con grafico per segnale.</dd></div>
+</dl></div><div class="guide-group" data-guide-group><h3>Analisi e qualità del viaggio</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Drive Score</dt><dd>Punteggio 0–100 del viaggio calcolato dalle manovre (per 100 km, pesate per tipo e gravità). È <strong>provvisorio</strong>: parametri non calibrati su guide reali. «Non valutabile» se mancano dati manovre o il viaggio è troppo breve; non è zero né una valutazione negativa.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Eventi ricevuti</dt><dd>Rilevazioni arrivate per il viaggio.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Manovre conteggiate</dt><dd>Eventi «accreditati» dopo aver tolto doppioni (per esempio accelerazione moderata e brusca della stessa manovra).</dd></div>
+  <div class="guide-term" data-guide-term><dt>Distanza osservata</dt><dd>Chilometri ricavati dal contatore ruote sui dati CAN disponibili.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Qualità dei dati</dt><dd>Punteggio 0–100 sulla completezza dell’acquisizione, separato dalla qualità della guida.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Copertura telemetria</dt><dd>Percentuale del viaggio con telemetria osservata.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Consegna eventi</dt><dd>Quanta parte degli eventi attesi è arrivata. I buchi nella sequenza dei pacchetti non provano una perdita in rete (QoS 0).</dd></div>
+  <div class="guide-term" data-guide-term><dt>Guida / Sosta osservata</dt><dd>Ore di guida e secondi di sosta osservati.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Disaccordi ruote</dt><dd>Episodi di differenza tra le ruote: un indicatore, non una misura di usura.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Metriche per categoria</dt><dd>Per ogni categoria: eventi, manovre, per 100 km, per ora e durata osservata.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Energia e carburante</dt><dd>Carburante del viaggio e riferimenti esterni (per esempio consumi dichiarati dall’app del costruttore) usati per confronto.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Regime motore</dt><dd>Secondi osservati in ciascuna fascia di giri/min.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Ricalcola analisi</dt><dd>Mette in coda il ricalcolo del riepilogo del viaggio.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Limite letto dalla telecamera</dt><dd>Il limite di velocità che la telecamera frontale dell’auto ha letto sui cartelli (non una mappa). Resta valido finché non legge il cartello successivo e può differire dal quadro strumenti. Oltre il limite si conta solo sopra la tolleranza di 5 km/h (5 % oltre i 100); i primi 150 m dopo un cartello più basso non contano. Non entra nel punteggio.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Limite dubbio</dt><dd>Dopo un cartello più basso non hai mai rallentato: di solito è il cartello di una rampa o di uno svincolo, che la telecamera tiene anche sulla strada veloce. Sono dubbi anche i limiti di 10 e 20 km/h, letti di rado e non ancora verificati. Quel tratto non è contato come eccesso.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Limite corrente</dt><dd>Scheda della Live: il cartello letto dalla telecamera, la tua velocità e il margine («+12 km/h oltre», «−8 km/h nei limiti»). Grigio nei limiti o nella tolleranza, ambra fino a 10 km/h oltre la tolleranza, rosso oltre. Nel cockpit lo stesso margine compare sotto il cartello solo quando sei oltre.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Limite successivo</dt><dd>Nel Replay: il prossimo cartello letto in quel viaggio e i metri che mancano (dalla distanza percorsa). Nella Live la telecamera non vede il cartello davanti: il sito mostra un «probabile 50 tra ~400 m» solo quando almeno due tuoi viaggi precedenti, nella stessa direzione, hanno letto lì quel cambio.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Limite appreso</dt><dd>Un cambio di limite imparato dai tuoi viaggi: punti di circa 30 m, direzione di marcia entro 30°, almeno due viaggi concordi. È una stima: senza la forma delle strade, in curva o a un incrocio può sbagliare. Le posizioni restano sul tuo server e non vanno all’assistente.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Quota e pendenza (Live)</dt><dd>La quota del GPS con il fix 3D e la pendenza calcolata sugli ultimi 150 m percorsi. La quota GPS oscilla di qualche metro: è una stima.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Gomme nel tempo</dt><dd>Grafico in Manutenzione: lo scarto di ogni ruota dalla taratura viaggio dopo viaggio, con la soglia di 1,5 ‰. Una ruota che sale verso la soglia gira più veloce delle altre: controlla la pressione. Sperimentale.</dd></div>
+</dl></div>
+</section>
+<section id="guida-storico" class="card guide-section" aria-labelledby="guida-storico-title" data-guide-section>
+  <div class="sec-head"><div><h2 id="guida-storico-title">Storico Viaggi e dettaglio</h2><p class="subtle">Archivio dei viaggi registrati, con ricerca, replay ed esportazione.</p></div><span class="pill pill--ok">Operativa</span></div>
+<div class="guide-group" data-guide-group><h3>Elenco viaggi</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Viaggio (fisico)</dt><dd>Un tragitto ricostruito dai dati: si chiude quando si spegne il quadro, oppure dopo 15 minuti continui di sosta (regime 0 e velocità ≤ 1 km/h). Lo spegnimento automatico dello Start&amp;Stop non lo interrompe; un buco di dati &gt; 5 s lo rende «parziale». Un viaggio può unire più avvii dell’ESP se sono contigui.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Nome del viaggio</dt><dd>Nome assegnato nello Storico; se manca, quello dato dalla Live (per esempio «Percorso Notturno»); altrimenti «Viaggio N»; può essere cambiato con anteprima e conferma.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Distanza / Inizio / Fine / Durata</dt><dd>Dati del viaggio; gli orari seguono l’UTC quando gli scostamenti tra avvii sono stabili entro 5 s, altrimenti il tempo del dispositivo.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Drive Score</dt><dd>Come in Storico Viaggi: punteggio provvisorio dalle manovre. Il tuo giudizio (Calmo/Normale/Sportivo) serve a tarare il modello.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Preferiti (stella)</dt><dd>Segnalibri salvati nel database, uguali su ogni dispositivo.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Cestino</dt><dd>Rimuove il viaggio dalla lista attiva, con conferma. I dati acquisiti non vengono cancellati.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Stato: Attivo / Archiviato / Rimosso</dt><dd>Stato logico di gestione. Archiviare e rimuovere sono reversibili.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Dati acquisiti: Con dati CAN / Eventi incompleti</dt><dd>«Con dati CAN» se nel viaggio c’è almeno un frame CAN osservato di recente; «Eventi incompleti» se mancano. Indipendente dal Drive Score.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Solo con eventi</dt><dd>Mostra i viaggi con almeno un Driving Event.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Ricerca avanzata</dt><dd>Filtri per dispositivo, stato, ordine e categoria di dati.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Riepilogo del viaggio</dt><dd>Eventi totali, medie temporali, litri stimati e L/100 km (modello senza temperatura), copertura distanza e percorso osservato.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Copertura distanza</dt><dd>Quanta parte del tragitto ha un contatore ruote utilizzabile.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Percorso (mappa navigabile)</dt><dd>Tracciato osservato con pan, zoom e «Mostra tutto»; i collegamenti ricostruiti sono distinti.</dd></div>
+</dl></div><div class="guide-group" data-guide-group><h3>Dettaglio, replay e modifiche</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Replay</dt><dd>Riproduce i dati registrati (Play, Riavvia, evento precedente/successivo, velocità 0,5×–4×). I gap non vengono interpolati.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Segnale CAN</dt><dd>Seleziona il segnale mostrato nel grafico del replay, con qualità e provenienza.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Timeline eventi</dt><dd>Eventi in ordine di acquisizione sul tempo del viaggio.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Eventi dello stesso boot senza summary</dt><dd>Eventi senza riepilogo: non si conosce il tempo e non sono posizionati sul viaggio.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Confini, divisione e unione</dt><dd>Modifiche ai segmenti del viaggio (inizio/fine in µs monotoni), divisione al campione corrente, unione con un altro viaggio.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Anteprima → Conferma</dt><dd>Ogni modifica mostra prima l’impatto; la preview vale 10 minuti e può essere annullata dalla cronologia.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Cronologia delle modifiche</dt><dd>Elenco delle operazioni con possibilità di annullare l’ultima.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Crea viaggio con dati già acquisiti</dt><dd>Costruisce un viaggio da intervalli di un boot; i dati già assegnati si trasferiscono solo con scelta esplicita.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Export</dt><dd>Metadati JSON, eventi CSV/JSON, segnali CSV, tracciato GeoJSON, snapshot ed evidenze CAN in formato SavvyCAN; a pagine. Non sono catture complete del bus.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Clima acceso</dt><dd>Minuti in cui l’aria condizionata sta raffreddando: lo si riconosce dalla sonda dell’evaporatore, fredda (sotto 8 °C e almeno 2 °C sotto l’aria in ingresso). È un indicatore indiretto, in ritardo di qualche decina di secondi quando si spegne. Il ventilatore da solo non conta (soffia quasi sempre).</dd></div>
+  <div class="guide-term" data-guide-term><dt>Compressore (a scatti)</dt><dd>Col clima acceso il compressore si innesta e si stacca ogni 14 secondi circa: la sonda dell’evaporatore sale e scende fra 3 e 7 °C. La quota di tempo con la sonda in discesa è una stima di quanto lavora.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Litri nel frattempo (clima)</dt><dd>Carburante stimato dal modello mentre il clima era acceso. Non è il costo del clima: il modello di consumo non vede il carico del compressore, quindi nessun costo viene attribuito finché la prova del backend non dice il contrario.</dd></div>
+  <div class="guide-term" data-guide-term><dt>µs (microsecondi)</dt><dd>Unità dei tempi monotoni del dispositivo (1 s = 1 000 000 µs).</dd></div>
+</dl></div>
+</section>
+<section id="guida-notifiche" class="card guide-section" aria-labelledby="guida-notifiche-title" data-guide-section>
+  <div class="sec-head"><div><h2 id="guida-notifiche-title">Notifiche, telefono e Telegram</h2><p class="subtle">Avvisi sul sito, sul telefono (webapp) e sul bot Telegram privato, con eventi automatici e regole a soglia.</p></div><span class="pill pill--ok">Operativa</span></div>
+<div class="guide-group" data-guide-group><h3>Webapp sul telefono</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Webapp</dt><dd>Dal telefono il sito si apre su <code>/app</code>: cinque schede in basso (Auto, Viaggi, Costi, Assistente, Altro), pensate per l'uso con una mano. Funziona anche senza rete con gli ultimi dati («Sei offline»). Altro → «Sito completo» torna alla versione desktop.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Installarla su iPhone</dt><dd>In Safari: Condividi → «Aggiungi alla schermata Home». Si apre a schermo intero dall'icona WAVE, come un'app.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Notifiche sul telefono</dt><dd>Si attivano dall'app nuova in Notifiche → Canali → «Attiva su questo dispositivo»; poi scegli evento per evento cosa ricevere con l'interruttore «Telefono», accanto a Telegram. Il tocco apre la pagina che riguarda l'avviso, nella stessa app da cui le hai attivate (anche la webapp classica: Altro → «Attiva le notifiche»). Su iPhone arrivano solo all'app aggiunta alla schermata Home; se avevi attivato quella vecchia, rimuovi la sua voce dall'elenco dei dispositivi per non ricevere ogni avviso due volte.</dd></div>
+</dl></div>
+<div class="guide-group" data-guide-group><h3>Telegram</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Bot Telegram</dt><dd>Le notifiche arrivano anche su una chat privata di Telegram. Lo stato del collegamento e «Invia messaggio di prova» sono nella pagina Notifiche. Se Telegram non risponde, il sito funziona come prima e il messaggio viene riprovato.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Comandi del bot</dt><dd><code>/stato</code>, <code>/ultimoviaggio</code>, <code>/settimana</code> (i viaggi della settimana in corso) e <code>/aiuto</code>. Rispondono solo alla chat configurata.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Link nei messaggi</dt><dd>Puntano all’indirizzo pubblico del sito (e, se impostato, a quello di casa).</dd></div>
+</dl></div><div class="guide-group" data-guide-group><h3>Eventi automatici</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Viaggio iniziato · Parcheggio salvato · Viaggio concluso</dt><dd>Avvisi che non dipendono da un valore. A fine viaggio il messaggio contiene distanza, durata, velocità massima, punteggio e manovre; il commento dell’assistente, quando è pronto, si aggiunge allo <b>stesso</b> messaggio.</dd></div>
+  <div class="guide-term" data-guide-term><dt>ESP offline · ESP di nuovo online</dt><dd>Scatta se l’ESP tace da almeno 2 minuti <b>e</b> l’ultimo viaggio non è concluso: un quadro spento regolare non dà allarmi.</dd></div>
+  <div class="guide-term" data-guide-term><dt>MQTT non raggiungibile · Backend sovraccarico</dt><dd>Problemi del sistema, non dell’auto.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Rifornimento rilevato</dt><dd>Avviso con i litri e il prezzo trovati, con i pulsanti per confermare o modificare (vedi Costi).</dd></div>
+  <div class="guide-term" data-guide-term><dt>Riepilogo settimanale</dt><dd>Ogni lunedì (di default alle 8, ora italiana, regolabile) arriva su Telegram la settimana appena finita: viaggi, km, ore, consumo, spesa, stile di guida che hai giudicato e il confronto con la settimana prima. Il consumo e il costo del carburante consumato sono stime. Una settimana senza viaggi non genera messaggi.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Commento settimanale dell’assistente</dt><dd>Qualche riga scritta da Gemini sulla settimana, aggiunta allo stesso messaggio. Si può spegnere a parte («Scrivi dopo ogni riepilogo») e riceve solo numeri aggregati, mai date esatte né luoghi.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Manutenzione in scadenza</dt><dd>Una notifica per voce e per stato (in scadenza o scaduta), con km o giorni mancanti e il link a Manutenzione.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Commento dell’assistente</dt><dd>Due interruttori: «Scrivi dopo ogni viaggio» e «Aggiungi a Telegram».</dd></div>
+  <div class="guide-term" data-guide-term><dt>Interruttori di un evento</dt><dd>Per ogni evento scegli se è attivo, se compare sul sito e se arriva su Telegram.</dd></div>
+</dl></div><div class="guide-group" data-guide-group><h3>Regole di notifica e cronologia</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Regola</dt><dd>Valore da controllare, condizione, soglia, importanza, dispositivo e ripetizione (una volta per superamento, oppure ogni minuto, 5 minuti, 15 minuti o ora finché persiste). Valori mancanti, scaduti o non validi non generano notifiche.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Toast e campanella</dt><dd>La notifica compare sul sito quando la condizione diventa vera, anche con il browser chiuso: resta nella cronologia finché non la leggi.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Cronologia</dt><dd>Elenco delle notifiche ricevute; «Segna tutte come lette» le chiude in una volta.</dd></div>
+</dl></div>
+</section>
+<section id="guida-assistente" class="card guide-section" aria-labelledby="guida-assistente-title" data-guide-section>
+  <div class="sec-head"><div><h2 id="guida-assistente-title">Assistente</h2><p class="subtle">Commenti sui viaggi scritti da Gemini e cruscotto delle richieste fatte.</p></div><span class="pill pill--ok">Operativa</span></div>
+<div class="guide-group" data-guide-group><h3>Commento del viaggio</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Commento dell’assistente</dt><dd>Testo scritto da Gemini per un viaggio concluso: titolo, riassunto, giudizio sullo stile, previsioni e un consiglio. È salvato nel database e non si riscrive se i dati non cambiano; «Riscrivi» è sempre una scelta tua. Sono <b>stime</b>, non misure.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Dove compare il commento</dt><dd>Nella riga espansa dello Storico, nella scheda «Commento dell’assistente» del dettaglio viaggio e nel riepilogo dell’ultimo viaggio della Live; le schede si spostano e si nascondono come le altre.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Che dati escono</dt><dd>Solo riepiloghi del viaggio: nessun identificativo né orario esatto. Le coordinate di partenza e arrivo escono solo arrotondate a circa 1 km.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Guida calma · normale · sportiva · stile non valutabile</dt><dd>Il giudizio dell’assistente sullo stile di guida; «non valutabile» quando i dati non bastano.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Confidenza</dt><dd>Quanto l’assistente si fida di una previsione: bassa, media o alta.</dd></div>
+</dl></div><div class="guide-group" data-guide-group><h3>Modelli e quota</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Catena di modelli</dt><dd>I modelli sono provati in ordine: <b>Principale</b> scrive per primo, gli <b>Alternativi</b> intervengono se il precedente non risponde o ha finito la quota, il <b>Ripiego</b> è l’ultima rete (più leggero, con molte richieste).</dd></div>
+  <div class="guide-term" data-guide-term><dt>Piano gratuito</dt><dd>Ogni modello ha un limite di richieste al minuto e al giorno. Il sito si ferma all’80 % del limite giornaliero (il «tetto») e la quota si azzera a mezzanotte in California.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Ragionamento</dt><dd>Quanto il modello riflette prima di rispondere: basso, medio, alto o spento. Conta nei token di output.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Disattivato · Quota esaurita · Tetto raggiunto</dt><dd>Stato di un modello: non trovato o rifiutato dal servizio, quota giornaliera finita, oppure tetto dell’80 % raggiunto.</dd></div>
+</dl></div><div class="guide-group" data-guide-group><h3>Cruscotto</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Periodo e modello</dt><dd>Ultima ora, 24 ore, 7 giorni o 30 giorni; il filtro per modello vale per card e grafici.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Richieste · Tasso di successo · Errori</dt><dd>Chiamate reali fatte a Google nel periodo, quante sono andate a buon fine e quante no. Una risposta scartata perché contiene numeri non presenti nei dati conta come errore.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Tipi di errore</dt><dd>Servizio non disponibile (5xx o rete), nessuna risposta in tempo, limite al minuto, quota giornaliera esaurita, modello non trovato, chiave rifiutata, risposta non valida o scartata.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Token di input · Token di output</dt><dd>Quanto testo è stato inviato e scritto; il ragionamento è contato nell’output. Possono mancare se il servizio non li dichiara.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Latenza media</dt><dd>Tempo medio di risposta delle richieste riuscite.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Richieste rimaste oggi · Azzeramento quota</dt><dd>Quante ne può ancora fare il sito oggi (sotto il tetto) e quando si azzera la quota.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Dal giorno dell’aggiornamento</dt><dd>I grafici contano solo le chiamate registrate da quando esiste il cruscotto. I numeri possono differire dalla console di Google, che conta anche i tentativi di altri progetti con la stessa chiave.</dd></div>
+</dl></div>
+</section>
+<section id="guida-costi" class="card guide-section" aria-labelledby="guida-costi-title" data-guide-section>
+  <div class="sec-head"><div><h2 id="guida-costi-title">Costi</h2><p class="subtle">Rifornimenti, prezzo del carburante e costo dei viaggi.</p></div><span class="pill pill--ok">Operativa</span></div>
+<div class="guide-group" data-guide-group><h3>Rifornimenti</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Rifornimento rilevato</dt><dd>Il sito confronta il livello del serbatoio prima dello spegnimento con quello dopo la riaccensione: se sale oltre la soglia (Impostazioni) è un rifornimento. Il livello è in litri, a passi di 0,5 L.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Posizione e distributore</dt><dd>Si usa l’ultimo punto GPS prima della riaccensione; il distributore è quello più vicino entro la distanza massima. Se tra le due letture ci sono altre accensioni o manca il GPS, la confidenza è bassa.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Prezzo €/L</dt><dd>Ultimo prezzo comunicato dall’impianto prima del rifornimento, dai dati aperti MIMIT (self o servito, come scelto in Impostazioni). I prezzi si scaricano una volta al giorno: nessuna coordinata esce dal sito.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Correzione manuale</dt><dd>Puoi cambiare litri, prezzo e distributore, confermare, scartare o aggiungere un rifornimento a mano. Una riga modificata a mano non viene più toccata dai prezzi automatici.</dd></div>
+</dl></div><div class="guide-group" data-guide-group><h3>Costo dei viaggi</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Costo del viaggio (stima)</dt><dd>Calcolato col metodo FIFO: il carburante più vecchio nel serbatoio si consuma per primo; un viaggio a cavallo di due pieni è diviso, per esempio «10,0 L a 1,899 € + 2,0 L a 2,299 €».</dd></div>
+  <div class="guide-term" data-guide-term><dt>Parziale · senza prezzo</dt><dd>Un viaggio parziale ha una parte di litri senza prezzo; prima del primo rifornimento registrato non c’è alcun prezzo.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Costo ogni 100 km · Litri consumati</dt><dd>Sono stime: i litri vengono dal modello carburante, non validato e senza correzione di temperatura.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Manutenzione e spese fisse</dt><dd>Sezione separata: i totali del carburante non cambiano.</dd></div>
+</dl></div>
+</section>
+<section id="guida-manutenzione" class="card guide-section" aria-labelledby="guida-manutenzione-title" data-guide-section>
+  <div class="sec-head"><div><h2 id="guida-manutenzione-title">Manutenzione</h2><p class="subtle">Scadenze per km e per mesi, interventi con fatture e componenti sul modello 3D.</p></div><span class="pill pill--ok">Operativa</span></div>
+<div class="guide-group" data-guide-group><h3>Scadenze</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Voce</dt><dd>Una cosa da tenere d’occhio (tagliando, freni, gomme, cinghia…). Ne sono preimpostate 18 per la 208 PureTech 100 con intervalli tipici: <b>controllali sul tuo libretto</b> e modificali. Con km e mesi insieme vale la scadenza più vicina.</dd></div>
+  <div class="guide-term" data-guide-term><dt>In regola · In scadenza · Scaduta</dt><dd>Stato di una voce rispetto agli avvisi impostati (km e giorni).</dd></div>
+  <div class="guide-term" data-guide-term><dt>Da configurare</dt><dd>Una voce senza ultimo intervento: non genera notifiche finché non ne registri uno.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Km dell’auto</dt><dd>Dal contachilometri letto sul CAN. Se manca, si usa la lettura a mano più i km dei viaggi successivi, dichiarata come stima. Senza alcuna fonte la scadenza a km non si calcola.</dd></div>
+</dl></div><div class="guide-group" data-guide-group><h3>Interventi e fatture</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Intervento</dt><dd>Registra cosa hai fatto, data, km, costo e note. «Annulla» non cancella: marca l’intervento come annullato e si può ripristinare.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Tagliando completo</dt><dd>Registra anche olio e filtro abitacolo; il costo resta su una sola riga per non contarlo due volte.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Fatture e foto</dt><dd>PDF, JPEG, PNG, WebP o HEIC, fino a 12 MB ciascuno. Il tipo del file si riconosce dal contenuto, non dal nome.</dd></div>
+</dl></div><div class="guide-group" data-guide-group><h3>Modello 3D</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Componenti da tenere d’occhio</dt><dd>L’auto semitrasparente mostra i componenti colorati per stato; tocca uno per ingrandirlo e vederne i dettagli, trascina per ruotare. La tabella sotto offre le stesse informazioni da tastiera e senza 3D.</dd></div>
+</dl></div>
+</section>
+<section id="guida-impostazioni" class="card guide-section" aria-labelledby="guida-impostazioni-title" data-guide-section>
+  <div class="sec-head"><div><h2 id="guida-impostazioni-title">Impostazioni</h2><p class="subtle">Rilevamento dei rifornimenti e prezzi dei carburanti.</p></div><span class="pill pill--ok">Operativa</span></div>
+<div class="guide-group" data-guide-group><h3>Rifornimenti e costi</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Rileva i rifornimenti in automatico</dt><dd>Interruttore del rilevamento dal livello del serbatoio.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Soglia di rifornimento (litri)</dt><dd>Aumento minimo di livello per considerarlo un rifornimento.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Attesa dopo la riaccensione (ms)</dt><dd>L’auto impiega circa mezzo secondo a pubblicare valori aggiornati: le letture prima di questo tempo si ignorano.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Distanza massima dal distributore (metri)</dt><dd>Entro quanto un impianto vicino al punto GPS può essere associato al rifornimento.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Carburante · Modalità di servizio</dt><dd>Quale carburante e se usare il prezzo self o servito.</dd></div>
+</dl></div><div class="guide-group" data-guide-group><h3>Prezzi ufficiali dei carburanti</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Dati MIMIT</dt><dd>Osservatorio prezzi del Ministero: si scaricano una volta al giorno e a richiesta. Il sito conserva i prezzi che cambiano, per avere uno storico.</dd></div>
+</dl></div>
+</section>
+<section id="guida-sistema" class="card guide-section" aria-labelledby="guida-sistema-title" data-guide-section>
+  <div class="sec-head"><div><h2 id="guida-sistema-title">Sistema</h2><p class="subtle">Salute del backend: database, disco, memoria, MQTT e code, con storico.</p></div><span class="pill pill--ok">Operativa</span></div>
+<div class="guide-group" data-guide-group><h3>Card e controlli</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Stato complessivo</dt><dd>Il peggiore tra i controlli di salute: «Tutto a posto», «avvisi» o «problemi». Un'auto ferma non è un problema: il silenzio dell'ESP a quadro spento è normale.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Ultimo dato dall’auto · Messaggi salvati</dt><dd>Da quanto tempo è arrivato l'ultimo dato e quanti messaggi si sono salvati nelle ultime 24 ore.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Database · Spazio libero</dt><dd>Dimensione del database (con il registro delle scritture, WAL), quanto cresce al giorno e quanto disco resta; se la crescita è misurabile si stima fra quanti giorni il disco si riempirebbe.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Coda di elaborazione</dt><dd>Messaggi MQTT in attesa e tempo di elaborazione: valori alti vogliono dire che il backend non tiene il passo e può scartare messaggi.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Memoria · Backend acceso da</dt><dd>Memoria usata dal processo (misurata solo sul server Linux) e da quanto tempo è acceso; una salita continua della memoria fa pensare a una perdita.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Controlli di salute</dt><dd>Dati dall'auto, MQTT, coda, messaggi scartati, disco, analisi dei viaggi, Telegram, assistente: ciascuno «In regola», «Info», «Attenzione» o «Problema», con il motivo. Il disco dà avviso sotto il 15 % libero e problema sotto il 5 %.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Spazio su disco in esaurimento</dt><dd>Notifica (Telegram e sito) quando lo spazio libero resta sotto la soglia per 5 minuti, e un messaggio quando rientra. La soglia si cambia in Notifiche, tra gli eventi automatici.</dd></div>
+</dl></div><div class="guide-group" data-guide-group><h3>Grafici</h3>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>Periodo e campioni</dt><dd>Ultima ora, 24 ore, 7 giorni o 14 giorni. Il backend registra un campione al minuto e li conserva 14 giorni; lo storico parte dal primo avvio con questa funzione.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Messaggi al minuto</dt><dd>Quanto traffico arriva dall'auto e viene salvato; a quadro spento è zero.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Scartati · Rifiutati · Errori di salvataggio</dt><dd>Messaggi persi perché la coda era piena o troppo lunghi, messaggi non validi e errori di scrittura nel database. Dopo un riavvio i contatori ripartono da zero e non si contano due volte.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Tempo collegato</dt><dd>Percentuale del periodo in cui il backend era collegato al broker MQTT.</dd></div>
+</dl></div>
+</section>
+<section id="guida-glossario" class="card guide-section" aria-labelledby="guida-glossario-title" data-guide-section>
+  <div class="sec-head"><div><h2 id="guida-glossario-title">Glossario tecnico</h2><p class="subtle">Termini di sistema usati in tutte le pagine.</p></div></div>
+<dl class="guide-terms">
+  <div class="guide-term" data-guide-term><dt>CAN</dt><dd>Bus dati interno dell’auto. L’ESP lo legge in modo solo passivo: non invia nulla al veicolo.</dd></div>
+  <div class="guide-term" data-guide-term><dt>DBC</dt><dd>File che descrive come decodificare i frame CAN in segnali fisici (AEE2010 PSA). La decodifica avviene nel backend.</dd></div>
+  <div class="guide-term" data-guide-term><dt>AEE2010</dt><dd>Architettura elettronica PSA 2010 dell’auto, di cui il sito usa la mappa dei messaggi (progetto PSA-RE per le descrizioni dei frame).</dd></div>
+  <div class="guide-term" data-guide-term><dt>ESP</dt><dd>Il dispositivo ESP32 a bordo che acquisisce CAN, GNSS e modem e pubblica i dati.</dd></div>
+  <div class="guide-term" data-guide-term><dt>GNSS / GPS</dt><dd>Posizione satellitare. «Fix» = posizione valida; HDOP = diluizione orizzontale della precisione (più basso = meglio).</dd></div>
+  <div class="guide-term" data-guide-term><dt>RSSI</dt><dd>Potenza del segnale della rete mobile in dBm (più vicino a 0 = più forte).</dd></div>
+  <div class="guide-term" data-guide-term><dt>MQTT / QoS 0</dt><dd>Protocollo con cui l’ESP invia i dati; QoS 0 non garantisce la consegna, quindi possono esserci buchi.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Publish</dt><dd>Singolo pacchetto di telemetria inviato dall’ESP.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Sequenza</dt><dd>Numero progressivo dei publish di un avvio: i salti indicano dati non osservati.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Snapshot CAN</dt><dd>Ultimo frame ricevuto per ciascun ID CAN acquisito.</dd></div>
+  <div class="guide-term" data-guide-term><dt>0x612 · INFO_NIV_CARB</dt><dd>Segnale del galleggiante: litri nel serbatoio, passi di 0,5 L.</dd></div>
+  <div class="guide-term" data-guide-term><dt>0x161 · FILTERED_FUEL_LEVEL</dt><dd>Percentuale di carburante filtrata dal body computer (bus LS INFO-DIV, AEE2010.full): non è acquisita dal firmware attuale; per questo la percentuale mostrata è derivata dai litri.</dd></div>
+  <div class="guide-term" data-guide-term><dt>0x38D · DISTANCE_ROUES</dt><dd>Contatore di distanza delle ruote, usato per la distanza del viaggio.</dd></div>
+  <div class="guide-term" data-guide-term><dt>uint64</dt><dd>Identificativi a 64 bit trattati come testo per non perdere precisione.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Gemini</dt><dd>Il modello di intelligenza artificiale di Google che scrive i commenti dell’assistente. Si usa il piano gratuito, con limiti di richieste.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Token</dt><dd>Pezzo di testo contato dal servizio: sia quello inviato (input) sia quello scritto (output, ragionamento incluso).</dd></div>
+  <div class="guide-term" data-guide-term><dt>MIMIT</dt><dd>Ministero delle Imprese e del Made in Italy: i suoi dati aperti (Osservatorio prezzi carburanti) danno prezzi e impianti.</dd></div>
+  <div class="guide-term" data-guide-term><dt>FIFO</dt><dd>First in, first out: il carburante più vecchio nel serbatoio è il primo a essere «consumato» nel calcolo del costo dei viaggi.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Telegram</dt><dd>App di messaggistica usata per ricevere le notifiche su una chat privata, tramite un bot.</dd></div>
+  <div class="guide-term" data-guide-term><dt>Debug / Backup</dt><dd>Interfaccia storica con archivio e replay originali, utile come verifica; non fa parte della nuova grafica.</dd></div>
+</dl>
+</section>

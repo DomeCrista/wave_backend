@@ -1,0 +1,28 @@
+// WAVE Next — calendario dei viaggi a quadretti (GUI-096). Colori solo dai token del tema e dello stile: l'intensità mescola l'accento con la superficie.
+.view-calendar { --cal-cell: 12px; --cal-gap: 3px; }
+.cal-tools { align-items: center; gap: 10px; }
+.cal-sum { margin: 0; }
+
+.cal-cell { display: block; box-sizing: border-box; aspect-ratio: 1 / 1; min-width: 0; padding: 0; border: 0; border-radius: 3px; background: var(--surface-3); }
+.cal-l1 { background: color-mix(in srgb, var(--accent) 28%, var(--surface-3)); }
+.cal-l2 { background: color-mix(in srgb, var(--accent) 50%, var(--surface-3)); }
+.cal-l3 { background: color-mix(in srgb, var(--accent) 75%, var(--surface-3)); }
+.cal-l4 { background: var(--accent); }
+.cal-void { background: transparent; box-shadow: inset 0 0 0 1px var(--line); opacity: .45; }
+button.cal-cell { cursor: pointer; font: inherit; }
+button.cal-cell:hover { box-shadow: 0 0 0 1.5px var(--text-2); }
+button.cal-cell:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+button.cal-cell.is-picked { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); }
+
+.cal-scroll { overflow-x: auto; padding: 4px 2px 8px; -webkit-overflow-scrolling: touch; }
+.cal-year { display: grid; grid-template-columns: 26px repeat(53, minmax(var(--cal-cell), 1fr)); grid-template-rows: 16px repeat(7, auto); gap: var(--cal-gap); min-width: calc(26px + 53 * (var(--cal-cell) + var(--cal-gap))); }
+.cal-hours { display: grid; grid-template-columns: 30px repeat(24, minmax(9px, 30px)); grid-template-rows: 16px repeat(7, auto); gap: 3px; justify-content: start; }
+.cal-mon, .cal-wd { color: var(--muted); font-size: .72rem; line-height: 1; white-space: nowrap; align-self: center; }
+.cal-wd { position: sticky; left: 0; background: var(--surface); }
+.cal-hours .cal-wd { position: static; background: none; }
+
+.cal-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; color: var(--muted); font-size: .72rem; margin-top: 4px; }
+.cal-legend .cal-cell { width: 12px; aspect-ratio: 1; }
+.cal-legend span:first-child { margin-right: 2px; } .cal-legend span:last-child { margin-left: 2px; }
+
+@media (prefers-contrast: more) { .cal-cell { box-shadow: inset 0 0 0 1px var(--line-2); } }

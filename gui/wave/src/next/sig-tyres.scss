@@ -1,0 +1,28 @@
+// WAVE Next — pressione gomme indiretta, sperimentale (WI-166, GUI-090).
+// L'auto vista dall'alto è l'unico elemento grafico: ruote colorate per stato, la deviazione accanto a ciascuna.
+.tyre-head{gap:6px;align-items:center}
+.tyre-exp{border:1px dashed var(--line-2);background:transparent;color:var(--muted)}
+.tyre-schema{
+  display:grid;grid-template-columns:1fr minmax(64px,96px) 1fr;grid-template-rows:auto 1fr 1fr;
+  grid-template-areas:'. front .' 'fl car fr' 'rl car rr';align-items:center;column-gap:12px;row-gap:4px;
+  max-width:360px;margin:4px auto;width:100%;
+}
+.tyre-front{grid-area:front;justify-self:center;display:inline-flex;align-items:center;gap:4px;font-size:.75rem;color:var(--muted)}
+.tyre-front svg{width:12px;height:12px}
+.tyre-car{grid-area:car;width:100%;height:auto;max-height:180px}
+.tyre-car__body{fill:var(--surface-3);stroke:var(--line-2);stroke-width:1.5}
+.tyre-car__glass{fill:var(--surface-2);stroke:var(--line);stroke-width:1}
+.tyre-car__wheel{fill:var(--faint);stroke:var(--surface);stroke-width:1.5;transition:fill .3s var(--ease)}
+.tyre-car__wheel.is-ok{fill:var(--ok)}
+.tyre-car__wheel.is-warn{fill:var(--warn)}
+.tyre-car__wheel.is-bad{fill:var(--bad)}
+.tyre-tag{display:flex;flex-direction:column;gap:1px;line-height:1.2;min-width:0}
+.tyre-tag strong{font-family:var(--display);font-size:1.15rem;font-variant-numeric:tabular-nums;color:var(--text)}
+.tyre-tag span{font-size:.72rem;color:var(--muted)}
+.tyre-tag[data-tone=warn] strong{color:var(--warn)}
+.tyre-tag[data-tone=bad] strong{color:var(--bad)}
+.tyre-tag--fl{grid-area:fl;text-align:right;align-items:flex-end}
+.tyre-tag--rl{grid-area:rl;text-align:right;align-items:flex-end}
+.tyre-tag--fr{grid-area:fr}
+.tyre-tag--rr{grid-area:rr}
+@media (prefers-reduced-motion:reduce){.tyre-car__wheel{transition:none}}

@@ -1,0 +1,109 @@
+syntax = "proto3";
+package driving;
+import "nanopb.proto";
+
+// Enums are independent of legacy telemetry. Zero is always unspecified.
+enum EventType {
+  UNSPECIFIED = 0; HARSH_ACCELERATION = 1; MODERATE_ACCELERATION = 2;
+  HARSH_BRAKING = 3; MODERATE_BRAKING = 4; AGGRESSIVE_CORNERING = 5;
+  HIGH_LATERAL_ACCELERATION = 6; LONGITUDINAL_JERK = 7; LATERAL_JERK = 8;
+  PEDAL_APPLICATION = 9; PEDAL_RELEASE = 10; ABRUPT_STEERING = 11;
+  BRAKING_CORNERING = 12; ACCELERATION_BRAKING = 13; BRAKING_ACCELERATION = 14;
+  STOP_GO = 15; IDLING = 16; HIGH_RPM = 17; GEAR_CHANGE = 18;
+  PROBABLE_ENGINE_BRAKING = 19; HIGH_LOAD = 20; WHEEL_ANOMALY = 21;
+  POSSIBLE_STABILITY_INTERVENTION = 22; INEFFICIENT_PATTERN = 23;
+}
+enum Severity { SEVERITY_UNSPECIFIED = 0; ELEVATED = 1; MODERATE = 2; SEVERE = 3; }
+enum Confidence { CONFIDENCE_UNSPECIFIED = 0; LOW = 1; EXPERIMENTAL_SUPPORTED = 2; }
+enum Lifecycle { LIFECYCLE_UNSPECIFIED = 0; ACTIVE_CHECKPOINT = 1; FINALIZED = 2; INTERRUPTED = 3; }
+message SignalValue {
+  uint32 signal = 1; // include/driving_analytics.h Signal index + 1
+  float value = 2;
+  uint64 acquired_us = 3;
+  uint32 source_can_id = 4;
+  uint32 quality = 5; // Quality enum in backend contract
+}
+message ContextSample {
+  uint64 sample_us = 1;
+  uint64 acquisition_sequence = 2;
+  repeated SignalValue values = 3 [(nanopb).max_count = 35];
+  uint32 reasons = 4;
+}
+message SourceFrame {
+  uint32 can_id = 1;
+  uint64 acquired_us = 2;
+  uint64 acquisition_sequence = 3;
+  uint32 dlc = 4;
+  uint32 flags = 5;
+  bytes data = 6 [(nanopb).max_size = 8];
+}
+message Event {
+  uint64 event_id = 1;
+  uint64 sequence = 2;
+  uint64 start_us = 3;
+  uint64 end_us = 4;
+  uint64 duration_us = 5;
+  EventType type = 6;
+  Severity severity = 7;
+  Confidence confidence = 8;
+  Lifecycle lifecycle = 9;
+  uint32 reasons = 10;
+  float peak_metric = 11;
+  float integrated_metric_seconds = 12;
+  uint32 observed_sample_count = 13;
+  uint64 evidence_signal_mask = 14;
+  repeated uint64 component_ids = 15 [(nanopb).max_count = 4];
+  // Samples retain their own timestamps and qualities; no scalar zero means absent.
+  ContextSample before = 16;
+  ContextSample after = 17;
+  uint32 expected_context_samples = 18;
+  uint32 expected_source_frames = 19;
+  uint64 requested_pre_us = 20;
+  uint64 requested_post_us = 21;
+}
+message AnalyticsHealth {
+  uint64 rx_frames = 1;
+  uint64 software_queue_drops = 2;
+  uint32 queue_high_watermark = 3;
+  uint64 maximum_processing_latency_us = 4;
+  uint64 controller_overflow_observations = 5;
+  uint64 event_drops = 6;
+  uint64 serialization_failures = 7;
+  uint64 durable_backlog = 8;
+  uint64 retry_attempts = 9;
+  uint64 discontinuities = 10;
+  uint32 available_event_mask = 11;
+  uint64 session_first_observation_us = 12;
+  uint64 acquisition_session = 13;
+  uint32 context_buffer_samples = 14;
+  uint32 raw_evidence_frames = 15;
+  uint32 outbox_high_watermark = 16;
+  optional uint64 gnss_reference_age_ms = 17;
+  uint64 persistent_failures = 18;
+  uint64 persistent_corrupt_records = 19;
+  uint64 out_of_order_observations = 20;
+  uint64 freshness_failures = 21;
+  uint64 filter_resets = 22;
+}
+message DrivingEventBatch {
+  uint32 schema_version = 1; // 1
+  string device_id = 2 [(nanopb).max_size = 16];
+  fixed64 boot_id = 3;
+  uint64 acquisition_session = 4;
+  uint32 detector_version = 5;
+  fixed32 configuration_hash = 6;
+  uint64 event_id = 7;
+  uint32 revision = 8; // 0 checkpoint, 1 restart recovery, 2 finalized
+  uint32 chunk_index = 9;
+  uint32 chunk_count = 10;
+  Event event = 11; // only chunk 0; repeated identity on all chunks
+  repeated ContextSample context = 12 [(nanopb).max_count = 4];
+  AnalyticsHealth health = 13;
+  bool utc_valid = 14;
+  optional uint64 utc_reference_ms = 15;
+  optional uint64 utc_reference_monotonic_us = 16;
+  // No position supplied until a fresh, timestamped GNSS observation is available.
+  string signal_profile = 17 [(nanopb).max_size = 24];
+  uint64 batch_sequence = 18; // Unique within boot; identifies periodic health packets too.
+  repeated SourceFrame source_frames = 19 [(nanopb).max_count = 20];
+}

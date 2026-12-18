@@ -1,0 +1,806 @@
+[
+  {
+    "version": "1.54.0",
+    "date": "2026-12-03",
+    "notes": [
+      "Icone di Next rivedute: ogni significato ha la sua icona (prima sei icone valevano 21 cose). Nuove per Sistema, Dati CAN, Andamento, Manovre, Eventi, Statistiche, Live, Limiti, Gomme, Quota, Modalità, Replay, Percorsi, Impostazioni, Filtri, Regole, Aderenza, Dispositivo, Spia motore, Glossario; ridisegnate Auto, Cinture, Porte e Assistente",
+      "Il fantasma del Replay ha finalmente la sua icona; nei controlli di salute «attenzione» e «guasto» non hanno più la stessa icona"
+    ]
+  },
+  {
+    "version": "1.53.1",
+    "date": "2026-12-03",
+    "notes": [
+      "Cockpit: il consumo istantaneo è sempre in L/100 km (prima, a veicolo fermo o sotto i 5 km/h, passava ai litri all'ora). Da fermo mostra «—»"
+    ]
+  },
+  {
+    "version": "1.53.0",
+    "date": "2026-12-03",
+    "notes": [
+      "Cockpit a schermo intero in orizzontale con le posizioni scelte da te nel playground: tachimetro e contagiri in alto, più in dentro, con acceleratore a sinistra e freno a destra; l'auto un po' più in basso e la mappa nella metà inferiore; il pulsante per uscire dallo schermo intero in basso a destra",
+      "Cockpit in verticale: il vento e il pulsante per uscire dallo schermo intero si spostano (il secondo in basso a destra)"
+    ]
+  },
+  {
+    "version": "1.52.2",
+    "date": "2026-12-03",
+    "notes": [
+      "Cockpit: la mappa non resta più nera. Se l'ultima volta avevi lasciato la vista 3D, all'apertura la mappa non si posizionava sull'auto e restava vuota; ora parte sempre centrata sull'auto, in 2D e in 3D",
+      "Cockpit in orizzontale come nel Replay: la mappa va da bordo a bordo sotto l'auto e passa sotto gli strumenti; con lo stile «Classica», chiaro, si scurisce sotto tachimetro e contagiri perché si leggano",
+      "Cockpit in orizzontale: i comandi della mappa (stile, segui l'auto, 3D, zoom) passano nell'angolo in basso a sinistra, sotto il tachimetro, invece di coprire la mappa al centro"
+    ]
+  },
+  {
+    "version": "1.52.1",
+    "date": "2026-12-03",
+    "notes": [
+      "Live più pronta: tachimetro, contagiri, pedali e volante arrivano al dato nuovo in tre decimi di secondo invece di restare circa un secondo indietro",
+      "Se la rete del telefono cade o blocchi lo schermo, la Live si ricollega da sola alla diretta e, intanto, si aggiorna ogni secondo (prima restava per sempre su un aggiornamento ogni 2 secondi)",
+      "Nuove misure del ritardo fra l'auto e il sito, visibili in Grafana"
+    ]
+  },
+  {
+    "version": "1.52.0",
+    "date": "2026-12-03",
+    "notes": [
+      "Cockpit della Live a schermo intero con il telefono in orizzontale: tachimetro e contagiri ai lati, alti quanto lo schermo, e in mezzo la strada con l'auto e sotto la mappa; la scena arriva fino ai bordi, anche sotto la Dynamic Island, e tutto entra anche con le barre di Safari visibili",
+      "Finché il cockpit è a schermo intero il telefono non spegne lo schermo",
+      "La webapp installata sul telefono ora può girare in orizzontale"
+    ]
+  },
+  {
+    "version": "1.51.0",
+    "date": "2026-12-02",
+    "notes": [
+      "Cockpit: il limite letto dalla telecamera ora sta dentro il tachimetro. Una tacca bianca sull'arco segna il limite sulla scala, il tratto oltre il limite si colora (giallo poco oltre, rosso oltre), il cartello è in alto nel quadrante con il segno della telecamera e il prossimo cambio sotto; il margine (+20 km/h) sta accanto a «km/h». Con un limite incerto la tacca è tratteggiata",
+      "Vento nel cockpit: accanto allo schermo intero vedi velocità e raffiche e una freccia che dice dove va l'aria rispetto all'auto (contrario, a favore, laterale), sia nel Replay sia nella Live",
+      "La scena 3D segue il vento: pioggia e neve si piegano secondo la direzione di marcia e le raffiche le fanno ondeggiare; in corsa la pioggia ti viene incontro; nuvole tenui scorrono in cielo, banchi di nebbia bassi derivano sul terreno e con la nebbia la strada sparisce prima",
+      "Scheda Auto: le nuvole scorrono nel verso del vento",
+      "Il meteo ora include le raffiche (Open-Meteo)"
+    ]
+  },
+  {
+    "version": "1.50.0",
+    "date": "2026-12-02",
+    "notes": [
+      "Viaggi: accanto a Riepilogo e Replay c'è la nuova scheda «Grafici» con tutti i valori del viaggio",
+      "Cronologia: velocità (con il limite letto e i tratti oltre), giri, marcia, acceleratore e freno, consumo, quota ed eventi (Eco/Sport, Stop&Start, ESP e ABS) uno sotto l'altro sullo stesso tempo; a scelta anche accelerazione, volante, temperature e serbatoio. Il cursore li segue tutti insieme, trascini per ingrandire un tratto, passi da tempo a distanza",
+      "Un clic su un punto apre il Replay esattamente lì (sul telefono: tocca e poi «Apri il Replay»)",
+      "Grafici congiunti, calcolati sul tratto che hai ingrandito: marce (giri e velocità, con i rapporti del cambio), mappa del motore (giri e coppia, per tempo o consumo), consumo per fascia di velocità, distribuzioni, salite e consumo, e i numeri del tratto",
+      "Anche chi riceve un link condiviso di un viaggio vede i grafici, con un clic che porta il punto sulla mappa",
+      "I viaggi già registrati vengono ripreparati poco alla volta: i primi giorni l'apertura dei grafici di un viaggio vecchio può essere più lenta"
+    ]
+  },
+  {
+    "version": "1.49.1",
+    "date": "2026-12-02",
+    "notes": [
+      "Assistente → Chiedi: la scheda della conversazione riempie tutto lo spazio sotto le schede, fino al fondo dello schermo, e si adatta quando cambi finestra o giri il telefono; le risposte scorrono dentro la scheda e la riga per scrivere resta sempre in basso"
+    ]
+  },
+  {
+    "version": "1.49.0",
+    "date": "2026-12-02",
+    "notes": [
+      "Cockpit di Replay e Live: il cartello del limite ora sta in una pillola sotto il tachimetro, sopra la mappa (sul telefono in cima alla strada, fra i pedali), con il margine e il prossimo cambio",
+      "Cockpit di Replay e Live: accanto alla marcia compare la marcia consigliata con la freccia; è stimata da giri e velocità, perché la freccia del quadro dell'auto non viene ancora registrata"
+    ]
+  },
+  {
+    "version": "1.48.0",
+    "date": "2026-12-02",
+    "notes": [
+      "Live: nuova scheda «Limite corrente» con il cartello letto dalla telecamera, la tua velocità e di quanto sei sopra o sotto («+12 km/h oltre», «−8 km/h nei limiti»); nel cockpit lo stesso margine compare sotto il cartello quando sei oltre",
+      "Live: quando i tuoi viaggi precedenti lo conoscono, il limite che c'è più avanti: «probabile 50 tra ~400 m (da 3 viaggi)»; è una stima imparata dai viaggi, serve passare almeno due volte nella stessa direzione",
+      "Replay: scheda «Limiti» con il limite al cursore, il prossimo cartello e i metri che mancano; sul nastro del tempo e nel grafico della velocità la linea del limite e in rosso i tratti oltre, colorati anche sulla mappa",
+      "Replay: «Altimetria al cursore», il profilo della quota con il punto in cui sei e la pendenza",
+      "Live: nuove tessere «Quota e pendenza» e «Modalità di guida» da aggiungere con «Personalizza»",
+      "Guida → Coach: «Oltre il limite, viaggio per viaggio» con il tuo solito e «Clima e temperatura esterna»; Spese → Carburante: «Consumo in salita e in discesa»; Spese → Manutenzione: «Gomme nel tempo», ruota per ruota con la soglia",
+      "Nel riepilogo del viaggio la scheda dei limiti dice se sei stato sopra il limite più o meno del solito; nuove voci nel glossario e nella ricerca",
+      "I viaggi già registrati vengono rianalizzati poco alla volta per imparare i limiti"
+    ]
+  },
+  {
+    "version": "1.47.2",
+    "date": "2026-12-02",
+    "notes": [
+      "I viaggi si aprono subito: il riepilogo viene preparato quando il viaggio finisce e salvato, invece di essere ricalcolato a ogni apertura",
+      "I viaggi vecchi vengono preparati in background, un po' alla volta, senza disturbare la raccolta dei dati: i primi giorni quelli non ancora pronti possono aprirsi più lentamente"
+    ]
+  },
+  {
+    "version": "1.47.1",
+    "date": "2026-12-02",
+    "notes": [
+      "Gomme: se una ruota gira chiaramente più veloce delle altre (almeno 2 ‰ rispetto alla taratura) l'avviso «da verificare» parte già dopo 2 viaggi invece di 3; provato sul 27 novembre, quando l'auto ti ha dato la spia pressione e il sito avrebbe avvisato quella sera",
+      "Dopo aver gonfiato le gomme ricorda di premere «Ho controllato le gomme» per rifare la taratura"
+    ]
+  },
+  {
+    "version": "1.47.0",
+    "date": "2026-12-02",
+    "notes": [
+      "Nuove schede nel riepilogo del viaggio: Aderenza (quando ESP, controllo di trazione o ABS sono intervenuti, con velocità e temperatura), Modalità di guida (tempo e consumi in Eco, Normale e Sport) e Altimetria (salita, discesa, profilo e consumo in salita e in discesa); dalla «Personalizza» anche Clima e Gomme",
+      "Spia motore e guasti: scheda in Auto e in Spese → Manutenzione e avviso su Telegram e telefono se la spia resta accesa a motore avviato, lampeggia o si spegne, o se l'auto scrive un guasto nuovo nel suo registro; il test delle spie all'accensione non avvisa mai",
+      "Gomme (sperimentale) in Spese → Manutenzione: confronta quanto gira ogni ruota per accorgersi di una gomma sgonfia; premi «Ho controllato le gomme» dopo averle gonfiate e il sito impara la normalità dai 50 km successivi; la notifica è spenta finché non la accendi",
+      "Clima: minuti con l'aria condizionata accesa in ogni viaggio e «Clima e consumi» in Spese → Carburante; il costo in carburante del clima non si può ancora calcolare e la scheda lo dice",
+      "Nuova pagina Calendario: i viaggi degli ultimi 12 mesi a quadretti come i contributi di GitHub (per km, minuti o viaggi), i viaggi di un giorno con un tocco e in quali giorni e ore guidi di solito",
+      "Replay: il fantasma; affianca al viaggio il tuo più veloce o il più parsimonioso sullo stesso percorso, con il distacco «+0:42» o «−0:15» e il confronto finale di tempo e consumo",
+      "Limiti di velocità letti dalla telecamera dell'auto: nuova scheda nel viaggio con il tempo sopra il limite per fasce, cartello del limite nel cockpit del Replay e della Live e livello «Oltre il limite» nei Punti critici; non entra ancora nel punteggio di guida e potrebbe differire dal quadro strumenti",
+      "Guida → Percorsi: mappa della copertura della rete mobile con i punti deboli e i tratti senza rete; Guida → Punti critici: livello «Aderenza persa»; nel Coach i consumi per modalità di guida",
+      "Risolto: il pulsante «Condividi la diretta» è tornato nella Live, in alto a destra nel cockpit",
+      "I viaggi già registrati vengono rianalizzati poco alla volta per riempire le schede nuove"
+    ]
+  },
+  {
+    "version": "1.46.0",
+    "date": "2026-11-30",
+    "notes": [
+      "Guida → Percorsi: nuova mappa di calore di tutti i tuoi viaggi, stile Strava; le strade che fai più spesso si illuminano, nei colori dello stile scelto",
+      "Puoi vederla per gli ultimi 30 giorni, 90 giorni, un anno o da sempre; solo i tratti con il GPS, niente linee dove il segnale mancava"
+    ]
+  },
+  {
+    "version": "1.45.1",
+    "date": "2026-11-30",
+    "notes": [
+      "Risolto: la pagina Profilo sul computer occupava solo metà schermo con gli stili larghi (Vetro e dock, HUD mesh, Vetro chiaro, Mesh e vetro, Aurora); ora usa tutta la larghezza, con le schede su due colonne"
+    ]
+  },
+  {
+    "version": "1.45.0",
+    "date": "2026-11-30",
+    "notes": [
+      "Assistente → Commenti: ci sono anche i riepiloghi della settimana; tocca un commento per leggerlo intero, con il link al viaggio (o ai viaggi della settimana)",
+      "Traguardi → Bacheca: ogni coppa ha la sua barra di avanzamento, che diventa verde quando la vinci; per quelle da vincere vedi quanto ti sei avvicinato",
+      "Risolto: con lo stile «HUD mesh» la barra in alto a volte scendeva e restava alta cambiando pagina",
+      "Risolto: le lettere con la gamba in giù (g, p, q) erano tagliate nei titoli e nei numeri grandi"
+    ]
+  },
+  {
+    "version": "1.44.0",
+    "date": "2026-11-30",
+    "notes": [
+      "Coppe dei viaggi: 32 coppe standard (strada, consumo, guida, meteo, storia, record) in bronzo, argento e oro, valide anche per tutti i viaggi passati",
+      "Coppe personali: le crei tu con da 1 a 4 condizioni (km, durata, consumo, ora di partenza, temperatura…) nella nuova sezione Traguardi di Next",
+      "Ogni viaggio mostra le sue coppe (scheda «Coppe» e coppa nell'elenco); il messaggio Telegram di fine viaggio le elenca e l'assistente le festeggia nel commento",
+      "Ogni testo dell'assistente dice quale modello Gemini l'ha scritto: commento del viaggio, riepilogo settimanale e risposte di Chiedi, su Telegram e nel sito"
+    ]
+  },
+  {
+    "version": "1.43.0",
+    "date": "2026-11-29",
+    "notes": [
+      "Il messaggio Telegram «Viaggio partito» dice dopo quanti secondi dall'avvio dell'ESP è arrivata la posizione GPS; se arriva dopo l'invio, la riga compare nello stesso messaggio"
+    ]
+  },
+  {
+    "version": "1.42.0",
+    "date": "2026-11-29",
+    "notes": [
+      "Le notifiche sul telefono si possono attivare dalla nuova app (Notifiche → Canali) e al tocco aprono lì il viaggio, la Live, le spese o la manutenzione",
+      "Su iPhone: aggiungi la nuova app alla schermata Home, attiva le notifiche da lì e togli dall'elenco la vecchia voce, altrimenti arrivano doppie",
+      "Sul computer le notifiche attivate dal nuovo sito aprono il nuovo sito"
+    ]
+  },
+  {
+    "version": "1.41.1",
+    "date": "2026-11-29",
+    "notes": [
+      "Gli avvisi di viaggio partito, viaggio concluso e parcheggio partono appena lo stato del viaggio cambia, senza più l'attesa fissa di circa 30 secondi",
+      "I link nei messaggi Telegram aprono il nuovo sito: viaggio in diretta, report del viaggio, viaggi della settimana, rifornimento da modificare e manutenzione"
+    ]
+  },
+  {
+    "version": "1.41.0",
+    "date": "2026-11-28",
+    "notes": [
+      "La scena 3D del cockpit ora ha una strada vera, con bordi e giunti che scorrono, e un orizzonte che cambia con l'ora: di giorno, al tramonto e di notte",
+      "Nel Replay la luce è quella dell'ora in cui hai fatto il viaggio, e se pioveva o nevicava lo vedi anche sull'auto e sull'asfalto bagnato",
+      "Nella Live la strada curva come quella vera, seguendo le linee viste dalla telecamera e il volante",
+      "Il percorso davanti all'auto è fatto di piccole frecce più sobrie, colorate dove c'è stata una manovra",
+      "La telecamera da dietro si allontana con la velocità e si sposta in curva; se la muovi con il dito resta ferma qualche secondo e poi torna",
+      "Il meteo si ricava dalla zona dove è finito il viaggio (circa 1 km): il telefono non manda la tua posizione"
+    ]
+  },
+  {
+    "version": "1.40.1",
+    "date": "2026-11-28",
+    "notes": [
+      "Cockpit: se in Personalizza allunghi la sua scheda, ora la riempie tutta (si allargano l’auto 3D e la mappa) invece di lasciare una fascia vuota sotto",
+      "Freno, acceleratore e volante del cockpit ora scorrono da un valore all'altro come velocità e giri, invece di scattare"
+    ]
+  },
+  {
+    "version": "1.40.0",
+    "date": "2026-11-28",
+    "notes": [
+      "Cockpit più curato in Replay e Live: sembra uno schermo di bordo, senza la scheda attorno, con una riga in alto che dice se sei in diretta o a che punto è il replay",
+      "Testi, pedali, volante e pulsanti hanno la stessa misura e restano leggibili anche sul telefono; i comandi della mappa (stile, Segui, 3D, zoom) sono raccolti in un unico gruppo",
+      "A schermo intero i pulsanti spariscono dopo qualche secondo e tornano quando muovi il dito o il mouse",
+      "Nella Live il cockpit usa la stessa strada del Replay, con le linee della corsia viste dalla telecamera",
+      "Il Cruscotto e alcune schede doppie del Replay escono una volta dalle disposizioni salvate; se ti servono puoi rimetterle e restano"
+    ]
+  },
+  {
+    "version": "1.39.2",
+    "date": "2026-11-28",
+    "notes": [
+      "Riaprire un viaggio ad auto ferma è molto più veloce: il server tiene pronti i calcoli invece di buttarli via ogni minuto",
+      "Spese e previsione del mese non rifanno più gli stessi conti insieme, così dopo un viaggio nuovo rischiano molto meno l’errore 504",
+      "Nel monitoraggio si vedono le richieste oltre 15 e 60 secondi e quante volte la cache dei viaggi risponde"
+    ]
+  },
+  {
+    "version": "1.39.1",
+    "date": "2026-11-27",
+    "notes": [
+      "Riepilogo del viaggio: su viaggi lunghi capitava che mappa e numeri restassero vuoti (errore 504 dal server); ora la pagina chiede la panoramica una sola volta e, se il server non risponde in tempo, riprova da sola",
+      "Se un dato non arriva lo stesso, la scheda lo dice («Non arrivato: errore 504») invece di sembrare un viaggio senza dati",
+      "Il server aspetta fino a 60 secondi (prima 15) le letture di un viaggio, così i viaggi lunghi non finiscono più in errore 504"
+    ]
+  },
+  {
+    "version": "1.39.0",
+    "date": "2026-11-27",
+    "notes": [
+      "Cockpit: niente più linea fra l'auto 3D e la mappa, le due si dissolvono l'una nell'altra",
+      "Sulla mappa del cockpit il pulsante Segui tiene l'auto sempre al centro (trascinando la mappa si spegne) e il pulsante 3D inclina la mappa in prospettiva e la gira nel senso di marcia, come un navigatore",
+      "Replay: play, nastro del tempo, velocità 1×–16× e solo i momenti stanno in una scheda Comandi subito sotto il cockpit; a schermo intero il cockpit ha i suoi comandi, velocità compresa"
+    ]
+  },
+  {
+    "version": "1.38.0",
+    "date": "2026-11-27",
+    "notes": [
+      "Cockpit rifatto come un vero quadro strumenti: l'auto 3D con le corsie fa da sfondo e tachimetro e contagiri le stanno sopra, senza riquadri separati",
+      "Il consumo del momento è dentro il tachimetro, la marcia dentro il contagiri; freno e acceleratore sono barre verticali ai lati della strada, il volante un arco sotto l'auto e una spia accende le linee di corsia viste dalla telecamera",
+      "Mappa a fascia che sfuma nella scena, con tre stili da scegliere nella scheda (pulsante Mappa): a tema, con i colori dello stile del sito; minimale, come nei navigatori di bordo; classica. La scelta vale per replay e Live",
+      "Sul telefono il cockpit ha una disposizione propria: strumenti in alto, l'auto con i pedali ai lati, volante e mappa sotto"
+    ]
+  },
+  {
+    "version": "1.37.0",
+    "date": "2026-11-27",
+    "notes": [
+      "Nuova scheda Cockpit in cima al replay e alla Live: un quadro strumenti con tachimetro, contagiri, l'auto 3D con le linee di corsia e la mappa, tutto insieme",
+      "Sotto gli strumenti: marcia, consumo del momento in L/100 km (stima; da fermo in L/h), freno con la pressione, acceleratore e volante; nel replay anche play e nastro del tempo",
+      "Pulsante Schermo intero: il cockpit occupa tutto lo schermo, Esc per uscire. Le altre schede restano sotto e si possono nascondere"
+    ]
+  },
+  {
+    "version": "1.36.1",
+    "date": "2026-11-27",
+    "notes": [
+      "Replay del viaggio: cambiando stile il cruscotto poteva restare vuoto; ora si vede sempre",
+      "Se la scheda è più piccola del suo contenuto, il cruscotto si rimpicciolisce tutto insieme invece di sparire (anche in Live)"
+    ]
+  },
+  {
+    "version": "1.36.0",
+    "date": "2026-11-27",
+    "notes": [
+      "Riepilogo del viaggio: aprendo un viaggio, lo stesso riquadro del replay copre tutta la pagina finché i dati non sono arrivati",
+      "Mostra la percentuale, i kB o MB arrivati su quanti, la velocità e una riga per ogni parte: percorso e numeri, statistiche, andamenti, manovre, coaching, costo, commento dell'assistente, il tuo giudizio",
+      "Il percorso sulla mappa si disegna quando il riquadro si chiude, così lo vedi nascere; se il viaggio è già in memoria il riquadro non compare"
+    ]
+  },
+  {
+    "version": "1.35.0",
+    "date": "2026-11-27",
+    "notes": [
+      "Replay del viaggio: il caricamento ora copre tutto il replay, non solo la mappa, con un anello che gira e la percentuale del viaggio già arrivata",
+      "Mostra quanti MB sono arrivati su quanti (stima), a che velocità e quanto manca, e le parti in arrivo: percorso e velocità, manovre, e i dati dell'auto (telecamera, volante, luci) che arrivano dopo mentre guardi",
+      "Sul telefono il riquadro resta sotto la barra in alto; il testo non va più a capo parola per parola"
+    ]
+  },
+  {
+    "version": "1.34.0",
+    "date": "2026-11-27",
+    "notes": [
+      "Replay del viaggio: nel cruscotto «Freno premuto» diventa un indicatore come quello dell'acceleratore, con la percentuale e la pressione in bar letta dall'auto",
+      "La barra diventa ambra per una frenata decisa (da 10 bar) e rossa per una forte (da 25 bar); 100 % corrisponde a 50 bar"
+    ]
+  },
+  {
+    "version": "1.33.1",
+    "date": "2026-11-26",
+    "notes": [
+      "Dietro le quinte: il backend è ordinato in cartelle per argomento (viaggi, guida, spese, avvisi, assistente…). Il sito funziona come prima",
+      "Per creare un utente il comando ora è «python -m backend.web.auth» (prima «python -m backend.auth»)"
+    ]
+  },
+  {
+    "version": "1.33.0",
+    "date": "2026-11-26",
+    "notes": [
+      "Viaggio: la data in alto ora sta su una riga («Giovedì 26 novembre, 18:21–19:04») e i pulsanti non escono più dalla card sul telefono",
+      "Ricerca ovunque: sul sito con «Cerca» o Ctrl+K, nell'app con la lente in alto. Trova pagine e schede (per esempio «percorsi», «zone», «tagliando», «telegram»), tutti i viaggi per nome o per data («26 novembre», «26/11», «ieri», «giovedì») e i comandi",
+      "Dalla ricerca puoi anche cercare un termine nel glossario o preparare una domanda per l'assistente",
+      "Il campo di ricerca di Viaggi trova anche le date, non solo i nomi",
+      "Sezioni in ordine: sul sito un filetto separa auto, analisi e servizi; nell'app «Altro» le elenca con gli stessi gruppi. Le schede interne hanno un indirizzo (per esempio Guida → Percorsi) che si può ricaricare o condividere",
+      "Il numero delle notifiche non lette sul sito ora compare accanto a «Notifiche»",
+      "Nuova sezione «Spese»: Costi e Manutenzione sono due schede della stessa pagina (Carburante e Manutenzione); nell'app sta nella barra in basso, così la manutenzione è a un tocco",
+      "«Aiuto» si chiama «Glossario»; sul sito «Altro» si chiama «Impostazioni», perché contiene solo quelle"
+    ]
+  },
+  {
+    "version": "1.32.0",
+    "date": "2026-11-26",
+    "notes": [
+      "Freni: ogni viaggio ha la scheda «Freni» con quante volte hai frenato, quante frenate erano dolci e il picco di pressione, letta dall'auto",
+      "Percorsi: nella Guida trovi i viaggi che ripeti (casa → lavoro e ritorno) con la durata di solito, il consumo e l'ora in cui conviene partire",
+      "Punti critici: nella Guida una mappa mostra dove freni, acceleri o curvi forte più spesso, e quali punti tornano in giorni diversi",
+      "Manutenzione: pastiglie e dischi dicono se negli ultimi 30 giorni hai usato i freni più o meno del solito (le scadenze non cambiano)",
+      "I viaggi vecchi si rianalizzano un po' alla volta: freni e frenate forti compaiono man mano che apri le pagine"
+    ]
+  },
+  {
+    "version": "1.31.0",
+    "date": "2026-11-25",
+    "notes": [
+      "Zone: in Notifiche → Zone disegni sulla mappa i posti che ti interessano (casa, lavoro, palestra) e ricevi un avviso quando l'auto arriva o parte, sul sito, su Telegram e sul telefono",
+      "Per ogni zona scegli raggio, avviso all'arrivo, alla partenza o entrambi; la partenza dice anche quanto è rimasta lì",
+      "La mappa mostra le zone e dov'è l'auto, l'elenco dice in quale zona si trova adesso; gli ultimi passaggi restano in cronologia",
+      "Funziona con l'auto accesa: da spenta l'auto non manda la posizione, quindi la partenza si vede appena riparte"
+    ]
+  },
+  {
+    "version": "1.30.0",
+    "date": "2026-11-25",
+    "notes": [
+      "Tasto «Condividi» sul sito e nell'app: dalla Live o da un viaggio crei un link da mandare a chi vuoi, senza che debba accedere",
+      "Il link apre solo quella risorsa: mappa e numeri del viaggio, oppure posizione, percorso e velocità della diretta. Niente costi, commenti, altri viaggi o resto del sito",
+      "Il link della diretta vale solo per il viaggio in corso e si chiude da solo quando il viaggio è concluso; quello di un viaggio dura quanto scegli (1, 7, 30 giorni o senza scadenza)",
+      "I link attivi si vedono e si disattivano dalla finestra «Condividi» e dal Profilo, con quante volte sono stati aperti"
+    ]
+  },
+  {
+    "version": "1.29.0",
+    "date": "2026-11-25",
+    "notes": [
+      "Cambi di dato più dolci in tutto il sito e nell'app: i numeri scorrono dal valore vecchio al nuovo invece di saltare, con i decimali solo dove c'erano già",
+      "Live: velocità, giri, arco del tachimetro e posizione sulla mappa si muovono di continuo fra un dato e l'altro; i grafici degli ultimi secondi scorrono senza scatti",
+      "Replay: cruscotto e cerchio delle forze seguono ogni fotogramma"
+    ]
+  },
+  {
+    "version": "1.28.0",
+    "date": "2026-11-25",
+    "notes": [
+      "Replay del viaggio: apri un viaggio e scegli «Replay», sul sito e nell'app. La mappa segue l'auto e colora il percorso in base alla velocità",
+      "Nastro del tempo con la velocità di tutto il viaggio, le manovre e i momenti salienti: trascinalo per andare dove vuoi, da 1× a 16×, oppure «Solo i momenti»",
+      "Auto 3D che rivive il viaggio (ruote, sterzo, luci, assetto) con le linee di corsia viste dalla telecamera: restano ferme sulla strada, cambiano nel punto giusto e quelle stimate si riconoscono; i cambi di corsia diventano momenti salienti",
+      "Cruscotto, manovra in corso, tutte le manovre, andamenti, forze, corsia e stato dell'auto al cursore: schede da personalizzare come nelle altre pagine",
+      "Dal dettaglio di una manovra «Guarda nel replay»; sul sito puoi nascondere la lista dei viaggi per avere tutta la larghezza"
+    ]
+  },
+  {
+    "version": "1.27.2",
+    "date": "2026-11-25",
+    "notes": [
+      "Scheda Auto: le icone sotto il modello 3D (parcheggio, carburante, autonomia, meteo e dati di viaggio) e i pulsanti attivi dell'anteprima luci e meteo prendono il colore dello stile scelto, sul sito e nell'app"
+    ]
+  },
+  {
+    "version": "1.27.1",
+    "date": "2026-11-24",
+    "notes": [
+      "In Personalizza, modalità Libera: anche sul sito le schede si possono stringere in altezza come sul telefono (etichetta e valore), con passi più fini; le disposizioni salvate restano al loro posto",
+      "Nel dettaglio di un viaggio c'è di nuovo spazio tra la mappa e le schede, sul sito e nell'app"
+    ]
+  },
+  {
+    "version": "1.27.0",
+    "date": "2026-11-24",
+    "notes": [
+      "Griglie rifatte in tutto il sito e nell'app: le schede riempiono le file senza buchi e le righe sono allineate, a ogni larghezza",
+      "Ogni scheda si adatta alla sua misura: i grafici si ridisegnano con il testo sempre leggibile, gli elenchi lunghi mostrano le righe che ci stanno con «Altri N», coppie ed elenchi passano a due colonne nelle schede larghe",
+      "In Personalizza scegli tra Riempi (le file si chiudono da sole) e Libera: metti ogni scheda nella cella che vuoi, anche lasciando spazi vuoti",
+      "In Libera ogni scheda può essere 1×1 e tiene esattamente la misura scelta: se è più piccola del contenuto resta l'essenziale. Cruscotto, auto 3D e moduli restano larghi almeno mezza pagina",
+      "Le disposizioni che avevi personalizzato restano dove sono, in modalità Libera"
+    ]
+  },
+  {
+    "version": "1.26.0",
+    "date": "2026-11-23",
+    "notes": [
+      "La scena 3D della scheda Auto segue lo stile scelto: riflessi sulla carrozzeria, pavimento e luce di fondo cambiano colore con lo stile, e i colori d'allarme della scritta restano leggibili",
+      "Nella Manutenzione il modello 3D, la legenda e i chip usano i colori dello stile (in regola, in scadenza, scaduta) e si aggiornano subito al cambio di stile",
+      "Il badge rosso delle notifiche e le etichette «non lette» sono leggibili in tutti gli stili"
+    ]
+  },
+  {
+    "version": "1.25.1",
+    "date": "2026-11-23",
+    "notes": [
+      "Stili dell'interfaccia: nel tema Vetro chiaro le schede con la mappa del viaggio e la previsione dei costi tornano leggibili (il testo era bianco su bianco)",
+      "Pulsanti secondari e «soft» con i colori giusti in tutti gli stili; verde più scuro in Vetro chiaro per il contrasto",
+      "Grafici a torta, mappe e marcatori ora seguono i colori dello stile scelto; su schermi molto larghi il contenuto non si allarga oltre 2200 px"
+    ]
+  },
+  {
+    "version": "1.25.0",
+    "date": "2026-11-23",
+    "notes": [
+      "Nuovi stili per tutto il sito e per l'app: Vetro e dock, HUD mesh, Vetro chiaro, Mesh e vetro e Aurora, oltre a quello di sempre",
+      "Si scelgono da Altro → Aspetto, dal pulsante con la tavolozza in alto (sito) o con Ctrl+K; la scelta vale per sito e app",
+      "Con Vetro e dock, Vetro chiaro, Mesh e vetro e Aurora il menu diventa un dock flottante a icone; HUD mesh ha una barra in alto",
+      "Gli stili scuri restano sempre scuri e Vetro chiaro sempre chiaro: per scegliere il tema Auto/Chiaro/Scuro torna a «Attuale»"
+    ]
+  },
+  {
+    "version": "1.24.1",
+    "date": "2026-11-21",
+    "notes": [
+      "Assistente: «Prova modello» e «Chiedi ai tuoi dati» non finiscono più con un errore 504 dopo 15 secondi. Il sito aspetta la risposta di Gemini anche se ci mette minuti",
+      "Se un modello è troppo lento è Google a interrompere la richiesta (dopo 10 minuti) e l'assistente passa al modello successivo"
+    ]
+  },
+  {
+    "version": "1.24.0",
+    "date": "2026-11-19",
+    "notes": [
+      "Nuovo monitoraggio con Grafana su /grafana/: tre dashboard (Backend, Auto, Infrastruttura) con richieste e tempi del sito, pacchetti dell'auto, MQTT, database, disco, segnali del CAN nel tempo, viaggi, km, carburante, rifornimenti, manutenzione e container",
+      "Il backend espone le metriche a Prometheus su una porta interna, non raggiungibile da fuori; Grafana ha un suo accesso",
+      "Se il backend si ferma o MQTT si scollega, Grafana ti avvisa su Telegram (anche disco quasi pieno, errori del sito, coda piena)",
+      "Telegram a topic: puoi usare un gruppo con argomenti separati (release notes, viaggi, avvisi); senza configurazione cambia nulla"
+    ]
+  },
+  {
+    "version": "1.23.0",
+    "date": "2026-11-18",
+    "notes": [
+      "Scheda Auto: le luci della 208 escono da dove sono davvero. Le zanne e le linee dei fari, i tre artigli dietro, le frecce davanti, sugli specchietti e dietro, il terzo stop e la retromarcia si accendono come strisce sul gruppo ottico",
+      "Fasci e luce sull'asfalto partono da quei punti e seguono l'inclinazione dei fari: gli anabbaglianti illuminano il pavimento davanti all'auto"
+    ]
+  },
+  {
+    "version": "1.22.0",
+    "date": "2026-11-18",
+    "notes": [
+      "Scheda Auto: in viaggio la 208 cammina davvero. Le ruote girano con la velocità vera e quelle davanti sterzano col volante; il pavimento a lastre scorre sotto l'auto e in curva gira, come se la seguissi con la telecamera",
+      "Anche la retromarcia è vera: a volante girato il muso va dalla parte opposta. Con la pioggia le pozzanghere restano a terra e passano sotto l'auto"
+    ]
+  },
+  {
+    "version": "1.21.0",
+    "date": "2026-11-18",
+    "notes": [
+      "Scheda Auto: la scritta di stato («Tutto ok») è più in basso, dietro l'auto ma sempre leggibile",
+      "Altro › Aspetto: puoi scegliere il font della scritta di stato (Predefinito, Sottile, Arrotondato, Geometrico, Elegante, Monospazio, Impatto); la scelta resta su questo dispositivo"
+    ]
+  },
+  {
+    "version": "1.20.1",
+    "date": "2026-11-18",
+    "notes": [
+      "Scheda Auto: la riga di stato («Parcheggiata · aggiornata…») e i chip sotto l'auto sono centrati"
+    ]
+  },
+  {
+    "version": "1.20.0",
+    "date": "2026-11-17",
+    "notes": [
+      "Scheda Auto: la scena 3D segue il meteo di dove si trova l'auto. Nuvole quando è nuvoloso; con la pioggia piove davvero, l'asfalto si bagna con pozzanghere che riflettono l'auto e sul vetro compaiono le gocce; anche nebbia, neve e lampi del temporale",
+      "Luci realistiche della 208: fasci di anabbaglianti e abbaglianti che si vedono nell'aria (di più con pioggia e nebbia), luce di fari, stop e frecce sull'asfalto, frecce che lampeggiano come quelle vere. In viaggio seguono le luci reali dell'auto",
+      "Nuovo pulsante «Anteprima» sulla scheda Auto per accendere le luci e provare i vari cieli; il chip «Meteo» mostra il tempo dove è parcheggiata l'auto"
+    ]
+  },
+  {
+    "version": "1.19.1",
+    "date": "2026-11-17",
+    "notes": [
+      "Scheda Auto: lo sfondo dell'auto 3D ha lo stesso gradiente del login, con un bagliore che si muove piano, e la carrozzeria ne riflette i colori"
+    ]
+  },
+  {
+    "version": "1.19.0",
+    "date": "2026-11-17",
+    "notes": [
+      "Si entra con username e password al posto della vecchia richiesta del browser; «Ricordami» tiene aperto l'accesso per 30 giorni. Senza accesso ogni pagina mostra un errore 401 con il pulsante «Accedi»",
+      "Nuova pagina Profilo (avatar in alto, oppure Altro → Profilo sul telefono): dati personali, cambio password, accessi attivi e uscita"
+    ]
+  },
+  {
+    "version": "1.18.2",
+    "date": "2026-11-17",
+    "notes": [
+      "Telefono: l'app si aggiorna da sola quando c'è una versione nuova (si ricarica appena è pronta, mai mentre scrivi o modifichi la pagina) e la cerca a ogni ritorno in primo piano: non serve più toglierla dalla Home e rimetterla da Safari. La prima volta serve ancora riaprirla due volte"
+    ]
+  },
+  {
+    "version": "1.18.1",
+    "date": "2026-11-17",
+    "notes": [
+      "Telefono: la barra in basso è più bassa e più vicina al bordo, con gli angoli che seguono quelli dello schermo dell'iPhone (forma a capsula); assistente, barra di Personalizza e messaggi si spostano con lei"
+    ]
+  },
+  {
+    "version": "1.18.0",
+    "date": "2026-11-17",
+    "notes": [
+      "«Personalizza» è un'icona nella barra in alto (desktop e telefono), solo nelle pagine con le schede; mentre modifichi, «Aggiungi», «Ripristina» e «Fatto» restano in fondo allo schermo",
+      "Niente più pulsanti sospesi in cima alle pagine: «Aggiungi» rifornimento sta nella scheda «Ultimi rifornimenti»; Sistema si aggiorna con l'aggiorna generale (icona in alto o trascinando in giù sul telefono)"
+    ]
+  },
+  {
+    "version": "1.17.0",
+    "date": "2026-11-17",
+    "notes": [
+      "Guida, Manutenzione, Sistema e Assistente con le stesse schede di Auto e Live: un riquadro per ogni numero, una scheda per ogni grafico ed elenco, e «Personalizza» per spostarle e ridimensionarle",
+      "Guida e Assistente tengono le loro sezioni in alto (Coach, Manovre; Modelli, Statistiche, Commenti); i filtri della sezione stanno nella stessa riga, a destra",
+      "Grafici: non vengono più tagliati in basso quando la scheda si allarga per riempire la riga (per esempio «Litri comprati e consumati» in Costi)",
+      "Costi: i prezzi dei carburanti (MIMIT) hanno una scheda tutta loro, con «Aggiorna» in alto",
+      "Telefono: i selettori delle sezioni (Coach/Manovre, Chiedi/Modelli/Statistiche/Commenti, periodi…) stanno su una riga e a tutta larghezza; con quattro scelte o più mostrano solo il testo",
+      "Telefono: il dettaglio di una manovra si apre centrato, a tutta larghezza e dall'inizio (prima era spostato a sinistra e partiva già scorso verso il fondo)"
+    ]
+  },
+  {
+    "version": "1.16.0",
+    "date": "2026-11-29",
+    "notes": [
+      "Schede: barre di avanzamento su Questo mese (speso rispetto alla previsione), Manutenzione (quanto manca alla prossima scadenza), Batteria ESP, Carburante in viaggio e, nei viaggi, punteggio di guida e coperture",
+      "Personalizza: un solo bordo arrotondato per scheda e bordi sempre interi anche ai lati della pagina"
+    ]
+  },
+  {
+    "version": "1.15.1",
+    "date": "2026-11-28",
+    "notes": [
+      "Schede: le misure vanno a passi di mezzo quadrato (anche quando le ridimensioni), così resta meno spazio vuoto",
+      "Tessere: etichetta in alto, valore al centro e dettaglio in basso (nella 1.15.0 restava tutto in alto con lo spazio vuoto sotto). Le disposizioni salvate ripartono da quella predefinita"
+    ]
+  },
+  {
+    "version": "1.15.0",
+    "date": "2026-11-28",
+    "notes": [
+      "Schede: tutte costruite allo stesso modo, con l'icona e il titolo in alto e le azioni a destra nell'intestazione (per esempio «Apri» su Scadenze e «Tutte» su Novità)",
+      "Schede: stessi spazi e stessa disposizione del contenuto ovunque (Auto, Live, dettaglio del viaggio, Costi)"
+    ]
+  },
+  {
+    "version": "1.14.1",
+    "date": "2026-11-27",
+    "notes": [
+      "Schede: i testi non diventano più piccoli per entrare; se sono un po' troppo lunghi finiscono con «…», se sono molto più lunghi scorrono piano per farsi leggere tutti",
+      "Schede: all'apertura compaiono già nella forma giusta e poi restano ferme, senza allargarsi e restringersi quando arrivano i dati",
+      "Schede: si possono fare più piccole (per esempio Assistenze di guida e Ultimo viaggio stanno in un quadrato); «Tutti i viaggi» è ora in alto nella scheda Ultimo viaggio",
+      "Rete mobile: solo i dati essenziali, come il GNSS"
+    ]
+  },
+  {
+    "version": "1.14.0",
+    "date": "2026-11-27",
+    "notes": [
+      "Schede: nuova griglia a quadrati su tutte le pagine (8 colonne su desktop, 6 su tablet, 4 sul telefono); ogni scheda prende lo spazio che serve al suo contenuto, niente di più",
+      "Schede: dentro ogni scheda lo spazio è distribuito (titolo in alto, valore al centro, dettagli in basso) con gli stessi margini ovunque",
+      "Personalizza: spostamento e ridimensionamento a quadrati, senza poter tagliare il contenuto; «Adatta» riporta la scheda alla misura giusta. Le disposizioni salvate ripartono da quella predefinita"
+    ]
+  },
+  {
+    "version": "1.13.3",
+    "date": "2026-11-26",
+    "notes": [
+      "Schede: tolte davvero le barre di scorrimento (restavano in quelle ridimensionate a mano); la chat dell'assistente torna a scorrere",
+      "Rete mobile: ora mostra due righe chiare, quando è stata misurata la potenza del segnale e quando la tecnologia (4G), invece di un testo con tempi che sembravano saltare"
+    ]
+  },
+  {
+    "version": "1.13.2",
+    "date": "2026-11-25",
+    "notes": [
+      "Auto: l'auto 3D poggia su un pavimento morbido nella stessa scena, con la scritta di stato fissa dietro (sobria, senza neon) e riflessa nella vernice; sfondo minimale",
+      "Tutte le schede: tolte le barre di scorrimento e la sovrapposizione della scheda Auto sulle altre"
+    ]
+  },
+  {
+    "version": "1.13.1",
+    "date": "2026-11-24",
+    "notes": [
+      "Auto: il garage è ora dentro la stessa scena 3D dell'auto (non più uno sfondo separato): parete e pavimento sobri, auto appoggiata a terra, scritta di stato sulla parete e riflessa nella vernice; ruotando l'auto la scena si muove con lei",
+      "Tutte le schede: tolte le barre di scorrimento laterali; sui telefoni e sugli schermi stretti le schede si dispongono su due colonne"
+    ]
+  },
+  {
+    "version": "1.13.0",
+    "date": "2026-11-23",
+    "notes": [
+      "Auto: il modello 3D vive in un garage futuristico; la scritta di stato sta dietro l'auto, ben leggibile, e si riflette nella vernice e nei vetri (tolte le scene alternative e le etichette)",
+      "Tutto il sito Next: le schede seguono la stessa griglia a moduli (stessa altezza e larghezza di base), si affiancano in modo simmetrico e non hanno più barre di scorrimento interne"
+    ]
+  },
+  {
+    "version": "1.12.1",
+    "date": "2026-11-22",
+    "notes": [
+      "Auto: nelle scene del modello 3D l'auto ora poggia davvero sul pavimento, con l'ombra sotto le ruote al posto giusto (prima sembrava sospesa)"
+    ]
+  },
+  {
+    "version": "1.12.0",
+    "date": "2026-11-21",
+    "notes": [
+      "Auto: il modello 3D ha otto scene tra cui scegliere con il pulsante a tavolozza: Adattiva (cambia da sola con lo stato dell'auto e l'ora), Studio, Neon, Strada, Tecnica, Cielo, Piattaforma e Minimal",
+      "Auto: le etichette sul modello mostrano carburante, autonomia, velocità e porte aperte; restano sempre attive nella scena Tecnica e si possono accendere nelle altre"
+    ]
+  },
+  {
+    "version": "1.11.0",
+    "date": "2026-11-20",
+    "notes": [
+      "Interfaccia Next: ci sono molte più schede, prese dal sito classico, da mettere in Auto, Live e Viaggi: porte e cinture, luci, volante, assistenze, ruote, rete mobile, GNSS, batteria, salute del dispositivo, stato del sistema, tutti i segnali e un grafico a scelta",
+      "Viaggi: il dettaglio ha le schede dei numeri (distanza, durata, velocità, consumi, manovre, punteggio, copertura dati…), le manovre per tipo, gli andamenti e gli strumenti del sito classico; la scheda Coaching non resta più vuota e spiega perché non c'è",
+      "Aspetto: bordi e ombre più curati, e maniglie di «Personalizza» più chiare"
+    ]
+  },
+  {
+    "version": "1.10.0",
+    "date": "2026-11-19",
+    "notes": [
+      "Interfaccia Next: ogni pagina principale (Auto, Live, Costi, dettaglio viaggio) è fatta di schede che puoi spostare, ridimensionare, togliere e rimettere con «Personalizza»; la disposizione resta sul dispositivo",
+      "Live: nuovo cruscotto con fascia dei giri, velocità grande, carburante e autonomia, spie solo quando servono; le card dell'Auto e della Live sono le stesse e le puoi mettere dove vuoi",
+      "Auto: la vista cambia con lo stato (parcheggiata, in viaggio con i dati vivi, attenzione)",
+      "Viaggi: la lista occupa tutta l'altezza della pagina; Guida, Manovre: ogni viaggio è chiuso finché non lo apri"
+    ]
+  },
+  {
+    "version": "1.9.0",
+    "date": "2026-11-18",
+    "notes": [
+      "Live: ora è un quadro strumenti con tre quadranti, lo schema di porte e cinture, il grafico degli ultimi 60 secondi, otto misure sempre visibili e una mappa più grande",
+      "Guida, Manovre: sono divise per viaggio e colorate per gravità (verde, ambra, rosso); il dettaglio mostra la mappa, la linea del tempo e una traccia che si adatta ai valori positivi e negativi, con cursore",
+      "Assistente: c'è un pulsante su ogni pagina che apre la chat già al corrente di dove sei",
+      "Costi: il grafico dei litri comprati e consumati non è più vuoto e il periodo sceglie giorno, settimana o mese; Auto: la macchina è un po' più piccola e la luce non cambia più in diretta"
+    ]
+  },
+  {
+    "version": "1.8.0",
+    "date": "2026-11-17",
+    "notes": [
+      "Interfaccia Next: ci sono ora tutte le schermate della versione classica (tranne il replay del viaggio): Guida (coach e manovre), Manutenzione con modello 3D e fatture, Notifiche (cronologia, regole, eventi, canali), Assistente (domande, quota, modelli, statistiche), Sistema e Aiuto",
+      "Costi: puoi aggiungere o correggere un rifornimento, scartare quelli rilevati per errore e cambiare le impostazioni di rilevamento e prezzi; il viaggio mostra manovre, coaching, costo e preferiti, e il commento dell'assistente si può scrivere o riscrivere",
+      "Auto: si ruota solo in orizzontale e la carrozzeria riflette l'ambiente (edifici, alberi, lampioni) con luce e colori dell'ora; «TUTTO OK» è più nitido e staccato dall'auto",
+      "Mappa dei viaggi: il percorso non si stacca più dalla mappa durante lo zoom"
+    ]
+  },
+  {
+    "version": "1.7.1",
+    "date": "2026-11-16",
+    "notes": [
+      "Interfaccia Next, Auto: «TUTTO OK» è ora una scritta grande dietro la macchina; sotto l'auto c'è un riflesso sul pavimento e l'ombra è più morbida",
+      "Interfaccia Next, desktop: il contenuto è centrato e usa tutta la larghezza, senza lo spazio vuoto a destra",
+      "Interfaccia Next, Viaggi: la mappa resta fissa; cambiando viaggio cambia solo il tracciato, che si disegna dalla partenza all'arrivo mentre la mappa scivola sul percorso"
+    ]
+  },
+  {
+    "version": "1.7.0",
+    "date": "2026-11-16",
+    "notes": [
+      "Nuova interfaccia «Next» in prova: sito desktop su /next e webapp per il telefono su /next/app/ (aggiungila alla Home a parte), con tema chiaro/scuro/automatico, animazioni, quadranti tachimetro e contagiri, ricerca rapida (Ctrl+K) e schermate Auto, Live, Viaggi, Costi, Assistente e Altro",
+      "L'interfaccia di prima resta com'è e sempre raggiungibile (/, /app e il link «Versione classica»); Driving, Coaching, Manutenzione completa, Sistema e le notifiche push restano lì per ora"
+    ]
+  },
+  {
+    "version": "1.6.4",
+    "date": "2026-11-15",
+    "notes": [
+      "Webapp, Live: la mappa è sempre visibile. In viaggio mostra il percorso fatto più la posizione attuale (come sul desktop), da fermi l'ultima posizione dell'auto (parcheggio)"
+    ]
+  },
+  {
+    "version": "1.6.3",
+    "date": "2026-11-14",
+    "notes": [
+      "Webapp, Auto: cambiando tema (chiaro, scuro, automatico) la macchina 3D si adegua: con il tema scuro è illuminata come di sera, prima restava chiara",
+      "Webapp: la barra delle sezioni in basso non si stacca più dal fondo mentre si scorre una lista lunga (iPhone)"
+    ]
+  },
+  {
+    "version": "1.6.2",
+    "date": "2026-11-14",
+    "notes": [
+      "Webapp, Auto: sul telefono, trascinare sul modello 3D della macchina lo ruota senza far scorrere la pagina (né attivare il «tira per aggiornare»)"
+    ]
+  },
+  {
+    "version": "1.6.1",
+    "date": "2026-11-14",
+    "notes": [
+      "Webapp: si apre subito dalla copia salvata invece di aspettare la rete (prima, con una connessione lenta, restava ferma anche 20 secondi); la pagina si rinnova in background",
+      "Webapp: i dati compaiono man mano che arrivano e, se il server risponde piano, dopo 6 secondi mostra gli ultimi dati salvati con l'avviso «Connessione lenta»",
+      "Webapp: gli aggiornamenti dell'app non si bloccano più se arrivano prima di aver inserito la password del sito"
+    ]
+  },
+  {
+    "version": "1.6.0",
+    "date": "2026-11-14",
+    "notes": [
+      "Webapp, Auto: in fondo alla home il pulsante «Aggiungi altre card» apre l'elenco delle card disponibili (settimana, km del mese, consumo medio, costo ogni 100 km, prezzo medio, ultimo pieno, notifiche) da accendere o spegnere; la scelta resta su questo telefono e si può ripristinare quella predefinita"
+    ]
+  },
+  {
+    "version": "1.5.0",
+    "date": "2026-11-14",
+    "notes": [
+      "Webapp, Auto: la 208 riflette il contesto reale: il sole è calcolato dall'ora e dalla posizione dell'auto, quindi riflessi, luce e ombra a terra cambiano tra giorno, tramonto e notte, e lo sfondo della scheda segue la luce",
+      "Webapp, Auto: riflessi in alta qualità sulla carrozzeria e ombra a terra, così l'auto non sembra più sospesa"
+    ]
+  },
+  {
+    "version": "1.4.2",
+    "date": "2026-11-14",
+    "notes": [
+      "Webapp: dopo la tastiera l'app torna sempre a tutto schermo (niente più schermata accorciata o barra delle schede staccata dal fondo)",
+      "Webapp, Costi: finché non c'è abbastanza storico per la previsione la card dice «Speso finora questo mese» e non lascia più uno spazio vuoto dove sarebbe il grafico"
+    ]
+  },
+  {
+    "version": "1.4.1",
+    "date": "2026-11-14",
+    "notes": [
+      "Webapp, Assistente: la barra per scrivere resta attaccata in basso anche quando esce la tastiera dell'iPhone (la barra delle schede si nasconde mentre scrivi)",
+      "Webapp: il pulsante di aggiornamento non compare più in alto a riposo, ma solo mentre tiri giù la pagina"
+    ]
+  },
+  {
+    "version": "1.4.0",
+    "date": "2026-11-14",
+    "notes": [
+      "Webapp: nuova scheda Live con velocità, giri, marcia e cambiata consigliata, carburante, autonomia, consumo, viaggio in corso, porte e cinture e posizione sulla mappa, aggiornata in tempo reale",
+      "Webapp: il dettaglio di un viaggio mostra il percorso su una mappa vera (si sposta e si zooma con le dita); se il percorso non è disponibile lo dice e spiega perché",
+      "Webapp: l'Assistente è il robot in basso a destra, disponibile da ogni schermata; la barra in basso ora è Auto, Live, Viaggi, Costi, Altro"
+    ]
+  },
+  {
+    "version": "1.3.0",
+    "date": "2026-11-14",
+    "notes": [
+      "Nuova webapp per il telefono su /app: schermate Auto (stato con la 208 GT grigia, carburante, parcheggio da aprire in Mappe, spesa del mese, manutenzione), Viaggi, Costi, Assistente e Altro, con barra in basso e tema chiaro/scuro",
+      "La webapp si installa sulla schermata Home (iPhone: Safari → Condividi → «Aggiungi alla schermata Home») e si apre anche senza rete con gli ultimi dati",
+      "Notifiche push sul telefono: per ogni evento e regola scegli se riceverlo sul telefono, oltre che sul sito e su Telegram",
+      "Aprendo il sito dal telefono arrivi direttamente alla webapp; da Altro → «Sito completo» torni alla versione desktop"
+    ]
+  },
+  {
+    "version": "1.2.0",
+    "date": "2026-11-14",
+    "notes": [
+      "Costi: nuova card «Previsione del mese» con quanto spenderai di carburante a fine mese se guidi come al solito, con la fascia bassa/alta, km e litri previsti e il confronto con il mese scorso",
+      "Assistente: puoi chiedere «quanto spenderò questo mese?» o «come finirò il mese?»"
+    ]
+  },
+  {
+    "version": "1.1.1",
+    "date": "2026-11-14",
+    "notes": [
+      "Menu laterale: Impostazioni, Notifiche, Sistema e Debug / Backup stanno in basso, sopra la Guida"
+    ]
+  },
+  {
+    "version": "1.1.0",
+    "date": "2026-11-14",
+    "notes": [
+      "Costi: il grafico «Costo dei singoli viaggi» ha una sola colonna per giorno, con il dettaglio dei viaggi nel suggerimento",
+      "Assistente: distingue il motore spento dallo Start&Stop dal veicolo spento; il tempo con Start&Stop attivo non è più contato come motore acceso da fermo",
+      "Start&Stop: tempo e numero di arresti letti dallo stato motore della centralina (0x572), non dedotti dai giri",
+      "Notifiche: checkbox normali e impaginazione più chiara; la campanella apre un popup con le ultime notifiche",
+      "Tema scuro in tutto il sito: automatico (sera e notte), sempre chiaro o sempre scuro, da Impostazioni → Aspetto",
+      "Il pet dell'assistente è su ogni pagina e risponde in base alla pagina e al periodo che stai guardando",
+      "Sistema: nuova scheda «Stato del veicolo» con la 208 GT grigia e la scritta TUTTO OK (o ATTENZIONE / PROBLEMA) come nelle app delle case auto",
+      "Assistente: puoi scegliere modello e livello di ragionamento e provare i modelli dalla pagina Assistente",
+      "Assistente: nessun limite di tempo per i commenti e un tentativo per modello, così i commenti mancano meno spesso",
+      "Rimossa la sezione Manovre di guida dalla Live e dalla barra laterale",
+      "Release notes su Telegram a ogni nuova versione del backend"
+    ]
+  },
+  {
+    "version": "1.0.0",
+    "date": "2026-11-13",
+    "notes": [
+      "Prima versione numerata del backend"
+    ]
+  }
+]

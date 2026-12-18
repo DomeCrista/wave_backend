@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "device_id": "radio-test",
+  "boot_id": "77",
+  "diagnostic_id": "1",
+  "created_uptime_ms": "10000",
+  "rf": {
+    "has_observation": true,
+    "observed_uptime_ms": "9000",
+    "rssi_code": 20,
+    "ber_code": 99,
+    "last_attempt_status": "OK",
+    "has_attempt": true,
+    "attempt_uptime_ms": "9000"
+  },
+  "registration": {
+    "has_observation": true,
+    "status": 1,
+    "observed_uptime_ms": "8000"
+  },
+  "last_loss": {
+    "loss_id": "1",
+    "observed_uptime_ms": "7000",
+    "kind": "MQTT",
+    "phase": "PUBLISH",
+    "at_status": "AT_LINK_LOST",
+    "rf_before_loss": {
+      "has_observation": true,
+      "observed_uptime_ms": "6000",
+      "rssi_code": 5,
+      "ber_code": 99,
+      "last_attempt_status": "OK",
+      "has_attempt": true,
+      "attempt_uptime_ms": "6000"
+    }
+  },
+  "health": {
+    "loss_observations": "1",
+    "query_attempts": "2",
+    "diagnostic_attempts": "1",
+    "phase": "PUBLISH"
+  }
+}

@@ -1,0 +1,98 @@
+// WAVE Next — webapp telefono (/next/app/): barra in alto, tab bar flottante, schermate a pila. Aree sicure iPhone, bersagli ≥ 44 px.
+@use 'ds';
+@use 'views';
+@use 'cards';
+@use 'replay';
+@use 'cluster';
+@use 'skins';
+@use 'calendar';
+@use 'ghost';
+@use 'sig-climate';
+@use 'sig-drive';
+@use 'sig-tyres';
+@use 'sig-elevation';
+@use 'coverage';
+@use 'health';
+@use 'speedlimit';
+@use 'trip-charts';
+
+html { overscroll-behavior-y: none; }
+// Tab bar concentrica con lo schermo (iPhone 14-16 Pro: angoli di circa 55 pt): sta appena sopra la barretta Home, con la stessa distanza dai lati
+// e dal fondo; il raggio è quello dello schermo meno la distanza (su una barra bassa diventa una capsula). Tutto ciò che sta sopra la barra usa --tab-top.
+:root { --screen-r: 55px; --tab-inset: max(8px, calc(var(--safe-b) - 20px)); --tab-h: 58px; --tab-top: calc(var(--tab-inset) + var(--tab-h)); }
+body { min-height: 100dvh; padding-top: calc(60px + var(--safe-t)); padding-bottom: calc(var(--tab-top) + 20px); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea { -webkit-user-select: text; user-select: text; }
+.bar .user-btn { padding: 0; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; }
+.bar .user-btn .avatar { width: 32px; height: 32px; font-size: .74rem; }
+.bar .user-btn[hidden] { display: none; }
+.bar { position: fixed; top: 0; left: 0; right: 0; z-index: 40; padding-top: var(--safe-t); background: color-mix(in srgb, var(--bg) 80%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); }
+.bar__in { display: flex; align-items: center; gap: 8px; height: 60px; padding: 0 calc(10px + var(--safe-r)) 0 calc(18px + var(--safe-l)); }
+.bar h1 { font-size: 1.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.content { padding: 6px calc(14px + var(--safe-r)) 8px calc(14px + var(--safe-l)); }
+.content > .view { animation: screen-in .45s var(--ease) both; }
+.tabbar { position: fixed; z-index: 50; left: var(--tab-inset); right: var(--tab-inset); bottom: var(--tab-inset); height: var(--tab-h); box-sizing: border-box; display: grid; grid-template-columns: repeat(5, 1fr); padding: 5px; border-radius: calc(var(--screen-r) - var(--tab-inset)); background: color-mix(in srgb, var(--surface) 82%, transparent); -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6); border: 1px solid var(--line); box-shadow: var(--shadow-m); transition: transform .4s var(--ease), opacity .3s; }
+.tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; border-radius: 999px; color: var(--muted); font-size: .68rem; font-weight: 650; min-height: 0; position: relative; transition: color .2s, background-color .3s; -webkit-tap-highlight-color: transparent; }
+.tab__ic { position: relative; display: grid; place-items: center; transition: transform .35s var(--spring); }
+.tab__ic .i { width: 1.45em; height: 1.45em; }
+.tab:active .tab__ic { transform: scale(.85); }
+.tab.is-on { color: var(--accent-text); background: var(--accent-soft); }
+.tab.is-on .tab__ic { transform: translateY(-1px) scale(1.08); }
+.tab .badge { top: -5px; right: -9px; }
+.offline { position: fixed; z-index: 70; top: calc(var(--safe-t) + 6px); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); font-size: .8rem; font-weight: 650; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); white-space: nowrap; }
+.pull { position: fixed; z-index: 45; top: calc(var(--safe-t) + 60px); left: 50%; width: 38px; height: 38px; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow-m); display: grid; place-items: center; color: var(--muted); transform: translate(-50%, -54px); opacity: 0; transition: opacity .2s; }
+.pull.is-pulling, .pull.is-spinning { opacity: 1; } .pull.is-ready { color: var(--accent); }
+.pull.is-spinning { transform: translate(-50%, 14px) !important; } .pull.is-spinning .i { animation: spin .8s linear infinite; }
+
+// Schermata a pila: il dettaglio viaggio scivola da destra sopra l'elenco.
+.stack { position: relative; }
+.stack__bar { display: flex; align-items: center; gap: 6px; margin: 0 0 8px -6px; font-weight: 650; color: var(--muted); }
+.slide-in { animation: slide-in .45s var(--ease) both; }
+@keyframes slide-in { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+body[data-route="trip"] .bar h1 { font-size: 1.35rem; }
+.view-stack .trip-title { display: none; }
+body[data-route="trip"] .tabbar { transform: translateY(0); }
+
+// Telefono: righe e card più compatte, mappa e quadranti a misura di schermo.
+.cols { grid-template-columns: 1fr; }
+.kpi__value { font-size: 1.75rem; }
+.tile { min-height: 108px; padding: 14px; }
+.home-hero { padding: 16px 18px 20px; border-radius: 28px; }
+.stage-wrap { --sh: clamp(190px, 54vw, 270px); margin: 0 -10px; }
+.map { height: 46vh; min-height: 240px; }
+.map--trip { height: 42vh; }
+.dial-wrap--speed { width: min(100%, 270px); } .dial-wrap--rpm { width: min(62%, 200px); }
+// selettori a schede sul telefono: tutta la larghezza, pulsanti distribuiti; se non entrano scorrono (ds.scss)
+.seg { display: flex; width: 100%; }
+.seg button { flex: 1 0 auto; justify-content: center; padding-inline: 10px; }
+// barra di Personalizza sopra la tab bar; il suggerimento non ci sta
+.toasts { bottom: calc(var(--tab-top) + 12px); }
+.grid-tools { bottom: calc(var(--tab-top) + 10px); padding-left: 8px; } .grid-tools__hint { display: none; }
+// con quattro scelte o più: solo il testo, così di solito entrano senza scorrere
+.seg:has(> button:nth-of-type(4)) button > svg { display: none; }
+.tab-tools { width: 100%; }
+.trips-tools .seg button { flex: 1; padding-inline: 4px; }
+.btn, .chip, .icon-btn, .item, .tab { touch-action: manipulation; }
+.item { min-height: 60px; }
+.modal { width: 94vw; }
+
+// Mentre si scrive (tastiera aperta) la tab bar si nasconde e i suggerimenti si chiudono.
+body.is-typing .tabbar { transform: translateY(160%); opacity: 0; pointer-events: none; }
+body.is-typing .chat-card .row.wrap { display: none; }
+body[data-route="assistant"] .chat-log { max-height: 50vh; }
+.bar__back { margin-left: -8px; }
+.bar__back:not([hidden]) + h1 { margin-left: 0; }
+@media (min-width: 560px) { .cols { grid-template-columns: 1fr 1fr; } }
+
+// il pet sopra la tab bar; il pannello sale dal basso a tutta larghezza
+.pet { right: calc(var(--tab-inset) + 4px); bottom: calc(var(--tab-top) + 12px); width: 54px; height: 54px; }
+.pet-panel { right: 8px; left: 8px; width: auto; bottom: calc(var(--tab-top) + 8px); max-height: calc(var(--vvh, 100dvh) - 150px - var(--safe-t)); }
+body.is-typing .pet { bottom: calc(14px + var(--safe-b)); }
+body.is-typing .pet-panel { bottom: calc(10px + var(--safe-b)); max-height: calc(var(--vvh, 100dvh) - 20px); }
+
+// ricerca globale: in alto a tutta larghezza, sopra la tastiera; la lista si accorcia con l'area visibile
+.palette { top: calc(var(--safe-t) + 8px); width: calc(100vw - 16px); max-height: calc(var(--vvh, 100dvh) - var(--safe-t) - 16px); }
+.palette__list { max-height: none; flex: 1; min-height: 0; }
+.palette__input { font-size: 1.05rem; padding: 16px 0; }
+// riquadro di caricamento (replay, riepilogo): resta sotto la barra in alto e lascia vedere le schede intorno
+.load-cover__panel { top: calc(var(--safe-t) + 76px); margin-top: 20px; padding: 18px 16px 14px; }
+.load-cover__dial { width: 52px; height: 52px; }

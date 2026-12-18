@@ -1,0 +1,102 @@
+// WAVE Next — scheda «Grafici» del viaggio (GUI-100): cronologia a corsie e grafici congiunti. Solo token del design system (ds.scss, skins.scss).
+
+.view-charts { display: block; }
+.tc-state .b-card { max-width: 720px; }
+
+// ---- cronologia ---------------------------------------------------------------------------------------------------------------------
+.tc-tl { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.tc-tl__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.tc-zoom { display: inline-flex; gap: 6px; align-items: center; }
+.tc-zoom .btn { min-width: 34px; font-variant-numeric: tabular-nums; }
+.tc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tc-tl__stage { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: crosshair; border-radius: var(--r-m); outline: none; }
+.tc-tl__stage:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+.tc-tl__svg { display: block; width: 100%; overflow: visible; }
+.tc-tl__svg text, .tc-nav text, .tc-chart text { fill: var(--muted); font: 600 10px var(--font); font-variant-numeric: tabular-nums; }
+.tc-tl__svg .grid { stroke: var(--chart-grid); stroke-width: 1; }
+.tc-tl__svg .zero { stroke: var(--line-2); stroke-width: 1.2; }
+.tc-baseline { stroke: var(--line-2); stroke-width: 1; }
+.tc-line { fill: none; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.tc-area { fill-opacity: .14; stroke: none; }
+.tc-band { fill-opacity: .16; stroke: none; }
+.tc-limit { fill: none; stroke: var(--text-2); stroke-width: 1.4; stroke-dasharray: 4 4; opacity: .8; }
+.tc-over { fill: var(--bad); fill-opacity: .13; }
+.tc-gap { pointer-events: all; }
+.tc-hatch { stroke: var(--line-2); stroke-width: 2; }
+.tc-gear { fill-opacity: .85; }
+.tc-gear__n { fill: var(--surface) !important; font: 700 11px var(--display) !important; pointer-events: none; }
+.tc-ev { fill-opacity: .9; }
+.tc-ev.is-eco { fill: var(--chart-2); } .tc-ev.is-sport { fill: var(--chart-4); }
+.tc-ev.is-stt { fill: var(--chart-8); } .tc-ev.is-grip { fill: var(--warn); } .tc-ev.is-over { fill: var(--bad); }
+.tc-cross { stroke: var(--text-2); stroke-width: 1; stroke-dasharray: 3 3; pointer-events: none; }
+.tc-dot { fill: var(--surface); stroke-width: 2.4; pointer-events: none; }
+.tc-brush { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1; pointer-events: none; }
+.tc-tl__labels { position: absolute; inset: 0; pointer-events: none; }
+.tc-lab { position: absolute; left: 10px; display: flex; gap: 8px; align-items: baseline; font-size: .74rem; line-height: 1; color: var(--muted); font-weight: 600;
+  padding: 2px 6px 3px 0; background: linear-gradient(90deg, var(--surface) 70%, transparent); border-radius: 4px; }
+.tc-lab__v { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
+.tc-chip { position: absolute; bottom: -3px; display: inline-flex; gap: 8px; align-items: center; padding: 5px 10px; border-radius: 999px; background: var(--text); color: var(--bg);
+  font-size: .76rem; font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: var(--shadow-m); z-index: 2; }
+.tc-chip span { opacity: .75; }
+.tc-chip .btn { margin-left: 2px; }
+.tc-chip__go { font-size: .7rem; }
+.tc-tl__nav { padding-top: 2px; }
+.tc-nav { display: block; width: 100%; height: 46px; cursor: grab; touch-action: pan-y; }
+.tc-nav:active { cursor: grabbing; }
+.tc-nav__area { fill: var(--chart-1); fill-opacity: .22; }
+.tc-nav__dim { fill: var(--surface-3); fill-opacity: .7; }
+.tc-nav__win { fill: none; stroke: var(--accent); stroke-width: 1.6; }
+.tc-evlab { font-size: 9px !important; }
+@media (max-width: 640px) { .tc-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -4px; padding: 0 4px; } .tc-chips .chip { flex: none; } }
+.tc-hint { margin: 0; font-size: .76rem; color: var(--muted); }
+
+// ---- grafici congiunti --------------------------------------------------------------------------------------------------------------
+.tc-wrap { position: relative; min-width: 0; }
+.tc-chart { cursor: crosshair; touch-action: pan-y; }
+.tc-chart .grid { stroke: var(--chart-grid); }
+.tc-chart .zero { stroke: var(--line-2); }
+.tc-pt { stroke: var(--surface); stroke-width: .6; fill-opacity: .8; }
+.tc-pop .tc-pt { animation: tc-pop .5s var(--spring) both; animation-delay: var(--d, 0ms); transform-box: fill-box; transform-origin: center; }
+.tc-hl { fill: none; stroke: var(--text); stroke-width: 2; pointer-events: none; }
+.tc-ratio { stroke-width: 1.2; stroke-dasharray: 2 4; opacity: .7; }
+.tc-cell { transition: fill-opacity .35s var(--ease); }
+.tc-fade { animation: fade .8s var(--ease) both; }
+.tc-bar { fill: var(--chart-3); transform-origin: bottom; transform-box: fill-box; animation: grow .7s var(--ease) both; animation-delay: calc(var(--i, 0) * 30ms); }
+.tc-bar.is-still { animation: none; }
+.tc-bar--none { fill: var(--line-2); animation: none; }
+.tc-share { fill: var(--chart-8); }
+.tc-val { fill: var(--text-2) !important; font-weight: 700 !important; }
+.tc-med { stroke: var(--text-2); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.tc-climb__f { fill: var(--chart-3); stroke: none; }
+.tc-climb__l { fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linejoin: round; }
+.tc-chart .tc-cross { stroke: var(--text-2); }
+.tc-tip { position: absolute; z-index: 3; pointer-events: none; display: flex; flex-direction: column; gap: 1px; padding: 6px 9px; border-radius: 8px; background: var(--text); color: var(--bg);
+  font-size: .74rem; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: var(--shadow-m); }
+.tc-tip span { opacity: .78; }
+.tc-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.tc-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .76rem; color: var(--muted); }
+.tc-legend__i { display: inline-flex; align-items: center; gap: 5px; }
+.tc-legend__i i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.tc-legend__i strong { color: var(--text); }
+.tc-ramp { display: flex; align-items: center; gap: 8px; font-size: .72rem; color: var(--muted); }
+.tc-ramp i { flex: 1; max-width: 180px; height: 8px; border-radius: 4px; }
+.tc-ramp i.is-time { background: linear-gradient(90deg, color-mix(in srgb, var(--chart-1) 12%, transparent), var(--chart-1)); }
+.tc-ramp i.is-fuel { background: linear-gradient(90deg, color-mix(in srgb, var(--chart-3) 12%, transparent), var(--chart-3)); }
+.tc-range { flex-wrap: nowrap; align-items: flex-start; }
+.tc-range__t { flex: 1 1 auto; min-width: 0; margin: 0; font-weight: 600; color: var(--text-2); font-size: .85rem; }
+.tc-empty { color: var(--muted); }
+
+@keyframes tc-pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tc-pop .tc-pt, .tc-bar, .tc-fade { animation: none; } }
+
+// ---- pagina dei link condivisi: i grafici in un foglio sopra la mappa ----------------------------------------------------------------------------
+.sh-charts-btn { margin-top: 12px; }
+.sh-charts { position: fixed; inset: 0; z-index: 1200; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); padding: calc(16px + var(--safe-t)) 16px calc(24px + var(--safe-b)); }
+.sh-charts__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 1280px; margin: 0 auto 14px; }
+.sh-charts__bar h2 { margin: 0; font: 600 1.25rem var(--display); }
+.sh-charts__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 12px; max-width: 1280px; margin: 0 auto; }
+.sh-charts__grid > .is-wide { grid-column: 1 / -1; }
+.sh-charts__grid .card { padding: 16px; }
+.sh-charts__grid .card__head { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+.sh-charts__grid .card__head h2 { margin: 0; font-size: 1rem; }
+.sh-charts__grid .tc-chart { height: 240px; }

@@ -1,0 +1,46 @@
+<p id="settings-message" class="notif-message" role="status" hidden></p>
+<section id="settings-appearance" class="m-card settings-panel" aria-labelledby="settings-appearance-title">
+  <div class="m-card__header panel-heading"><h2 id="settings-appearance-title"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i> Aspetto</h2></div>
+  <p class="subtle settings-note">Tema di tutto il sito. La scelta vale su questo dispositivo.</p>
+  <div class="theme-options" role="radiogroup" aria-label="Tema del sito">
+    <label class="notif-option"><input class="notif-checkbox" type="radio" name="theme-mode" value="auto"><span><strong>Automatico</strong> · scuro dalle 19 alle 7</span></label>
+    <label class="notif-option"><input class="notif-checkbox" type="radio" name="theme-mode" value="light"><span><strong>Sempre chiaro</strong></span></label>
+    <label class="notif-option"><input class="notif-checkbox" type="radio" name="theme-mode" value="dark"><span><strong>Sempre scuro</strong></span></label>
+  </div>
+</section>
+<section id="settings-refuels" class="m-card settings-panel" aria-labelledby="settings-refuels-title">
+  <div class="m-card__header panel-heading"><h2 id="settings-refuels-title"><i class="fa-solid fa-gas-pump" aria-hidden="true"></i> Rifornimenti e costi</h2></div>
+  <p class="subtle settings-note">Il rifornimento viene rilevato confrontando l'ultimo livello del serbatoio (in litri) prima dello spegnimento con quello stabile dopo la riaccensione. Il prezzo è quello ufficiale del distributore più vicino alla posizione GPS in quel momento.</p>
+  <form id="settings-form" class="settings-form">
+    <div class="form-check form-switch settings-switch">
+      <input id="set-auto" class="form-check-input" type="checkbox" role="switch">
+      <label class="form-check-label" for="set-auto">Rileva i rifornimenti in automatico</label>
+    </div>
+    <div class="settings-grid">
+      <label for="set-threshold">Soglia di rifornimento (litri)
+        <input id="set-threshold" class="form-control" type="number" step="0.5" required>
+        <small class="subtle" id="set-threshold-hint"></small></label>
+      <label for="set-settle">Attesa dopo la riaccensione (ms)
+        <input id="set-settle" class="form-control" type="number" step="100" required>
+        <small class="subtle" id="set-settle-hint">L'auto impiega circa mezzo secondo a pubblicare valori aggiornati: le letture prima di questo tempo si ignorano.</small></label>
+      <label for="set-radius">Distanza massima dal distributore (metri)
+        <input id="set-radius" class="form-control" type="number" step="10" required>
+        <small class="subtle" id="set-radius-hint"></small></label>
+      <label for="set-fuel">Carburante
+        <select id="set-fuel" class="form-select"></select></label>
+      <label for="set-self">Modalità di servizio
+        <select id="set-self" class="form-select"><option value="self">Self (fai da te)</option><option value="served">Servito</option></select></label>
+    </div>
+    <p id="settings-error" class="notif-message is-error" role="alert" hidden></p>
+    <div class="settings-actions">
+      <button class="btn btn-primary" type="submit">Salva</button>
+      <button id="settings-reset" class="btn btn-outline-secondary" type="button">Valori predefiniti</button>
+    </div>
+  </form>
+</section>
+<section id="settings-prices" class="m-card settings-panel" aria-labelledby="settings-prices-title">
+  <div class="m-card__header panel-heading"><h2 id="settings-prices-title"><i class="fa-solid fa-database" aria-hidden="true"></i> Prezzi ufficiali dei carburanti</h2>
+    <button id="settings-refresh" class="m-btn m-btn--ghost" type="button"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Scarica ora</button></div>
+  <dl id="settings-facts" class="ai-facts" aria-label="Stato dei prezzi"></dl>
+  <p class="subtle settings-note">Fonte: Osservatorio prezzi carburanti del Ministero delle Imprese e del Made in Italy (MIMIT), dati aperti con licenza IODL 2.0. Il backend li scarica una volta al giorno e conserva lo storico dei prezzi che cambiano; le coordinate dei tuoi rifornimenti non lasciano mai il backend.</p>
+</section>

@@ -1,0 +1,10 @@
+{
+  "score": {
+    "version": "drivescore-1.0.0",
+    "weights": {"smoothness": 0.30, "braking": 0.25, "cornering_stability": 0.20, "energy_efficiency": 0.15, "engine_drivetrain": 0.10},
+    "coefficients": {"smoothness": 0.08, "braking": 0.10, "cornering_stability": 0.08, "energy_efficiency": 0.05, "engine_drivetrain": 0.05}
+  },
+  "reassembly_timeout_ms": 300000,
+  "diagnostic_retention_ms": 2592000000,
+  "orphan_retention_ms": 604800000
+}

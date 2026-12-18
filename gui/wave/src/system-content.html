@@ -1,0 +1,84 @@
+<div id="sys-page-bar" class="live-section-nav"></div>
+<p id="sys-message" class="notif-message is-error" role="status" hidden></p>
+<div id="sys-layout" class="layout-grid">
+<section id="sys-hero" class="m-card layout-card sys-hero" data-level="unknown" aria-labelledby="sys-hero-word">
+  <p id="sys-hero-name" class="sys-hero__name">Peugeot 208 GT</p>
+  <div class="sys-hero__stage">
+    <h2 id="sys-hero-word" class="sys-hero__word">Controllo…</h2>
+    <div id="sys-hero-car" class="sys-hero__car" role="img" aria-label="Peugeot 208 GT grigio metallizzato"></div>
+  </div>
+  <div class="sys-hero__icons" aria-hidden="true"><i class="fa-solid fa-lock"></i><i id="sys-hero-badge" class="fa-solid fa-shield-halved"></i></div>
+  <a id="sys-hero-check" class="sys-hero__check" href="#sys-checks-panel">Vedi i controlli <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+  <p id="sys-hero-updated" class="sys-hero__updated" role="status"></p>
+</section>
+  <section id="sys-filters" class="m-card layout-card costs-filters" aria-labelledby="sys-filters-title">
+    <header class="m-card__header"><div><h3 id="sys-filters-title" class="m-card__title"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Periodo</h3>
+      <p id="sys-updated" class="m-card__subtitle" role="status"></p></div>
+      <button id="sys-refresh" class="m-btn m-btn--ghost" type="button"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Aggiorna</button></header>
+    <div id="sys-presets" class="costs-presets" role="group" aria-label="Periodo"></div>
+    <p id="sys-history-note" class="subtle" role="status"></p>
+  </section>
+  <article id="sys-kpi-overall" class="stat-card trip-kpi" aria-label="Stato complessivo"><div class="trip-kpi__body"></div></article>
+  <article id="sys-kpi-data" class="stat-card trip-kpi" aria-label="Ultimo dato dall'auto"><div class="trip-kpi__body"></div></article>
+  <article id="sys-kpi-ingest" class="stat-card trip-kpi" aria-label="Messaggi salvati"><div class="trip-kpi__body"></div></article>
+  <article id="sys-kpi-db" class="stat-card trip-kpi" aria-label="Dimensione del database"><div class="trip-kpi__body"></div></article>
+  <article id="sys-kpi-disk" class="stat-card trip-kpi" aria-label="Spazio libero su disco"><div class="trip-kpi__body"></div></article>
+  <article id="sys-kpi-queue" class="stat-card trip-kpi" aria-label="Coda di elaborazione"><div class="trip-kpi__body"></div></article>
+  <article id="sys-kpi-memory" class="stat-card trip-kpi" aria-label="Memoria del backend"><div class="trip-kpi__body"></div></article>
+  <article id="sys-kpi-uptime" class="stat-card trip-kpi" aria-label="Backend acceso da"><div class="trip-kpi__body"></div></article>
+  <section id="sys-chart-ingest" class="m-card layout-card chart-panel">
+    <header class="m-card__header"><div><h3 class="m-card__title"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Messaggi salvati al minuto</h3>
+      <p class="m-card__subtitle">Quanto traffico arriva dall'auto e viene salvato nel database</p></div></header>
+    <div class="sys-chart"><canvas id="sys-ingest-canvas" role="img" aria-label="Messaggi salvati al minuto nel tempo"></canvas></div>
+    <p class="empty-state sys-empty" hidden>Ancora nessun campione nel periodo scelto.</p>
+  </section>
+  <section id="sys-chart-db" class="m-card layout-card chart-panel">
+    <header class="m-card__header"><div><h3 class="m-card__title"><i class="fa-solid fa-database" aria-hidden="true"></i> Dimensione del database</h3>
+      <p class="m-card__subtitle">File principale e registro delle scritture (WAL)</p></div></header>
+    <div class="sys-chart"><canvas id="sys-db-canvas" role="img" aria-label="Dimensione del database nel tempo"></canvas></div>
+    <p class="empty-state sys-empty" hidden>Ancora nessun campione nel periodo scelto.</p>
+  </section>
+  <section id="sys-chart-disk" class="m-card layout-card chart-panel">
+    <header class="m-card__header"><div><h3 class="m-card__title"><i class="fa-solid fa-hard-drive" aria-hidden="true"></i> Spazio libero su disco</h3>
+      <p class="m-card__subtitle">Dove sta il database: se finisce, i dati dell'auto non si salvano più</p></div></header>
+    <div class="sys-chart"><canvas id="sys-disk-canvas" role="img" aria-label="Spazio libero su disco nel tempo"></canvas></div>
+    <p class="empty-state sys-empty" hidden>Ancora nessun campione nel periodo scelto.</p>
+  </section>
+  <section id="sys-chart-queue" class="m-card layout-card chart-panel">
+    <header class="m-card__header"><div><h3 class="m-card__title"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Coda e ritardo</h3>
+      <p class="m-card__subtitle">Messaggi in attesa e tempo di elaborazione: valori alti = il backend non tiene il passo</p></div></header>
+    <div class="sys-chart"><canvas id="sys-queue-canvas" role="img" aria-label="Coda di elaborazione e ritardo nel tempo"></canvas></div>
+    <p class="empty-state sys-empty" hidden>Nessun dato: MQTT non è attivo o non ci sono campioni nel periodo.</p>
+  </section>
+  <section id="sys-chart-memory" class="m-card layout-card chart-panel">
+    <header class="m-card__header"><div><h3 class="m-card__title"><i class="fa-solid fa-memory" aria-hidden="true"></i> Memoria del backend</h3>
+      <p class="m-card__subtitle">Memoria usata dal processo: una salita continua fa pensare a una perdita</p></div></header>
+    <div class="sys-chart"><canvas id="sys-memory-canvas" role="img" aria-label="Memoria del backend nel tempo"></canvas></div>
+    <p class="empty-state sys-empty" hidden>Non misurabile su questo sistema.</p>
+  </section>
+  <section id="sys-chart-mqtt" class="m-card layout-card chart-panel">
+    <header class="m-card__header"><div><h3 class="m-card__title"><i class="fa-solid fa-plug" aria-hidden="true"></i> Collegamento MQTT e scarti</h3>
+      <p class="m-card__subtitle">Tempo collegato al broker e messaggi scartati o con errore di salvataggio</p></div></header>
+    <div class="sys-chart"><canvas id="sys-mqtt-canvas" role="img" aria-label="Collegamento MQTT e messaggi scartati nel tempo"></canvas></div>
+    <p class="empty-state sys-empty" hidden>Nessun dato: MQTT non è attivo o non ci sono campioni nel periodo.</p>
+  </section>
+  <section id="sys-checks-panel" class="m-card layout-card ai-panel" aria-labelledby="sys-checks-title">
+    <div class="m-card__header panel-heading"><h2 id="sys-checks-title"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Controlli di salute</h2></div>
+    <ul id="sys-checks" class="ai-recent" aria-label="Controlli di salute del sistema"></ul>
+  </section>
+  <section id="sys-components-panel" class="m-card layout-card ai-panel" aria-labelledby="sys-components-title">
+    <div class="m-card__header panel-heading"><h2 id="sys-components-title"><i class="fa-solid fa-gears" aria-hidden="true"></i> Componenti</h2></div>
+    <ul id="sys-components" class="ai-recent" aria-label="Componenti del backend"></ul>
+    <p id="sys-components-empty" class="empty-state" hidden>Nessun componente da mostrare.</p>
+  </section>
+  <section id="sys-devices-panel" class="m-card layout-card ai-panel" aria-labelledby="sys-devices-title">
+    <div class="m-card__header panel-heading"><h2 id="sys-devices-title"><i class="fa-solid fa-microchip" aria-hidden="true"></i> Dispositivi</h2></div>
+    <div class="table-responsive"><table id="sys-devices-table" class="table ai-table" hidden><thead><tr><th>Dispositivo</th><th>Ultimo dato</th><th>Da</th></tr></thead><tbody id="sys-devices-body" data-skeleton-rows="2"></tbody></table></div>
+    <p id="sys-devices-empty" class="empty-state" hidden>Nessun dispositivo ha ancora inviato dati.</p>
+  </section>
+  <section id="sys-caches-panel" class="m-card layout-card ai-panel" aria-labelledby="sys-caches-title">
+    <div class="m-card__header panel-heading"><h2 id="sys-caches-title"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> Cache e allegati</h2></div>
+    <div class="table-responsive"><table id="sys-caches-table" class="table ai-table" hidden><thead><tr><th>Cartella</th><th>Spazio usato</th></tr></thead><tbody id="sys-caches-body" data-skeleton-rows="2"></tbody></table></div>
+    <p id="sys-caches-empty" class="empty-state" hidden>Nessuna cartella monitorata in questa esecuzione.</p>
+  </section>
+</div>

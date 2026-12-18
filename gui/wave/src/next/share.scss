@@ -1,0 +1,82 @@
+// WAVE Next — pagina di un link condiviso (WI-149): la mappa è tutta la pagina, un solo pannello sopra. Desktop: pannello a sinistra; telefono: in basso.
+@use 'ds';
+@use 'skins';
+@use 'trip-charts';
+
+html, body { height: 100%; overflow: hidden; }
+.sh { position: fixed; inset: 0; background: var(--surface-3); }
+.sh-map { position: absolute; inset: 0; z-index: 0; }
+.leaflet-container { font-family: var(--font); background: var(--surface-3); }
+.leaflet-container a { color: var(--accent-text); }
+:root[data-theme="dark"] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.86) contrast(.92) saturate(.75); }
+:root[data-theme="dark"] .leaflet-control-attribution { background: rgba(10, 14, 17, .7) !important; color: var(--muted) !important; }
+
+.sh-top { position: absolute; z-index: 2; top: calc(16px + var(--safe-t)); right: calc(16px + var(--safe-r)); pointer-events: none; }
+.sh-brand { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px 7px 7px; border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-m); font: 700 1rem var(--display); letter-spacing: .08em; }
+.sh-brand__mark { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); }
+
+.sh-panel {
+  position: absolute; z-index: 2; left: calc(20px + var(--safe-l)); top: 20px; width: 380px; max-height: calc(100dvh - 40px); overflow: auto;
+  padding: 24px; border-radius: var(--r-xl); background: var(--surface); box-shadow: var(--shadow-l); display: flex; flex-direction: column; gap: 14px;
+}
+.sh-title { font: 700 1.75rem/1.1 var(--display); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.sh-sub { color: var(--muted); margin-top: -6px; }
+.sh-sub:first-letter { text-transform: uppercase; }
+.sh-note { color: var(--muted); font-size: .85rem; }
+
+.sh-facts { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+.sh-facts dt { font-size: .82rem; color: var(--muted); }
+.sh-facts dd { margin: 1px 0 0; font: 600 1.3rem/1.15 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+// nastro della velocità: si trascina, e il punto corre sulla mappa
+.sh-scrub { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+.sh-read { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); }
+.sh-read span { display: inline-flex; align-items: center; gap: 7px; }
+.sh-read strong { color: var(--text); font: 600 1.05rem var(--display); font-variant-numeric: tabular-nums; }
+.sh-ribbon { --x: 0%; position: relative; height: 84px; border-radius: var(--r-m); background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; cursor: ew-resize; touch-action: none; }
+.sh-ribbon canvas { display: block; width: 100%; height: 100%; }
+.sh-ribbon__cur { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: var(--text); pointer-events: none; }
+
+.pin-wrap { background: none; border: 0; display: grid; place-items: center; }
+.pin { display: block; width: 16px; height: 16px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .35); }
+.pin--a { background: var(--ok); } .pin--b { background: var(--bad); }
+.pin--now { width: 22px; height: 22px; background: var(--text); }
+.pin--head { width: 24px; height: 24px; background: var(--accent); }
+
+// ---- Live -----------------------------------------------------------------------------------------------------------------------
+.sh-state { display: flex; align-items: center; gap: 9px; color: var(--text-2); font-weight: 550; }
+.sh-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--faint); flex: none; }
+.sh-dot.is-on { background: var(--ok); animation: sh-beat 2s var(--ease) infinite; }
+@keyframes sh-beat { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 10px transparent; } }
+.sh-live { display: flex; flex-direction: column; gap: 14px; }
+.sh-speed { display: flex; align-items: baseline; gap: 10px; padding-top: 6px; }
+.sh-speed strong { font: 700 6.5rem/.82 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.sh-speed span { color: var(--muted); font-size: 1.1rem; }
+.sh-live .sh-title { font-size: 1.35rem; margin-bottom: 12px; }
+.is-waiting .sh-speed, .is-waiting .sh-live .sh-facts { opacity: .5; }
+.sh-follow { position: absolute; z-index: 3; right: calc(16px + var(--safe-r)); bottom: calc(34px + var(--safe-b)); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 650; box-shadow: var(--shadow-m); }
+
+// ---- fine -------------------------------------------------------------------------------------------------------------------------
+.sh-end { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; padding: 32px max(32px, calc(50vw - 260px)); background: var(--bg); }
+.sh-end .sh-brand { position: absolute; top: calc(20px + var(--safe-t)); left: max(32px, calc(50vw - 260px)); box-shadow: none; padding-left: 0; background: none; }
+.sh-end__icon { width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-text); }
+.sh-end__icon .i { width: 28px; height: 28px; }
+.sh-end h1 { font: 700 clamp(2rem, 7vw, 3rem)/1.05 var(--display); }
+.sh-end p { color: var(--muted); font-size: 1.05rem; max-width: 44ch; }
+
+@media (max-width: 820px) {
+  .sh-panel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 62dvh; gap: 10px; padding: 18px calc(20px + var(--safe-r)) calc(18px + var(--safe-b)) calc(20px + var(--safe-l)); border-radius: var(--r-xl) var(--r-xl) 0 0; }
+  .sh-title { font-size: 1.4rem; }
+  .sh-facts { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 10px 14px; }
+  .sh-facts dt { font-size: .75rem; } .sh-facts dd { font-size: 1.05rem; }
+  .sh-ribbon { height: 64px; }
+  .sh-live { flex-direction: row; align-items: center; gap: 14px; }
+  .sh-live > div:last-child { flex: 1; min-width: 0; }
+  .sh-speed { flex-direction: column; gap: 6px; min-width: 134px; }
+  .sh-speed strong { font-size: 4.6rem; }
+  .sh-live .sh-title { font-size: 1.1rem; margin-bottom: 8px; }
+  .sh-live .sh-facts { grid-template-columns: 1fr 1fr; justify-content: stretch; }
+  .sh-follow { top: calc(16px + var(--safe-t)); bottom: auto; right: auto; left: calc(16px + var(--safe-l)); }
+  .leaflet-bottom { bottom: auto; top: calc(64px + var(--safe-t)); }
+}
+@media (prefers-reduced-motion: reduce) { .sh-dot.is-on { animation: none; } }

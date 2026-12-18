@@ -1,0 +1,289 @@
+VERSION ""
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: 
+
+
+BO_ 520 Dyn_CMM: 8 CMM___Motor_SG
+ SG_ DRIVER_TORQUE_REQUEST_PROCESSED : 63|8@0+ (2,-100) [-100|408] "Nm" Vector__XXX
+ SG_ BRAKE_PEDAL_SWITCH_2 : 33|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ CRUISE_SPEED_LIMITER_STATUS : 35|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ENGINE_TORQUE_ESTIMATE_UNCERTAIN : 36|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ DIAG_STATUS : 38|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ENGINE_LOAD_REQUEST : 39|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ DRIVER_DEMAND_PERCENT : 31|8@0+ (0.5,0) [0|100] "%" Vector__XXX
+ SG_ ACTUAL_TORQUE : 23|8@0+ (2,-100) [-100|408] "Nm" Vector__XXX
+
+BO_ 840 Dyn2_CMM: 8 CMM___Motor_SG
+ SG_ RADIATOR_FAN_SETPOINT : 61|6@0+ (2,0) [0|110] "%" Vector__XXX
+ SG_ GEARBOX_START_AUTHORIZATION : 62|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ OBD_FAULT_ON_MIL_PRESENT : 49|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ MIL_LAMP_STEADY_REQUEST : 50|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ MIL_LAMP_BLINK_REQUEST : 51|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ WARM_UP_CYCLE_COMPLETED_STATUS : 52|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ DRIVING_CYCLE_GLOBAL_SYNC_STATUS : 53|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ OBD_IGNITION_CONTACT : 54|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ENGINE_RUNNING : 43|4@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ASR_MSR_ACKNOWLEDGE : 32|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ASR_MSR_SETPOINT_STATUS : 34|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ CMM_CLUTCH_PEDAL_SWITCH : 36|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ COMPRESSOR_POWER_REDUCTION_REQUE : 39|3@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ FRICTION_TORQUE : 31|8@0+ (2,-100) [-100|408] "Nm" Vector__XXX
+ SG_ COOLING_SYSTEM_PRESSURE_2 : 23|8@0+ (11,110) [110|2904] "kPa" Vector__XXX
+ SG_ DRIVER_TORQUE_REQUEST_RAW : 15|8@0+ (2,-100) [-100|408] "Nm" Vector__XXX
+ SG_ WATER_IN_DIESEL_FUEL : 0|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ CALCULATED_ENGAGED_GEAR : 7|4@0+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 845 Dyn_CDS: 8 CDS___Fahrdynamikregelung
+ SG_ ASR_REGULATION_ACTIVE : 50|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ESP_REGULATION_ACTIVE : 52|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ PROCESS_COUNTER_4BIT : 43|4@0+ (1,0) [0|15] "" Vector__XXX
+ SG_ ASR_STATIC_TORQUE_SETPOINT_COMPL : 39|8@0+ (1,0) [0|255] "" Vector__XXX
+ SG_ MSR_TORQUE_SETPOINT_COMPLEMENT : 31|8@0+ (1,0) [0|255] "" Vector__XXX
+ SG_ ASR_STATIC_TORQUE_SETPOINT : 23|8@0+ (2,-100) [-100|400] "Nm" Vector__XXX
+ SG_ ESP_TORQUE_REQUEST_STATUS : 2|3@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ASR_DISCONNECT_STATUS : 3|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ASR_ESP_REGULATION_ACTIVE : 6|1@0+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 941 Dyn_EasyMove: 8 CDS___Fahrdynamikregelung
+ SG_ PARK_BRAKE_FUNCTION_STATUS : 26|3@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ CRUISE_CONTROL_INHIBIT_REQUEST : 17|1@0+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 973 Dyn2_FRE: 8 ABS___Antiblockiersystem
+ SG_ PROCESS_COUNTER_4BIT : 59|4@0+ (1,0) [0|15] "" Vector__XXX
+ SG_ FRAME_CHECKSUM : 63|4@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ BRAKE_PEDAL_SWITCH_3_FAULT : 37|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ BRAKE_PEDAL_SWITCH_3 : 38|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ LATERAL_ACCELERATION : 7|16@0- (0.05,0) [-15|15] "m/s2" Vector__XXX
+
+BO_ 1010 LANE_KEEP_ASSIST: 8 XXX
+ SG_ DEADMAN_BUTTON_REQUEST_STATUS_BS : 57|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ LKA_RIGHT_CORRECTION_ACTIVATION : 32|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ LKA_LEFT_CORRECTION_ACTIVATION : 33|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ AC_BLOWER_SPEED : 22|7@0+ (1,0) [0|100] "%" Vector__XXX
+ SG_ ASR_DISCONNECT_REQUEST : 23|1@0+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 1042 Dat_BSI: 8 BSI___Kombiinstrument
+ SG_ DOORS_STATUS_PSARE : 55|5@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ FUEL_LOW : 24|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ FUEL_GAUGE_DIAGNOSTIC : 26|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ POWER_STEERING_MODE_REQUEST : 31|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ENGINE_OIL_MEASUREMENT_REQUEST : 10|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ CABIN_HEATING_REQUEST : 11|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ BRAKE_PEDAL_SWITCH_DISABLED : 0|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ REVERSE_GEAR_MANUAL_GEARBOX : 2|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ BRAKE_PEDAL_SWITCH : 5|1@0+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 1128 Dyn3_CMM: 6 CMM___Motor_SG
+ SG_ ELECTRICAL_SUPPLY_STATUS_12V : 43|4@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ GENERATOR_PRODUCTION_LEVEL : 28|3@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ TRACTION_CHAIN_STATUS : 9|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ START_AUTHORIZATION_STATUS : 11|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ DAMP_FUNCTION_STATUS : 4|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ STARTER_PROTECTION_STATUS : 5|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ BRAKE_PEDAL_SECONDARY_SWITCH_UNC : 6|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ STARTER_COMMAND_FEEDBACK : 7|1@0+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 1293 Dat_ABR: 7 ABS___Antiblockiersystem
+ SG_ BRAKE_FUNCTION_NEED_FOR_START_ST : 53|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ABS_IN_PROGRESS : 5|1@0+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 1390 DRIVER: 6 XXX
+ SG_ CMM_DYNAMIC_MODE_SETPOINT : 15|2@0+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 1394 RESTRAINTS: 8 XXX
+ SG_ GEI_NEEDS_GROUP_1 : 39|8@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ REVERSE_STATUS_PSARE : 1|1@0+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 1416 Dat2_CMM: 8 CMM___Motor_SG
+ SG_ ENGINE_OPERATING_MODE : 51|4@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ADDITIVE_PUMP_CONTROL_ENABLED : 52|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ DMTC_CHARGE_STATE : 53|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ DEFERRED_STOP_SYNC_INFO : 54|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ STOP_START_FUNCTION_STATE : 41|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ATMOSPHERIC_PRESSURE : 46|5@0+ (15,685) [685|1120] "hPa" Vector__XXX
+ SG_ ECM_SAFETY_FAULT : 47|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ CALCULATED_ENGINE_LOAD : 39|8@0+ (0.39216,0) [0|100] "%" Vector__XXX
+ SG_ PSEUDO_FUEL_CONSUMPTION : 31|8@0+ (80,0) [0|20400] "mm3" Vector__XXX
+ SG_ OIL_PRESSURE_ALERT_LAMP : 16|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ CLUTCH_DISPLAY_REQUEST : 22|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ STOP_START_AVAILABLE_BLINK_REQUE : 23|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ADDITIVE_VOLUME_TO_ADD : 15|8@0+ (5,0) [0|1265] "mm3" Vector__XXX
+
+BO_ 1458 Contexte1_5B2: 8 Vector__XXX
+ SG_ ADDITIVE_SYSTEM_STATUS : 31|8@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ OUTSIDE_AIR_TEMPERATURE : 23|8@0+ (0.5,-40) [-40|85] "°C" Vector__XXX
+
+BO_ 1554 HS2_DAT7_BSI_612: 8 BSI
+ SG_ RIGHT_INDICATOR_REQUEST : 14|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ LEFT_INDICATOR_REQUEST : 15|1@0+ (1,0) [0|0] "" Vector__XXX
+
+
+
+
+CM_ BO_ 520 "Layout alternativi PSA-RE (AEE2010.full/HS.IS) con bit sovrapposti ai segnali di Dyn_CMM (dbc/wave_firmware_complete.dbc).";
+CM_ SG_ 520 DRIVER_TORQUE_REQUEST_PROCESSED "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Driver torque request, after processing";
+CM_ SG_ 520 BRAKE_PEDAL_SWITCH_2 "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Brake pedal secondary (redundant) switch";
+CM_ SG_ 520 CRUISE_SPEED_LIMITER_STATUS "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Cruise control (cruise control) or speed limiter (speed limiter) function status";
+CM_ SG_ 520 ENGINE_TORQUE_ESTIMATE_UNCERTAIN "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Estimated engine torque values uncertain";
+CM_ SG_ 520 DIAG_STATUS "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Multiplexed communication diagnostic status";
+CM_ SG_ 520 ENGINE_LOAD_REQUEST "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Engine load request to assist filter regeneration (processed by the BSI)";
+CM_ SG_ 520 DRIVER_DEMAND_PERCENT "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Driver demand";
+CM_ SG_ 520 ACTUAL_TORQUE "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Actual engine torque";
+CM_ BO_ 840 "Layout alternativi PSA-RE (AEE2010.full/HS.IS) con bit sovrapposti ai segnali di Dyn2_CMM (dbc/wave_firmware_complete.dbc).";
+CM_ SG_ 840 RADIATOR_FAN_SETPOINT "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Radiator fan module setpoint applied, as a percentage";
+CM_ SG_ 840 GEARBOX_START_AUTHORIZATION "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Gearbox pull-away (launch) authorization";
+CM_ SG_ 840 OBD_FAULT_ON_MIL_PRESENT "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] OBD fault signalled on the MIL lamp";
+CM_ SG_ 840 MIL_LAMP_STEADY_REQUEST "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] MIL lamp steady lighting request";
+CM_ SG_ 840 MIL_LAMP_BLINK_REQUEST "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] MIL lamp blinking request";
+CM_ SG_ 840 WARM_UP_CYCLE_COMPLETED_STATUS "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Warm-up cycle completion status";
+CM_ SG_ 840 DRIVING_CYCLE_GLOBAL_SYNC_STATUS "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Global driving cycle synchronization status";
+CM_ SG_ 840 OBD_IGNITION_CONTACT "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Ignition contact state, as seen by OBD";
+CM_ SG_ 840 ENGINE_RUNNING "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Engine running state";
+CM_ SG_ 840 ASR_MSR_ACKNOWLEDGE "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] ASR / MSR (traction/engine drag control) communication acknowledge";
+CM_ SG_ 840 ASR_MSR_SETPOINT_STATUS "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] ASR/MSR setpoint achievement status";
+CM_ SG_ 840 CMM_CLUTCH_PEDAL_SWITCH "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Clutch pedal switch (engine ECU)";
+CM_ SG_ 840 COMPRESSOR_POWER_REDUCTION_REQUE "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Compressor mechanical load relief request from the powertrain";
+CM_ SG_ 840 FRICTION_TORQUE "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Friction (loss) torque";
+CM_ SG_ 840 COOLING_SYSTEM_PRESSURE_2 "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Cooling system pressure, sensor 2";
+CM_ SG_ 840 DRIVER_TORQUE_REQUEST_RAW "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Torque requested by the driver, before processing";
+CM_ SG_ 840 WATER_IN_DIESEL_FUEL "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Water in diesel fuel";
+CM_ SG_ 840 CALCULATED_ENGAGED_GEAR "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Calculated engaged gear (manual gearbox), from vehicle speed and engine speed";
+CM_ BO_ 845 "Layout alternativi PSA-RE (AEE2010.full/HS.IS) con bit sovrapposti ai segnali di Dyn_CDS (dbc/wave_firmware_complete.dbc).";
+CM_ SG_ 845 ASR_REGULATION_ACTIVE "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] ASR (traction control) regulation active";
+CM_ SG_ 845 ESP_REGULATION_ACTIVE "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] ESP regulation active";
+CM_ SG_ 845 PROCESS_COUNTER_4BIT "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] 4-bit process counter";
+CM_ SG_ 845 ASR_STATIC_TORQUE_SETPOINT_COMPL "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] One's complement of the ASR static torque setpoint";
+CM_ SG_ 845 MSR_TORQUE_SETPOINT_COMPLEMENT "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] One's complement of the MSR torque setpoint";
+CM_ SG_ 845 ASR_STATIC_TORQUE_SETPOINT "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] ASR static torque setpoint";
+CM_ SG_ 845 ESP_TORQUE_REQUEST_STATUS "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] ESP torque request status (no action / ASR reduction / MSR increase)";
+CM_ SG_ 845 ASR_DISCONNECT_STATUS "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] ASR connection status, as set by the driver";
+CM_ SG_ 845 ASR_ESP_REGULATION_ACTIVE "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] ASR-ESP regulation active";
+CM_ BO_ 941 "Layout alternativi PSA-RE (AEE2010.full/HS.IS) con bit sovrapposti ai segnali di Dyn_EasyMove (dbc/wave_firmware_complete.dbc).";
+CM_ SG_ 941 PARK_BRAKE_FUNCTION_STATUS "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Parking brake function status";
+CM_ SG_ 941 CRUISE_CONTROL_INHIBIT_REQUEST "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Request to inhibit the speed limiter/cruise control (cruise control) function";
+CM_ BO_ 973 "Layout alternativi PSA-RE (AEE2010.full/HS.IS) con bit sovrapposti ai segnali di Dyn2_FRE (dbc/wave_firmware_complete.dbc).";
+CM_ SG_ 973 PROCESS_COUNTER_4BIT "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] 4-bit process counter";
+CM_ SG_ 973 FRAME_CHECKSUM "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Frame checksum";
+CM_ SG_ 973 BRAKE_PEDAL_SWITCH_3_FAULT "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Main brake pedal switch disabled, brake ECU";
+CM_ SG_ 973 BRAKE_PEDAL_SWITCH_3 "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Main brake pedal switch, brake ECU";
+CM_ SG_ 973 LATERAL_ACCELERATION "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Lateral acceleration";
+CM_ BO_ 1010 "Layout alternativi PSA-RE (AEE2010.full/HS.IS) con bit sovrapposti ai segnali di LANE_KEEP_ASSIST (dbc/wave_firmware_complete.dbc).";
+CM_ SG_ 1010 DEADMAN_BUTTON_REQUEST_STATUS_BS "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Status of the dedicated dead-man's switch request, from the BSI";
+CM_ SG_ 1010 LKA_RIGHT_CORRECTION_ACTIVATION "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] LKA (lane keeping assist) activation for right correction";
+CM_ SG_ 1010 LKA_LEFT_CORRECTION_ACTIVATION "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] LKA (lane keeping assist) activation for left correction";
+CM_ SG_ 1010 AC_BLOWER_SPEED "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Current air conditioning blower speed";
+CM_ SG_ 1010 ASR_DISCONNECT_REQUEST "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] ASR (traction control) connection/disconnection request";
+CM_ BO_ 1042 "Layout alternativi PSA-RE (AEE2010.full/HS.IS) con bit sovrapposti ai segnali di Dat_BSI (dbc/wave_firmware_complete.dbc).";
+CM_ SG_ 1042 DOORS_STATUS_PSARE "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Doors/openings state (5 bits)";
+CM_ SG_ 1042 FUEL_LOW "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Minimum fuel level reached";
+CM_ SG_ 1042 FUEL_GAUGE_DIAGNOSTIC "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Fuel gauge diagnostic (low fuel, invalid, short-circuit, open circuit)";
+CM_ SG_ 1042 POWER_STEERING_MODE_REQUEST "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Power steering multi-mode request";
+CM_ SG_ 1042 ENGINE_OIL_MEASUREMENT_REQUEST "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Engine oil measurement request";
+CM_ SG_ 1042 CABIN_HEATING_REQUEST "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Cabin heating system activation request";
+CM_ SG_ 1042 BRAKE_PEDAL_SWITCH_DISABLED "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Main brake pedal switch out-of-service status";
+CM_ SG_ 1042 REVERSE_GEAR_MANUAL_GEARBOX "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Reverse gear engaged (manual gearbox)";
+CM_ SG_ 1042 BRAKE_PEDAL_SWITCH "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Main brake pedal switch state";
+CM_ BO_ 1128 "Layout alternativi PSA-RE (AEE2010.full/HS.IS) con bit sovrapposti ai segnali di Dyn3_CMM (dbc/wave_firmware_complete.dbc).";
+CM_ SG_ 1128 ELECTRICAL_SUPPLY_STATUS_12V "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] 12V electrical power supply status, provided by the powertrain";
+CM_ SG_ 1128 GENERATOR_PRODUCTION_LEVEL "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Generator production level";
+CM_ SG_ 1128 TRACTION_CHAIN_STATUS "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Traction chain status (open/closed)";
+CM_ SG_ 1128 START_AUTHORIZATION_STATUS "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Engine start authorization status";
+CM_ SG_ 1128 DAMP_FUNCTION_STATUS "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Controlled engine start/stop (DAMP) function status";
+CM_ SG_ 1128 STARTER_PROTECTION_STATUS "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] The engine ECU cannot execute the start request because the engine is already running";
+CM_ SG_ 1128 BRAKE_PEDAL_SECONDARY_SWITCH_UNC "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Brake pedal secondary switch signal uncertain";
+CM_ SG_ 1128 STARTER_COMMAND_FEEDBACK "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Starter command feedback";
+CM_ BO_ 1293 "Layout alternativi PSA-RE (AEE2010.full/HS.IS) con bit sovrapposti ai segnali di Dat_ABR (dbc/wave_firmware_complete.dbc).";
+CM_ SG_ 1293 BRAKE_FUNCTION_NEED_FOR_START_ST "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Brake function requirement for the stop-start (STT) system";
+CM_ SG_ 1293 ABS_IN_PROGRESS "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] ABS regulation in progress";
+CM_ BO_ 1390 "Layout alternativi PSA-RE (AEE2010.full/HS.IS) con bit sovrapposti ai segnali di DRIVER (dbc/wave_firmware_complete.dbc).";
+CM_ SG_ 1390 CMM_DYNAMIC_MODE_SETPOINT "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Dynamic mode setpoint for the CMM (normal, sport, eco, snow)";
+CM_ BO_ 1394 "Layout alternativi PSA-RE (AEE2010.full/HS.IS) con bit sovrapposti ai segnali di RESTRAINTS (dbc/wave_firmware_complete.dbc).";
+CM_ SG_ 1394 GEI_NEEDS_GROUP_1 "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Group 1 of power reduction needs from the electrical system quality management (GEI)";
+CM_ SG_ 1394 REVERSE_STATUS_PSARE "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Reverse gear state";
+CM_ BO_ 1416 "Layout alternativi PSA-RE (AEE2010.full/HS.IS) con bit sovrapposti ai segnali di Dat2_CMM (dbc/wave_firmware_complete.dbc).";
+CM_ SG_ 1416 ENGINE_OPERATING_MODE "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Engine operating mode state";
+CM_ SG_ 1416 ADDITIVE_PUMP_CONTROL_ENABLED "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Additive pump control authorized";
+CM_ SG_ 1416 DMTC_CHARGE_STATE "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] DMTC state of charge";
+CM_ SG_ 1416 DEFERRED_STOP_SYNC_INFO "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Deferred stop synchronization information";
+CM_ SG_ 1416 STOP_START_FUNCTION_STATE "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Stop & start function state";
+CM_ SG_ 1416 ATMOSPHERIC_PRESSURE "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Atmospheric pressure (hPa)";
+CM_ SG_ 1416 ECM_SAFETY_FAULT "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Engine control module safety fault";
+CM_ SG_ 1416 CALCULATED_ENGINE_LOAD "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Calculated engine load value (%)";
+CM_ SG_ 1416 PSEUDO_FUEL_CONSUMPTION "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Fuel consumption excluding particulate filter regeneration (pilot + main injection only)";
+CM_ SG_ 1416 OIL_PRESSURE_ALERT_LAMP "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Turns on a warning lamp to signal an engine oil pressure fault";
+CM_ SG_ 1416 CLUTCH_DISPLAY_REQUEST "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] HMI request to display clutch disengagement";
+CM_ SG_ 1416 STOP_START_AVAILABLE_BLINK_REQUE "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Stop & Start availability indicator blink request";
+CM_ SG_ 1416 ADDITIVE_VOLUME_TO_ADD "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Additive volume to add";
+CM_ BO_ 1458 "Layout alternativi PSA-RE (AEE2010.full/HS.IS) con bit sovrapposti ai segnali di Contexte1_5B2 (dbc/wave_firmware_complete.dbc).";
+CM_ SG_ 1458 ADDITIVE_SYSTEM_STATUS "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Additive (FAP) system status, used by the engine ECU for fallback strategies";
+CM_ SG_ 1458 OUTSIDE_AIR_TEMPERATURE "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Outside air temperature (°C)";
+CM_ BO_ 1554 "Layout alternativi PSA-RE (AEE2010.full/HS.IS) con bit sovrapposti ai segnali di HS2_DAT7_BSI_612 (dbc/wave_firmware_complete.dbc).";
+CM_ SG_ 1554 RIGHT_INDICATOR_REQUEST "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Right turn indicator request";
+CM_ SG_ 1554 LEFT_INDICATOR_REQUEST "[PSA-RE AEE2010.full/HS.IS; bit sovrapposti a un segnale del repo: layout alternativo] Left turn indicator request";
+BA_DEF_ SG_  "SystemSignalLongSymbol" STRING ;
+BA_DEF_DEF_  "SystemSignalLongSymbol" "";
+BA_ "SystemSignalLongSymbol" SG_ 840 COMPRESSOR_POWER_REDUCTION_REQUE "COMPRESSOR_POWER_REDUCTION_REQUEST";
+BA_ "SystemSignalLongSymbol" SG_ 845 ASR_STATIC_TORQUE_SETPOINT_COMPL "ASR_STATIC_TORQUE_SETPOINT_COMPLEMENT";
+BA_ "SystemSignalLongSymbol" SG_ 1010 DEADMAN_BUTTON_REQUEST_STATUS_BS "DEADMAN_BUTTON_REQUEST_STATUS_BSI";
+BA_ "SystemSignalLongSymbol" SG_ 1128 BRAKE_PEDAL_SECONDARY_SWITCH_UNC "BRAKE_PEDAL_SECONDARY_SWITCH_UNCERTAIN";
+BA_ "SystemSignalLongSymbol" SG_ 1293 BRAKE_FUNCTION_NEED_FOR_START_ST "BRAKE_FUNCTION_NEED_FOR_START_STOP";
+BA_ "SystemSignalLongSymbol" SG_ 1416 STOP_START_AVAILABLE_BLINK_REQUE "STOP_START_AVAILABLE_BLINK_REQUEST";
+VAL_ 520 CRUISE_SPEED_LIMITER_STATUS 0 "cruise control waiting / speed limiter waiting - speed limiter not effective" 1 "Cruise control/speed limiter resumed via accelerator pedal" 2 "cruise control active / speed limiter effective" 3 "Cruise control inhibited / speed limiter inhibited" ;
+VAL_ 840 ENGINE_RUNNING 0 "Locked" 1 "Stalled (engine off)" 2 "Starting (driven)" 3 "Engine running" 4 "Stopped" 5 "Driven restart" 6 "Degraded restart" 7 "Engine preparing" 10 "Autonomous starting" 13 "Autonomous restart" 15 "Invalid" ;
+VAL_ 840 ASR_MSR_SETPOINT_STATUS 0 "Normal operation" 1 "Engine controlled in open loop (exact torque cannot be obtained)" 2 "Degraded operation (requested torque not fully achievable)" 3 "No action possible" ;
+VAL_ 840 CMM_CLUTCH_PEDAL_SWITCH 0 "Clutch pedal released" 1 "Clutch pedal pressed" 2 "Initial value" 3 "Contact out of use" ;
+VAL_ 840 COMPRESSOR_POWER_REDUCTION_REQUE 0 "Displacement change limitation / compressor engaged" 1 "Compressor torque deduction held fixed" 2 "Minimum displacement 50%: compressor torque 50% / clutch disengaged in 1 s" 4 "Minimum displacement 5%: minimum compressor torque / compressor disengaged in 1s" 6 "Compressor disengaged within 50 ms" ;
+VAL_ 840 CALCULATED_ENGAGED_GEAR 0 "Clutch disengaged or in neutral" 1 "Gear: 1" 2 "Gear: 2" 3 "Gear: 3" 4 "Transmission range: 4" 5 "Gear: 5" 6 "Gear: 6" 9 "Reverse gear" 14 "Initial value" 15 "Invalid" ;
+VAL_ 845 ESP_TORQUE_REQUEST_STATUS 0 "No action on torque" 5 "Reduction request (ASR)" 6 "Increase setpoint (MSR)" ;
+VAL_ 941 PARK_BRAKE_FUNCTION_STATUS 0 "Parking brake released" 1 "Park brake applied" 2 "Parking brake static locking in progress" 3 "Parking brake in static release" 4 "Dynamic braking in progress" 5 "Parking brake applied at maximum force (long press of the EPB switch)" 7 "Undefined state" ;
+VAL_ 1010 DEADMAN_BUTTON_REQUEST_STATUS_BS 0 "No request" 1 "Requested" 2 "Unconfigured" 3 "Fault" ;
+VAL_ 1042 DOORS_STATUS_PSARE 0 "Boot closed" 1 "Driver door open" 2 "Passenger door open" 4 "Rear left door open" 8 "ARD open" 16 "Trunk open" ;
+VAL_ 1042 FUEL_GAUGE_DIAGNOSTIC 0 "No fuel gauge fault" 1 "Invalid fuel gauge" 2 "Fuel gauge short-circuited to ground" 3 "Fuel gauge open circuit" ;
+VAL_ 1042 POWER_STEERING_MODE_REQUEST 0 "Normal mode request" 1 "Dynamic mode request" 2 "Tunable mode requested" ;
+VAL_ 1128 ELECTRICAL_SUPPLY_STATUS_12V 0 "1.1: storage system / storage system" 1 "1.2: storage system / storage system with electrical machines without holding" 2 "1.3c: storage system / storage system with electrical machine, full hold" 3 "1.3r: storage system / storage system with electrical machines with restricted holding" 4 "2.1: storage system with electric machines, no holding" 5 "3c.1 : storage system with electrical machines with complete holding" 6 "3r.1: storage system with electric machines, restricted holding" 7 "4.1 : active generator with storage system / storage system" 8 "5.5: active generator without storage system / active generator without storage system" 9 "1.3vr storage / storage with MEL, very limited hold" 10 "Storage mode with electric machine, very limited hold / storage" ;
+VAL_ 1128 GENERATOR_PRODUCTION_LEVEL 0 "Low" 1 "Medium" 2 "High" 3 "Full load" 6 "Unavailable" 7 "Invalid" ;
+VAL_ 1128 TRACTION_CHAIN_STATUS 0 "Traction chain open" 1 "Powertrain closed status" 2 "Invalid powertrain status" ;
+VAL_ 1128 START_AUTHORIZATION_STATUS 0 "Waiting" 1 "Authorization" 2 "Forbidding" ;
+VAL_ 1128 DAMP_FUNCTION_STATUS 0 "No fault" 1 "DAMP fault detected" ;
+VAL_ 1293 BRAKE_FUNCTION_NEED_FOR_START_ST 0 "No need, per brake function" 1 "Stop transition inhibition" 2 "Restart needed" 3 "Stop transition and restart inhibited" ;
+VAL_ 1390 CMM_DYNAMIC_MODE_SETPOINT 0 "Normal" 1 "Sport" 2 "Eco" 3 "Snow" ;
+VAL_ 1394 GEI_NEEDS_GROUP_1 1 "Low beams alone need" 2 "High beam lights need" 4 "Cabin air blower need" 8 "FSE need" 16 "Windshield wiping need" 32 "Windshield washing need" 64 "Engine fan need for AC need" 128 "Electrical component durability need" ;
+VAL_ 1416 ENGINE_OPERATING_MODE 0 "Rated operation" 1 "Torque limitation active, limit not reached" 2 "Torque limitation, limit reached" 3 "Engine-speed limitation, limit not reached" 4 "Engine speed limitation, limit reached" 5 "Severe engine-speed limitation, limit not reached" 6 "Severe engine speed limitation, limit reached" ;
+VAL_ 1416 STOP_START_FUNCTION_STATE 0 "STT disabled by outside temperature" 1 "STT active" 2 "Stop & Start deactivated" 3 "STT in fault" ;
+VAL_ 1458 ADDITIVE_SYSTEM_STATUS 0 "All at zero (additive dosing impossible, no fault)" 1 "Tank filler cap sensor fault" 2 "Fuel gauge fault" 4 "Additive (cerium) level sensor fault" 8 "Downstream DPF temperature sensor fault (if sensor present)" 16 "Additive calculator fault" 32 "Additive injector at fault (if the actuator is present)" 64 "Additive pump faulty" 128 "Addition possible" ;
+
+
+

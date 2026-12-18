@@ -1,0 +1,930 @@
+VERSION ""
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: 
+
+
+BO_ 520 Dyn_CMM: 8 CMM___Motor_SG
+ SG_ P198_ActMod_trqClthTraIntv : 56|8@1+ (2,-100) [-100|410] "Nm" Vector__XXX
+ SG_ ANTICIPATED_ENGINE_TORQUE : 55|8@0+ (2,-100) [-100|408] "Nm" Vector__XXX
+ SG_ ACTUAL_TORQUE_WITHOUT_GEARBOX_RE : 47|8@0+ (2,-100) [-100|408] "Nm" Vector__XXX
+ SG_ P127_EGT_st_Bit30 : 39|1@1+ (1,0) [0|0] "-" Vector__XXX
+ SG_ P042_Inm_bCanMon : 38|1@1+ (1,0) [0|1] "-" Vector__XXX
+ SG_ P153_Com_bTrqInacc : 36|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ P037_VehV_stXVV : 34|2@1+ (1,0) [0|2] "-" Vector__XXX
+ SG_ P014_Brk_stRed : 33|1@1+ (1,0) [0|1] "-" Vector__XXX
+ SG_ P027_ACCtl_stLogicOut : 32|1@1+ (1,0) [0|1] "-" Vector__XXX
+ SG_ P002_Com_rAPP : 24|8@1+ (0.5,0) [0|100] "%" Vector__XXX
+ SG_ P003_Com_trqActOut : 16|8@1+ (3,-150) [-150|615] "Nm" Vector__XXX
+ SG_ P000_Com_nEng : 7|16@0+ (0.125,0) [0|8191.75] "1/min" Vector__XXX
+
+BO_ 757 STEERING: 7 XXX
+ SG_ NEW_SIGNAL_1 : 48|1@0+ (1,0) [0|1] ""  XXX
+ SG_ COLUMN_ANGLE_MONITORING_COUNTER : 51|3@0+ (1,0) [0|7] "" Vector__XXX
+ SG_ RATE : 47|12@0- (1,0) [0|4095] ""  XXX
+ SG_ ANGLE : 31|16@0- (0.1,0) [-3276.8|3276.7] "degrees"  XXX
+ SG_ CITYPARK_DEACTIVATION_CAUSE : 20|3@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ EPS_STATUS_FOR_CITYPARK : 22|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ SSP_EPS_COUPLING_FAILURE : 23|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ DRIVER_TORQUE : 15|8@0- (1,0) [0|255] ""  XXX
+ SG_ COUNTER : 3|4@0+ (1,0) [0|255] ""  XXX
+ SG_ CHECKSUM : 7|4@0+ (1,0) [0|15] ""  XXX
+
+BO_ 773 STEERING_ALT: 7 XXX
+ SG_ STEERING_WHEEL_ANGLE_SOURCE : 53|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ STEERING_WHEEL_ANGLE_INACCURATE : 54|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ STEERING_WHEEL_ANGLE_INITIALIZED : 55|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ RATE_ALT : 47|8@0+ (1,0) [0|255] ""  XXX
+ SG_ S_0_COUNTER : 35|4@0+ (1,0) [0|255] ""  XXX
+ SG_ S_0_CHECKSUM : 39|4@0+ (1,0) [0|15] ""  XXX
+ SG_ STEERING_WHEEL_ANGLE_SENSOR_STAT : 24|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ STEERING_WHEEL_ANGLE_SENSOR_CALI : 25|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ STEERING_WHEEL_ANGLE_SENSOR_ADJU : 26|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ STEERING_WHEEL_ANGLE_SENSOR_FAUL : 30|4@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ RATE_SIGN : 31|1@0+ (1,0) [0|1] ""  XXX
+ SG_ RATE : 23|8@0+ (1,0) [0|255] ""  XXX
+ SG_ ANGLE : 7|16@0- (0.1,0) [-780|780] "degrees"  XXX
+
+BO_ 781 Dyn4_FRE: 8 CDS___Fahrdynamikregelung
+ SG_ P266_VehV_VPsvValWhlBckR : 55|16@0+ (0.01,0) [0|655.35] "km/h" Vector__XXX
+ SG_ P265_VehV_VPsvValWhlBckL : 39|16@0+ (0.01,0) [0|655.35] "km/h" Vector__XXX
+ SG_ P264_VehV_VPsvValWhlFrtR : 23|16@0+ (0.01,0) [0|655.35] "km/h" Vector__XXX
+ SG_ P263_VehV_VPsvValWhlFrtL : 7|16@0+ (0.01,0) [0|655.35] "km/h" Vector__XXX
+
+BO_ 840 Dyn2_CMM: 8 CMM___Motor_SG
+ SG_ P269_StSys_stStrtBVMPAuth : 62|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ GEARBOX_WARMUP_MODE_REQUEST : 63|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P207_Fan_rAct : 56|6@1+ (2,0) [0|100] "" Vector__XXX
+ SG_ ENGINE_PREPARATION_NEED : 48|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P372_T15_st : 54|1@1- (1,0) [0|0] "" Vector__XXX
+ SG_ P371_Com_bDrivingCycl : 53|1@1- (1,0) [0|0] "" Vector__XXX
+ SG_ P370_Com_bWUC : 52|1@1- (1,0) [0|0] "" Vector__XXX
+ SG_ P345_Com_bMILBln : 51|1@1- (1,0) [0|0] "" Vector__XXX
+ SG_ P344_Com_bMILOn : 50|1@1- (1,0) [0|0] "" Vector__XXX
+ SG_ P343_Com_bOBDErr : 49|1@1- (1,0) [0|0] "" Vector__XXX
+ SG_ ENGINE_LOAD_SHEDDING_LEVEL2 : 55|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ENGINE_DEGRADED_MODE : 47|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P134_Com_stEng : 40|4@1+ (1,0) [0|0] "-" Vector__XXX
+ SG_ P212_Comp_load_shed : 37|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ P091_ConvCD_stDebVal : 35|2@1+ (1,0) [0|3] "-" Vector__XXX
+ SG_ P025_Com_stESPErr : 33|2@1+ (1,0) [0|0] "-" Vector__XXX
+ SG_ P026_Com_bESPAck : 32|1@1+ (1,0) [0|0] "-" Vector__XXX
+ SG_ P017_Com_trqFrc : 24|8@1+ (2,-100) [-100|408] "Nm" Vector__XXX
+ SG_ P211_AirC_pClnt : 16|8@1+ (1,110) [110|2904] "kpa" Vector__XXX
+ SG_ P019_Com_trqPrp : 8|8@1+ (2,-100) [-100|410] "Nm" Vector__XXX
+ SG_ ELECTRICAL_GENERATION_SUPPORT_ST : 1|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ENGINE_ECU_DYNAMIC_STATUS : 3|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P152_Gearbx_stGear : 4|4@1+ (1,0) [0|15] "-" Vector__XXX
+ SG_ P165_FlFCD_stWtLvlSensDebVal : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 845 Dyn_CDS: 8 CDS___Fahrdynamikregelung
+ SG_ STATIC_SLOPE : 61|6@0+ (1,-30) [-30|30] "%" Vector__XXX
+ SG_ BASR_REGULATION_ACTIVE : 49|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ MSR_REGULATION_ACTIVE : 51|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P353_StbIntv_bESPExclvIntvActv : 52|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ AFU_REGULATION_ACTIVE : 53|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P352_StbIntv_bTCSIntvActv : 50|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ ASR_ESP_REGULATION_LAMP_REQUEST : 55|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ HILL_ASSIST_STATUS : 46|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P157_Com_ctESP : 40|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ P045_Com_trqDCSRaw : 32|8@1+ (2,-100) [-100|410] "Nm" Vector__XXX
+ SG_ P044_Com_trqTCSRaw : 24|8@1+ (2,-100) [-100|410] "Nm" Vector__XXX
+ SG_ P043_Com_xTCSStatRaw : 16|8@1+ (3,-150) [-150|612] "Nm" Vector__XXX
+ SG_ GEAR_CHANGE_AUTHORIZATION : 9|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ BRAKE_PREFILL_ACTIVE : 10|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ FARC_DECELERATION_FUNCTION_STATU : 12|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ASR_PLUS_MODE : 15|3@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P147_Com_bESPIntvActv : 6|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ ASR_ESP_FAULT_LAMP_REQUEST : 4|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P088_CutOffForbidden_OR_ESP_STAT : 3|1@1+ (1,0) [0|1] "-" Vector__XXX
+ SG_ GEARBOX_VDC_PROGRAM_REQUEST : 5|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ASR_ESP_DISCONNECT_STATUS : 7|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P047_Com_stESPIntv : 0|3@1+ (1,0) [0|7] "-"  CMM___Motor_SG
+
+BO_ 909 HS2_DYN_ABR_38D: 8 UC_FREIN
+ SG_ HADC_FAULTY : 58|2@0+ (1,0) [0|3] ""  CMF,CMM,BV,BSI,HCU1,ARTIV,BVN,AVAS
+ SG_ HADC_STATUS : 60|2@0+ (1,0) [0|3] ""  CMF,CMM,BV,BSI,HCU1,ARTIV,BVN,AVAS
+ SG_ HADC_SPEED_CONDITION : 61|1@0+ (1,0) [0|1] ""  CMF,CMM,BV,BSI,HCU1,ARTIV,BVN,AVAS
+ SG_ HADC_CLUTCH_CONDITION : 63|2@0+ (1,0) [0|3] ""  CMF,CMM,BV,BSI,HCU1,ARTIV,BVN,AVAS
+ SG_ VHL_MVT : 49|2@0+ (1,0) [0|3] ""  CMF,CMM,BV,BSI,HCU1,ARTIV,BVN,AVAS
+ SG_ VVH_INDISP : 51|2@0+ (1,0) [0|3] ""  CMF,CMM,BV,BSI,HCU1,ARTIV,BVN,AVAS
+ SG_ SENS_ROULAGE : 53|2@0+ (1,0) [0|3] ""  CMF,CMM,BV,BSI,HCU1,ARTIV,BVN,AVAS
+ SG_ AUTOR_ARRET_HILL_STT : 54|1@0+ (1,0) [0|1] ""  CMF,CMM,BV,BSI,HCU1,ARTIV,BVN,AVAS
+ SG_ REQ_LAMPE_WARNING : 55|1@0+ (1,0) [0|1] ""  CMF,CMM,BV,BSI,HCU1,ARTIV,BVN,AVAS
+ SG_ CHECKSUM : 43|4@0+ (1,0) [0|7] ""  CMF,CMM,BV,BSI,HCU1,ARTIV,BVN,AVAS
+ SG_ COUNTER : 47|4@0+ (1,0) [0|15] ""  CMF,CMM,BV,BSI,HCU1,ARTIV,BVN,AVAS
+ SG_ ACCEL_LONGI_ROUES : 39|8@0+ (0.08,-14) [-14|6.32] "m/s2"  CMF,CMM,BV,BSI,HCU1,ARTIV,BVN,AVAS
+ SG_ P052_Com_aLng : 32|8@1+ (0.08,-14) [-14|6.32] "m/s**2" Vector__XXX
+ SG_ DISTANCE_ROUES : 23|16@0+ (0.1,0) [0|6553.5] "m"  CMF,CMM,BV,BSI,HCU1,ARTIV,BVN,AVAS
+ SG_ VITESSE_VEHICULE_ROUES : 7|16@0+ (0.01,0) [0|655.34] "km/h"  CMF,CMM,BV,BSI,HCU1,ARTIV,BVN,AVAS
+
+BO_ 941 Dyn_EasyMove: 8 CDS___Fahrdynamikregelung
+ SG_ CHECKSUM : 59|4@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ PROCESS_COUNTER : 63|4@0+ (1,0) [0|15] "" Vector__XXX
+ SG_ EPB_RED_LAMP_ALERT : 48|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ EPB_DISPLAY_WAKEUP_REQUEST : 49|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ EPB_SWITCH_STATE : 54|3@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ EPB_FAULT : 55|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ PARK_BRAKE_FUNCTION_STATUS_HMI : 43|4@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ CALIBRATED_LONGITUDINAL_ACCELERA : 39|12@0+ (0.02,-40.96) [-40.96|40.92] "m/s2" Vector__XXX
+ SG_ HYDRAULIC_WHEEL_LOCK_STATUS : 27|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ AUTO_LOCKING_MODE_STATE : 29|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ EASY_MOVE_FAULT : 31|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P337_Com_stPrkBrk : 24|3@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EPB_BUTTON_PRESS_REQUEST : 16|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ LONGITUDINAL_CONTROL_REQUEST : 18|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ BRAKE_PEDAL_SIGNAL_REQUEST : 19|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P299_Com_bCrCtlInhib : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ WHEEL_TORQUE_SETPOINT_REQUEST : 13|8@0+ (25,-2000) [-2000|4000] "Nm" Vector__XXX
+ SG_ MAX_WHEEL_TORQUE_CAPABILITY : 3|6@0+ (100,-2000) [-2000|4000] "Nm" Vector__XXX
+ SG_ EPB_REAR_LEFT_FORCE_ESTIMATE : 5|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ EPB_REAR_RIGHT_FORCE_ESTIMATE : 7|2@0+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 973 Dyn2_FRE: 8 ABS___Antiblockiersystem
+ SG_ P319_FrmMng_rClthPos : 56|8@1+ (0.5,0) [0|255] "%" Vector__XXX
+ SG_ BRAKING_IN_PROGRESS : 49|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ BRAKE_PRESSURE : 47|12@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P224_Com_stBrkRaw_1 : 38|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EASYMOVE_RESTART_INHIBIT_REQUEST : 34|3@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P225_Com_stBrkRaw_0 : 37|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ MU_SPLIT_SITUATION : 39|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ YAW_RATE : 23|16@0- (0.1,0) [-100|100] "°/s" Vector__XXX
+ SG_ P226_Com_stBrkActv : 0|2@1+ (1,0) [0|4] "" Vector__XXX
+
+BO_ 1010 LANE_KEEP_ASSIST: 8 XXX
+ SG_ unknown4 : 57|1@0+ (1,0) [0|1] ""  XXX
+ SG_ SET_ANGLE : 55|14@0- (0.1,0) [-90|90] ""  XXX
+ SG_ LXA_ACTIVATION : 40|1@0+ (1,0) [0|1] ""  XXX
+ SG_ TORQUE_FACTOR : 47|7@0+ (1,0) [0|127] ""  XXX
+ SG_ LANE_DEPARTURE : 33|2@0+ (1,0) [0|3] ""  XXX
+ SG_ STATUS : 36|3@0+ (1,0) [0|3] ""  XXX
+ SG_ TORQUE : 31|11@0- (1,0) [0|2047] ""  XXX
+ SG_ unknown2 : 23|8@0+ (1,0) [0|255] ""  XXX
+ SG_ COUNTER : 11|4@0+ (1,0) [0|15] ""  XXX
+ SG_ CHECKSUM : 15|4@0+ (1,0) [0|15] ""  XXX
+ SG_ DEMISTING_REQUEST : 0|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ABS_ESP_POWER_CUT_REQUEST : 1|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ POWER_STEERING_CUT_REQUEST : 2|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ EASYMOVE_POWER_CUT_REQUEST : 3|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ SUSPENSION_POWER_CUT_REQUEST : 4|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ZEV_MODE_PROHIBITION : 5|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ DRIVE : 6|1@0+ (1,0) [0|1] ""  XXX
+ SG_ TRAILER_DETECTION : 7|1@0+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 1035 SECONDARY_LANE_LINE_DATA: 4 CVM
+ SG_ SECONDARY_RIGHT_LINE_LKA_STATUS : 28|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ SECONDARY_RIGHT_LINE_TYPE : 31|3@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ SECONDARY_LEFT_LINE_LKA_STATUS : 16|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ SECONDARY_LEFT_LINE_TYPE : 19|3@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ SECONDARY_RIGHT_LINE_DISTANCE : 13|10@0- (0.016,0) [-5|5] "m" Vector__XXX
+ SG_ SECONDARY_LEFT_LINE_DISTANCE : 7|10@0- (0.016,0) [-5|5] "m" Vector__XXX
+
+BO_ 1042 Dat_BSI: 8 BSI___Kombiinstrument
+ SG_ FAP_DOWNSTREAM_TEMPERATURE : 63|8@0+ (1,0) [3|250] "" Vector__XXX
+ SG_ MIN_ADDITIVE_LEVEL_REACHED : 49|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ REAR_WINDOW_STATUS : 50|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ DRIVER_DOOR : 51|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ DOORS_STATUS : 51|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ PASSENGER_DOOR : 52|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ ENGINE_OIL_TEMPERATURE_BSI : 47|8@0+ (1,-40) [-40|214] "°C" Vector__XXX
+ SG_ SLIDING_ROOF_STATE : 33|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P104_Dspl_stAOHt : 30|2@1+ (1,0) [0|3] "-"  CMM___Motor_SG
+ SG_ P328_Com_stEHRPmp : 27|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ P086_Com_stFlLvlDia : 25|2@1+ (1,0) [0|3] "-" Vector__XXX
+ SG_ P012_Com_bFlMin : 24|1@1+ (1,0) [0|0] "-" Vector__XXX
+ SG_ GEARBOX_SNOW_SWITCH : 16|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ GEARBOX_SPORT_SWITCH : 17|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ GEARBOX_PADDLE_INFO : 19|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ASR_ESP_DISCONNECT_REQUEST : 23|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ BRAKE_SWITCH_DIAGNOSTIC_CONDITIO : 9|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P298_Req_RTE_Ena : 11|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ ADAPTIVE_DAMPING_MODE_REQUEST : 13|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P277_Com_bOilLvlDem : 10|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ GEARBOX_MANUAL_MODE_PUSH_REQUEST : 1|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P013_MainBrake : 5|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ PARKING_BRAKE : 3|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ DYNAMIC_PACK_ACTIVATION_COMPLEME : 4|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P103_Com_bRevGear : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ DYNAMIC_PACK_ACTIVATION : 6|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ELECTRICAL_SYSTEM_NEED_FAULT : 7|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P040_MainBrakeFault : 0|1@1+ (1,0) [0|1] "-" Vector__XXX
+
+BO_ 1067 LEFT_LANE_LINE_INFO: 8 CVM
+ SG_ LEFT_LINE_VALIDITY_LKA : 61|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ DISTANCE_TO_LEFT_LINE : 55|10@0- (0.016,0) [-5|5] "m" Vector__XXX
+ SG_ LEFT_LINE_VALIDITY_DAA : 40|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ LEFT_LINE_TYPE : 43|3@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ LEFT_LINE_HEADING_ANGLE : 39|12@0- (0.015,0) [-30|30] "deg" Vector__XXX
+ SG_ LEFT_LINE_CURVATURE_DERIVATIVE : 23|16@0- (4e-09,0) [-0.00012|0.00012] "1/m2" Vector__XXX
+ SG_ LEFT_LINE_ESTIMATED_CURVATURE : 7|16@0- (2e-06,0) [-0.05|0.05] "1/m" Vector__XXX
+
+BO_ 1099 RIGHT_LANE_LINE_INFO: 8 CVM
+ SG_ RIGHT_LINE_VALIDITY_LKA : 61|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ DISTANCE_TO_RIGHT_LINE : 55|10@0- (0.016,0) [-5|5] "m" Vector__XXX
+ SG_ RIGHT_LINE_VALIDITY_DAA : 40|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ RIGHT_LINE_TYPE : 43|3@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ RIGHT_LINE_HEADING_ANGLE : 39|12@0- (0.015,0) [-30|30] "deg" Vector__XXX
+ SG_ RIGHT_LINE_CURVATURE_DERIVATIVE : 23|16@0- (4e-09,0) [-0.00012|0.00012] "1/m2" Vector__XXX
+ SG_ RIGHT_LINE_ESTIMATED_CURVATURE : 7|16@0- (2e-06,0) [-0.05|0.05] "1/m" Vector__XXX
+
+BO_ 1106 HS2_DAT_MDD_CMD_452: 6 BSI
+ SG_ CHECKSUM : 43|4@0+ (1,0) [0|15] ""  CMF,ARTIV,CMM,UC_FREIN
+ SG_ COCKPIT_GO_ACC_REQUEST : 45|1@0+ (1,0) [0|1] ""  CMF,ARTIV,CMM,UC_FREIN
+ SG_ ACC_PROGRAM_MODE : 47|2@0+ (1,0) [0|3] ""  CMF,ARTIV,CMM,UC_FREIN
+ SG_ FRONT_WASH_STATUS : 32|1@0+ (1,0) [0|1] ""  CMF,ARTIV,CMM,UC_FREIN
+ SG_ FORCE_ACTIVATION_HAB_CMD : 33|1@0+ (1,0) [0|1] ""  CMF,ARTIV,CMM,UC_FREIN
+ SG_ INTER_VEHICLE_TIME_SETPOINT : 39|6@0+ (0.1,0) [0|6.1] "s"  CMF,ARTIV,CMM,UC_FREIN
+ SG_ ARC_HABIT_SENSITIVITY : 26|3@0+ (1,0) [0|7] ""  CMF,ARTIV,CMM,UC_FREIN
+ SG_ ARC_HABIT_ACTIVATION_REQ : 27|1@0+ (1,0) [0|1] ""  CMF,ARTIV,CMM,UC_FREIN
+ SG_ COUNTER : 31|4@0+ (1,0) [0|15] ""  CMF,ARTIV,CMM,UC_FREIN
+ SG_ CHECKSUM_CONS_RVV_LVV2 : 17|2@0+ (1,0) [0|3] ""  CMF,ARTIV,CMM,UC_FREIN
+ SG_ BRAKE_ONLY_CMD_BSI : 18|1@0+ (1,0) [0|1] ""  CMF,ARTIV,CMM,UC_FREIN
+ SG_ LVV_ACTIVATION_REQ : 22|1@0+ (1,0) [0|1] ""  CMF,ARTIV,CMM,UC_FREIN
+ SG_ RVV_ACC_ACTIVATION_REQ : 23|1@0+ (1,0) [0|1] ""  CMF,ARTIV,CMM,UC_FREIN
+ SG_ SPEED_SETPOINT : 15|8@0+ (1,0) [0|255] "km/h"  CMF,ARTIV,CMM,UC_FREIN
+ SG_ LONGITUDINAL_REGULATION_TYPE : 1|2@0+ (1,0) [0|3] ""  CMF,ARTIV,CMM,UC_FREIN
+ SG_ TURN_SIGNAL_STATUS : 5|2@0+ (1,0) [0|3] ""  CMF,ARTIV,CMM,UC_FREIN
+ SG_ FRONT_WIPER_STATUS : 7|2@0+ (1,0) [0|3] ""  CMF,ARTIV,CMM,UC_FREIN
+
+BO_ 1128 Dyn3_CMM: 6 CMM___Motor_SG
+ SG_ STUBBED_SIGNAL_1 : 44|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ CREEP_AUTHORIZATION : 47|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P408_Com_bRly3CtlReq : 40|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ RELAY_R3_CONTROL_REQUEST : 32|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ RELAY_R2_CONTROL_REQUEST : 33|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ RELAY_R1_CONTROL_REQUEST : 34|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ GENERATOR_PRODUCTION_FAULT : 35|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P347_Alt_uSetPoint : 25|6@0+ (1,0) [0|63] "" Vector__XXX
+ SG_ P346_Alt_enumPwrProd : 26|3@1+ (1,0) [0|7] "-" Vector__XXX
+ SG_ GENERATOR_PRODUCTION_STATUS : 31|3@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ BOOST_PRESSURE : 21|5@0+ (100,0) [0|3000] "mbar" Vector__XXX
+ SG_ ELECTRICAL_CONSUMER_ACTIVATION_R : 23|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P234_Com_stAcvWarn : 13|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P401_Com_stStrtAuth : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ TURBO_TRANSITION_IN_PROGRESS : 15|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P400_Com_stDrvTrnTx : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ P244_Com_bSta : 7|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ P245_Com_stRedBrkPlaus : 6|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ P246_Com_bStaPrt : 5|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ P247_Com_stStaFunc : 3|2@1+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 1293 Dat_ABR: 7 ABS___Antiblockiersystem
+ SG_ ESP_DISCONNECT_REQUEST : 48|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ BRAKE_ASSIST_FAULT_LAMP_REQUEST : 49|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ STATIC_SLOPE_STATE : 51|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P415_Com_stABSSTTReqRaw : 52|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ BRAKE_ECU_POWER_MANAGEMENT_FAULT : 54|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMERGENCY_BRAKING_SIGNALIZATION_ : 55|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ BATTERY_VOLTAGE_UC_BRAKE : 47|8@0+ (0.05,7) [7|18.5] "V" Vector__XXX
+ SG_ REAR_RIGHT_WHEEL_SPIN_COUNTER : 30|15@0+ (1,0) [0|32767] "" Vector__XXX
+ SG_ REAR_RIGHT_WHEEL_SPEED_SENSOR_FA : 31|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ REAR_LEFT_WHEEL_SPIN_COUNTER : 14|15@0+ (1,0) [0|32767] "" Vector__XXX
+ SG_ REAR_LEFT_WHEEL_SPEED_SENSOR_FAU : 15|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ABS_FAULT_LAMP_REQUEST : 0|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ BRAKE_FLUID_LEVEL_ALERT : 1|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ WORN_BRAKE_PADS_INDICATOR : 2|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P351_Com_bABSIntvActv : 5|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ REF_IN_PROGRESS : 3|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ AUTOMATIC_HAZARD_LIGHTS_BY_UC_BR : 4|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ REF_FAULT_LAMP : 7|1@0+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 1326 AUTONOMY_RANGE: 8 Vector__XXX
+ SG_ CRUISE_CONTROL_SPEED : 55|16@0+ (0.01,0) [0|254] "km/h" Vector__XXX
+ SG_ DISTANCE : 39|16@0+ (20,0) [0|140000] "km" Vector__XXX
+ SG_ DISTANCE_TRAVELLED : 23|16@0+ (0.1,0) [0|6553.5] "m" Vector__XXX
+ SG_ AUTONOMY_KM : 7|16@0+ (1,0) [0|65535] "km" Vector__XXX
+
+BO_ 1358 BSI_CABIN_DATA_13: 8 BSI
+ SG_ ECO_TIME : 63|8@0+ (1,0) [0|100] "%" Vector__XXX
+ SG_ FILTERED_FUEL_LEVEL : 55|8@0+ (1,0) [0|100] "%" Vector__XXX
+ SG_ TOTAL_MILEAGE : 31|24@0+ (0.1,0) [0|1677721.4] "km" Vector__XXX
+ SG_ ODOMETER_PARTIAL : 7|24@0+ (0.001,0) [0|16777.214] "km" Vector__XXX
+
+BO_ 1362 DAT4_BSI_AEE2010: 8 Vector__XXX
+ SG_ P326_Com_ctTmrRst : 63|8@0+ (1,0) [0|255] "" Vector__XXX
+ SG_ P015_Com_lTotDst : 39|24@0+ (1,0) [0|16777215] "km" Vector__XXX
+ SG_ P325_Com_tiEngOff : 7|32@0+ (1,0) [0|1000] "" Vector__XXX
+
+BO_ 1390 DRIVER: 6 XXX
+ SG_ FREEWHEELING_AUTHORIZATION_BSI : 47|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ FRAME_CHECKSUM_56E : 35|4@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ PROCESS_COUNTER_56E : 39|4@0+ (1,0) [0|15] "" Vector__XXX
+ SG_ GAS_PEDAL : 31|8@0+ (0.5,0) [0|99.5] "%"  XXX
+ SG_ ELECTRIC_COMPRESSOR_CURRENT : 8|9@0+ (0.1,0) [0|50] "A" Vector__XXX
+ SG_ BRAKE_SWITCH2_STUCK_PRESSED_FAUL : 9|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ DRIVER_SELECTED_DRIVE_MODE : 14|2@1+ (1,0) [0|2] "" Vector__XXX
+ SG_ BRAKE_SWITCH2_STUCK_RELEASED_FAU : 10|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ BRAKE_SWITCH1_STUCK_PRESSED_FAUL : 11|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ BRAKE_SWITCH1_STUCK_RELEASED_FAU : 12|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ NEW_SIGNAL_2 : 13|1@0+ (1,0) [0|1] ""  XXX
+ SG_ NEW_SIGNAL_3 : 0|1@0+ (1,0) [0|1] ""  XXX
+ SG_ HYBRID_MODE_SETPOINT : 2|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ DAYNIGHT_STATUS : 3|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ BRIGHTNESS_SETTING : 7|4@0+ (1,0) [0|15] ""  XXX
+
+BO_ 1394 RESTRAINTS: 8 XXX
+ SG_ DMTR_BATTERY_CURRENT : 63|8@0+ (0.5,0) [0|100] "A" Vector__XXX
+ SG_ GEI_NEEDS_GROUP_3 : 55|8@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ GEI_NEEDS_GROUP_2 : 47|8@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ IGNITION : 32|1@0+ (1,0) [0|1] ""  XXX
+ SG_ AFS_FUNCTION_STATE : 28|4@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ NEW_SIGNAL_1 : 23|11@0+ (1,0) [0|1] ""  XXX
+ SG_ ENGINE_STOP_IMPACT_SCREEN_INHIBI : 8|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ STUBBED_SIGNAL_1 : 9|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ BATTERY_VOLTAGE_SENSOR_FAULT : 10|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ BATTERY_TEMPERATURE_CALC_FAULT : 11|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ BATTERY_CURRENT_SENSOR_FAULT : 12|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ VEHICLE_CONFIGURATION_STATE : 15|3@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ PASSENGER_AIRBAG_INHIBITION_STAT : 0|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ POWERTRAIN_STATE_CABIN_SIDE : 3|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ PASSENGER_SEATBELT : 5|2@0+ (1,0) [0|3] ""  XXX
+ SG_ REVERSE_STATUS : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ DRIVER_SEATBELT : 7|2@0+ (1,0) [0|3] ""  XXX
+
+BO_ 1416 Dat2_CMM: 8 CMM___Motor_SG
+ SG_ P359_SITUATION_VIE : 58|3@0+ (1,0) [0|7] "" Vector__XXX
+ SG_ P358_SENS_CHGMT_RAP : 60|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ P357_RAP_CIBLE_TRANSMIS : 63|3@0+ (1,0) [0|7] "" Vector__XXX
+ SG_ P422_Com_bSyncDlyStSp : 54|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ P425_Com_stVltgSysLd : 53|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ P446_Com_bAuthAdPmp : 52|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CMM_READINESS_CODE_STATUS : 55|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P366_CoEom_stEngOpm : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ P288_Com_bSVSLmp : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ P338_EnvP_p : 42|5@1+ (15,685) [0|1120] "" Vector__XXX
+ SG_ P414_Com_stSTTFunc : 40|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ P373_CoETS_rTrq : 32|8@1+ (0.39215686275,0) [0|100] "%" Vector__XXX
+ SG_ P316_FlSys_volFlConsVirt : 24|8@1+ (80,0) [0|20400] "mm^3" Vector__XXX
+ SG_ P423_Com_bMMIStSpAvl : 23|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ NEUTRAL_DISPLAY_REQUEST_GSI : 17|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P424_Com_bMMIClthReq : 22|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ VALVETRONIC_POWER_COMMAND : 18|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ WATER_PUMP_STATE : 19|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ RED_LED_REQUEST : 20|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ORANGE_LED_REQUEST : 21|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ P278_Oil_stPSwmp : 16|1@1- (1,0) [0|1] "" Vector__XXX
+ SG_ P268_AdPmp_volAddInjStp : 8|8@1+ (5,0) [0|255] "mm3" Vector__XXX
+ SG_ P275_EngOilLvl : 7|8@0- (3,0) [0|0] "" Vector__XXX
+
+BO_ 1458 Contexte1_5B2: 8 Vector__XXX
+ SG_ OUTSIDE_TEMP_SENSOR_DIAG : 54|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ SERVICE_RESET_OK : 55|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ SCR_LOAD_SHEDDING_REQUEST : 47|7@0+ (1,0) [0|100] "%" Vector__XXX
+ SG_ P__Com_stEOBD : 39|8@0+ (1,0) [0|255] "-" Vector__XXX
+ SG_ P100_Com_stAddPmpDef : 24|8@1+ (1,0) [0|255] "-" Vector__XXX
+ SG_ P146_Com_tEnvT : 16|8@1+ (0.5,-40) [-40|87] "°C" Vector__XXX
+ SG_ TOTAL_ADDITIVE_QUANTITY : 7|16@0+ (0.05,0) [0|3276.5] "g" Vector__XXX
+
+BO_ 1528 ENGINE_ECU_DATA_19: 5 Vector__XXX
+ SG_ ICE_LOAD_SHED_REQUEST_GROUP_1 : 39|8@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ SEEM_LOAD_SHED_REQUEST_GROUP_2 : 31|8@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ SEEM_LOAD_SHED_REQUEST_GROUP_1 : 23|8@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ REAR_EAXLE_LOAD_SHED_REQUEST_GRO : 15|8@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ FRONT_EAXLE_LOAD_SHED_REQUEST_GR : 7|8@0+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 1554 HS2_DAT7_BSI_612: 8 BSI
+ SG_ LPG_PETROL_SWITCH_STATE : 56|1@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ CONFIG_VHL : 60|3@0+ (1,0) [0|0] ""  CMM,BV,BVN
+ SG_ D_LIGNE_REL_R3 : 63|3@0+ (1,0) [0|0] ""  CMM,BV,BVN
+ SG_ UB_D_LIGNE_REL_RX : 49|1@0+ (1,0) [0|0] ""  CMM,BV,BVN
+ SG_ D_LIGNE_REL_R2 : 52|3@0+ (1,0) [0|0] ""  CMM,BV,BVN
+ SG_ D_LIGNE_REL_R1 : 55|3@0+ (1,0) [0|0] ""  CMM,BV,BVN
+ SG_ U_PRED_DEMARRAGE : 34|11@0+ (0.01,0) [0|13] "V"  CMM,BV,BVN
+ SG_ POS_DEFLEC_MOBILE : 38|3@0+ (1,0) [0|0] ""  CMM,BV,BVN
+ SG_ INFO_REQ_OLVI_REAR_ACT : 39|1@0+ (1,0) [0|0] ""  CMM,BV,BVN
+ SG_ INFO_NIV_CARB : 31|8@0+ (0.5,0) [0|127] "L"  CMM,BV,BVN
+ SG_ MODE_ECO : 17|2@0+ (1,0) [0|0] ""  CMM,BV,BVN
+ SG_ MODE_ASR_PLUS_SELECT : 19|2@0+ (1,0) [0|0] ""  CMM,BV,BVN
+ SG_ DEF_FEU_ROUTE_G : 20|1@0+ (1,0) [0|0] ""  CMM,BV,BVN
+ SG_ DEF_FEU_ROUTE_D : 21|1@0+ (1,0) [0|0] ""  CMM,BV,BVN
+ SG_ DEF_FEU_CROISMNT_G : 22|1@0+ (1,0) [0|0] ""  CMM,BV,BVN
+ SG_ DEF_FEU_CROISMNT_D : 23|1@0+ (1,0) [0|0] ""  CMM,BV,BVN
+ SG_ ETAT_FEUX_CROIST : 9|1@0+ (1,0) [0|0] ""  CMM,BV,BVN
+ SG_ ETAT_FEUX_ROUTE : 10|1@0+ (1,0) [0|0] ""  CMM,BV,BVN
+ SG_ MODE_CONF_VEH : 13|2@0+ (1,0) [0|0] ""  CMM,BV,BVN
+ SG_ CDE_CLG_ET_HDC : 15|2@0+ (1,0) [0|3] ""  CMM,BV,BVN
+ SG_ INH_ECLAIRAGE_VIRAGE_DYN : 5|1@0+ (1,0) [0|0] ""  CMM,BV,BVN
+ SG_ INH_ECLAIRAGE_AUTOROUTE : 6|1@0+ (1,0) [0|0] ""  CMM,BV,BVN
+ SG_ INH_DIURNE_ECLRGE : 7|1@0+ (1,0) [0|0] ""  CMM,BV,BVN
+
+
+
+
+CM_ BO_ 520 "Firmware CAN ID 0x208. Repo: Dyn_CMM; PSA-RE: ENGINE_HYBRID_DYNAMIC_DATA_3 (AEE2010.full/HS.IS).";
+CM_ SG_ 520 P198_ActMod_trqClthTraIntv "[REPO] P084  Vorweggenommenes Drehmoment";
+CM_ SG_ 520 ANTICIPATED_ENGINE_TORQUE "[PSA-RE AEE2010.full/HS.IS] Anticipated engine torque";
+CM_ SG_ 520 ACTUAL_TORQUE_WITHOUT_GEARBOX_RE "[PSA-RE AEE2010.full/HS.IS] Actual torque, excluding gearbox-requested reduction";
+CM_ SG_ 520 P127_EGT_st_Bit30 "[REPO] P127: Regeneration aid by electric consumers (engine load increase).";
+CM_ SG_ 520 P042_Inm_bCanMon "[REPO] P042  CAN-Fehlerbehandlung im Startfall mit Hilfe der
+          Startendekennung unterdrücken";
+CM_ SG_ 520 P153_Com_bTrqInacc "[REPO] P153: Indicates to the torque consumers that the accuracy of the
+torque data output is not guaranteed by the CMM.";
+CM_ SG_ 520 P037_VehV_stXVV "[REPO] P037  Zustand des FGR (Ein/Aus,Ueberdruecken)";
+CM_ SG_ 520 P014_Brk_stRed "[REPO] P014  Redundanter Bremskontakt";
+CM_ SG_ 520 P027_ACCtl_stLogicOut "[REPO] P027  Klimakompressor Status ein/aus";
+CM_ SG_ 520 P002_Com_rAPP "[REPO] P002  rueckgerechnete PWG-Stellung";
+CM_ SG_ 520 P003_Com_trqActOut "[REPO] P003  Actual torque";
+CM_ SG_ 520 P000_Com_nEng "[REPO] P000  Motordrehzahl [PSA-RE: ENGINE_SPEED]";
+CM_ BO_ 757 "Firmware CAN ID 0x2F5. Repo: STEERING; PSA-RE: STEERING_BRAKE_COUPLING_DATA_2 (AEE2010.full/HS.IS).";
+CM_ SG_ 757 NEW_SIGNAL_1 "[REPO] [PSA-RE: COLUMN_ANGLE_SAFE_STATUS]";
+CM_ SG_ 757 COLUMN_ANGLE_MONITORING_COUNTER "[PSA-RE AEE2010.full/HS.IS] Steering column angle monitoring interrupt counter";
+CM_ SG_ 757 RATE "[REPO] [PSA-RE: EPS_COLUMN_SPEED]";
+CM_ SG_ 757 ANGLE "[REPO] asymmetric, could be init [PSA-RE: EPS_COLUMN_ANGLE]";
+CM_ SG_ 757 CITYPARK_DEACTIVATION_CAUSE "[PSA-RE AEE2010.full/HS.IS] Citypark parking assist deactivation cause";
+CM_ SG_ 757 EPS_STATUS_FOR_CITYPARK "[PSA-RE AEE2010.full/HS.IS] Power steering (EPS) status, for the Citypark parking assist function";
+CM_ SG_ 757 SSP_EPS_COUPLING_FAILURE "[PSA-RE AEE2010.full/HS.IS] SSP-EPS coupling function failure";
+CM_ SG_ 757 DRIVER_TORQUE "[REPO] [PSA-RE: STEERING_WHEEL_DRIVER_TORQUE]";
+CM_ SG_ 757 COUNTER "[REPO] [PSA-RE: PROCESS_COUNTER_4BIT]";
+CM_ SG_ 757 CHECKSUM "[REPO] [PSA-RE: EPS_FRAME_CHECKSUM]";
+CM_ BO_ 773 "Firmware CAN ID 0x305. Repo: STEERING_ALT; PSA-RE: STEERING_WHEEL_ANGLE (AEE2010.full/HS.IS).";
+CM_ SG_ 773 STEERING_WHEEL_ANGLE_SOURCE "[PSA-RE AEE2010.full/HS.IS] Indication of the source of the steering wheel angle information";
+CM_ SG_ 773 STEERING_WHEEL_ANGLE_INACCURATE "[PSA-RE AEE2010.full/HS.IS] Steering wheel angle flagged as inaccurate";
+CM_ SG_ 773 STEERING_WHEEL_ANGLE_INITIALIZED "[PSA-RE AEE2010.full/HS.IS] Steering wheel angle initialization flag";
+CM_ SG_ 773 RATE_ALT "[REPO] [PSA-RE: STEERING_WHEEL_ROTATION_SPEED_OPTIMIZED]";
+CM_ SG_ 773 S_0_COUNTER "[REPO] [PSA-RE: STEERING_WHEEL_ANGLE_SENSOR_PROCESS_COUNTER]";
+CM_ SG_ 773 S_0_CHECKSUM "[REPO] TODO: find checksum [PSA-RE: STEERING_WHEEL_ANGLE_CHECKSUM]";
+CM_ SG_ 773 STEERING_WHEEL_ANGLE_SENSOR_STAT "[PSA-RE AEE2010.full/HS.IS] Internal status of the steering wheel angle sensor";
+CM_ SG_ 773 STEERING_WHEEL_ANGLE_SENSOR_CALI "[PSA-RE AEE2010.full/HS.IS] Steering wheel angle sensor calibration status";
+CM_ SG_ 773 STEERING_WHEEL_ANGLE_SENSOR_ADJU "[PSA-RE AEE2010.full/HS.IS] Indication of the supplier factory trim of the steering wheel angle sensor";
+CM_ SG_ 773 STEERING_WHEEL_ANGLE_SENSOR_FAUL "[PSA-RE AEE2010.full/HS.IS] Steering wheel angle sensor fault code";
+CM_ SG_ 773 RATE_SIGN "[REPO] 1=moving clockwise, 0=moving anticlockwise [PSA-RE: STEERING_WHEEL_ROTATION_DIRECTION]";
+CM_ SG_ 773 RATE "[REPO] [PSA-RE: STEERING_WHEEL_ROTATION_SPEED]";
+CM_ SG_ 773 ANGLE "[REPO] -565 to 560, seems like estimate and not init [PSA-RE: STEERING_WHEEL_ANGLE]";
+CM_ BO_ 781 "Firmware CAN ID 0x30D. Repo: Dyn4_FRE; PSA-RE: WHEEL_SPEED_RAW (AEE2010.full/HS.IS).";
+CM_ SG_ 781 P266_VehV_VPsvValWhlBckR "[REPO] [PSA-RE: REAR_RIGHT_WHEEL_SPEED_UNFILTERED]";
+CM_ SG_ 781 P265_VehV_VPsvValWhlBckL "[REPO] [PSA-RE: REAR_LEFT_WHEEL_SPEED_UNFILTERED]";
+CM_ SG_ 781 P264_VehV_VPsvValWhlFrtR "[REPO] [PSA-RE: FRONT_RIGHT_WHEEL_SPEED_UNFILTERED]";
+CM_ SG_ 781 P263_VehV_VPsvValWhlFrtL "[REPO] [PSA-RE: FRONT_LEFT_WHEEL_SPEED_UNFILTERED]";
+CM_ BO_ 840 "Firmware CAN ID 0x348. Repo: Dyn2_CMM; PSA-RE: ENGINE_ECU_STATUS_HEV (AEE2010.full/HS.IS).";
+CM_ SG_ 840 P269_StSys_stStrtBVMPAuth "[REPO]";
+CM_ SG_ 840 GEARBOX_WARMUP_MODE_REQUEST "[PSA-RE AEE2010.full/HS.IS] Automatic gearbox warm-up (\"MET\") mode request from the engine ECU";
+CM_ SG_ 840 P207_Fan_rAct "[REPO]";
+CM_ SG_ 840 ENGINE_PREPARATION_NEED "[PSA-RE AEE2010.full/HS.IS] Engine preparation need (for automatic restart, AR2S)";
+CM_ SG_ 840 P372_T15_st "[REPO]";
+CM_ SG_ 840 P371_Com_bDrivingCycl "[REPO]";
+CM_ SG_ 840 P370_Com_bWUC "[REPO]";
+CM_ SG_ 840 P345_Com_bMILBln "[REPO]";
+CM_ SG_ 840 P344_Com_bMILOn "[REPO]";
+CM_ SG_ 840 P343_Com_bOBDErr "[REPO]";
+CM_ SG_ 840 ENGINE_LOAD_SHEDDING_LEVEL2 "[PSA-RE AEE2010.full/HS.IS] Level 2 safety load shedding issued by the engine ECU";
+CM_ SG_ 840 ENGINE_DEGRADED_MODE "[PSA-RE AEE2010.full/HS.IS] Engine degraded mode limiting performance or safety (limp home, reduced output)";
+CM_ SG_ 840 P134_Com_stEng "[REPO] Engine status";
+CM_ SG_ 840 P212_Comp_load_shed "[REPO] Compressor load shedding command";
+CM_ SG_ 840 P091_ConvCD_stDebVal "[REPO] P091 clutch pedal switch and status";
+CM_ SG_ 840 P025_Com_stESPErr "[REPO] P025 TCS/DCS (ASR/MSR) request state";
+CM_ SG_ 840 P026_Com_bESPAck "[REPO] P026 TCS/DCS (ASR/MSR) acknowledgement by engine ECU
+(1 = communication correct)";
+CM_ SG_ 840 P017_Com_trqFrc "[REPO] P017 Torque lost by AC, friction, high pressure pump and acsessories.";
+CM_ SG_ 840 P211_AirC_pClnt "[REPO] P084  Vorweggenommenes Drehmoment";
+CM_ SG_ 840 P019_Com_trqPrp "[REPO] P019 Requested torque before processing.";
+CM_ SG_ 840 ELECTRICAL_GENERATION_SUPPORT_ST "[PSA-RE AEE2010.full/HS.IS] Electrical generation support status, sent to the vehicle electrical system (temporary alternator output increase, idle speed increase)";
+CM_ SG_ 840 ENGINE_ECU_DYNAMIC_STATUS "[PSA-RE AEE2010.full/HS.IS] Engine ECU dynamic status";
+CM_ SG_ 840 P152_Gearbx_stGear "[REPO] P152: Gear detected by ratio vehicule speed to engine speed";
+CM_ SG_ 840 P165_FlFCD_stWtLvlSensDebVal "[REPO] P165: Water in fuel indication (1 = water in fuel detected / 0 = no water in fuel)";
+CM_ BO_ 845 "Firmware CAN ID 0x34D. Repo: Dyn_CDS; PSA-RE: ESP_SYNCHRONISATION_DATA (AEE2010.full/HS.IS).";
+CM_ SG_ 845 STATIC_SLOPE "[PSA-RE AEE2010.full/HS.IS] Static road slope";
+CM_ SG_ 845 BASR_REGULATION_ACTIVE "[PSA-RE AEE2010.full/HS.IS] Brake-based traction control (BASR) regulation active";
+CM_ SG_ 845 MSR_REGULATION_ACTIVE "[PSA-RE AEE2010.full/HS.IS] MSR (engine drag torque control) regulation active";
+CM_ SG_ 845 P353_StbIntv_bESPExclvIntvActv "[REPO]";
+CM_ SG_ 845 AFU_REGULATION_ACTIVE "[PSA-RE AEE2010.full/HS.IS] Emergency brake assist (AFU) regulation active";
+CM_ SG_ 845 P352_StbIntv_bTCSIntvActv "[REPO]";
+CM_ SG_ 845 ASR_ESP_REGULATION_LAMP_REQUEST "[PSA-RE AEE2010.full/HS.IS] ASR-ESP regulation indicator lamp request";
+CM_ SG_ 845 HILL_ASSIST_STATUS "[PSA-RE AEE2010.full/HS.IS] Hill Assist function status";
+CM_ SG_ 845 P157_Com_ctESP "[REPO] P157 Check counter";
+CM_ SG_ 845 P045_Com_trqDCSRaw "[REPO] P045 DCS (MSR) torque request = min. threshold";
+CM_ SG_ 845 P044_Com_trqTCSRaw "[REPO] P044 TCS (ASR) dynamic torque request";
+CM_ SG_ 845 P043_Com_xTCSStatRaw "[REPO] P043 TCS (ASR) static torque request = max. threshold";
+CM_ SG_ 845 GEAR_CHANGE_AUTHORIZATION "[PSA-RE AEE2010.full/HS.IS] Gear shift authorization (upshift/downshift)";
+CM_ SG_ 845 BRAKE_PREFILL_ACTIVE "[PSA-RE AEE2010.full/HS.IS] Brake prefill active";
+CM_ SG_ 845 FARC_DECELERATION_FUNCTION_STATU "[PSA-RE AEE2010.full/HS.IS] FARC (adaptive cruise) deceleration function status";
+CM_ SG_ 845 ASR_PLUS_MODE "[PSA-RE AEE2010.full/HS.IS] ASR+ mode (normal/snow/mud/sand/ESP off)";
+CM_ SG_ 845 P147_Com_bESPIntvActv "[REPO] P147 ESP-TCS (ASR) in regulation";
+CM_ SG_ 845 ASR_ESP_FAULT_LAMP_REQUEST "[PSA-RE AEE2010.full/HS.IS] ASR-ESP fault warning lamp request";
+CM_ SG_ 845 P088_CutOffForbidden_OR_ESP_STAT "[REPO] P088 Cut off of injection is forbidden.";
+CM_ SG_ 845 GEARBOX_VDC_PROGRAM_REQUEST "[PSA-RE AEE2010.full/HS.IS] Request to switch the gearbox to the VDC (vehicle dynamic control) shift program";
+CM_ SG_ 845 ASR_ESP_DISCONNECT_STATUS "[PSA-RE AEE2010.full/HS.IS] ASR-ESP connection status, as set by the driver";
+CM_ SG_ 845 P047_Com_stESPIntv "[REPO] P047 ESP torque request status";
+CM_ BO_ 909 "Firmware CAN ID 0x38D. Repo: HS2_DYN_ABR_38D; PSA-RE: VEHICLE_DYNAMICS_WHEELS (AEE2010.full/HS.IS).";
+CM_ SG_ 909 HADC_FAULTY "[REPO] [PSA-RE: HADC_FAULT_STATUS]";
+CM_ SG_ 909 HADC_STATUS "[REPO] [PSA-RE: HADC_STATUS]";
+CM_ SG_ 909 HADC_SPEED_CONDITION "[REPO] [PSA-RE: HADC_SPEED_CONDITION]";
+CM_ SG_ 909 HADC_CLUTCH_CONDITION "[REPO] [PSA-RE: HADC_CLUTCH_ACTIVATION_CONDITION]";
+CM_ SG_ 909 VHL_MVT "[REPO] [PSA-RE: VEHICLE_MOVING_STATUS]";
+CM_ SG_ 909 VVH_INDISP "[REPO] [PSA-RE: VEHICLE_SPEED_UNAVAILABLE_FLAG]";
+CM_ SG_ 909 SENS_ROULAGE "[REPO] [PSA-RE: VEHICLE_DIRECTION]";
+CM_ SG_ 909 AUTOR_ARRET_HILL_STT "[REPO] [PSA-RE: HILL_ASSIST_STOP_AUTHORIZATION_STT]";
+CM_ SG_ 909 REQ_LAMPE_WARNING "[REPO] [PSA-RE: HAZARD_LIGHTS_REQUEST]";
+CM_ SG_ 909 CHECKSUM "[REPO] [PSA-RE: ABR_DYNAMIC_FRAME_CHECKSUM]";
+CM_ SG_ 909 COUNTER "[REPO] [PSA-RE: PROCESS_COUNTER_4BIT]";
+CM_ SG_ 909 ACCEL_LONGI_ROUES "[REPO] [PSA-RE: LONGITUDINAL_ACCELERATION_WHEEL_SENSOR]";
+CM_ SG_ 909 P052_Com_aLng "[REPO] P052 longitudinal acceleration (FrmMng_a)";
+CM_ SG_ 909 DISTANCE_ROUES "[REPO] [PSA-RE: ODOMETER_WHEEL_SENSOR]";
+CM_ SG_ 909 VITESSE_VEHICULE_ROUES "[REPO] [PSA-RE: VEHICLE_SPEED_WHEEL_SENSORS]";
+CM_ BO_ 941 "Firmware CAN ID 0x3AD. Repo: Dyn_EasyMove; PSA-RE: EASY_MOVE_BVH2_DATA (AEE2010.full/HS.IS).";
+CM_ SG_ 941 CHECKSUM "[PSA-RE AEE2010.full/HS.IS] ESP Easy Move frame dynamic checksum";
+CM_ SG_ 941 PROCESS_COUNTER "[PSA-RE AEE2010.full/HS.IS] Free-running counter (0 to 15), incremented on each new calculation, to check it is being refreshed";
+CM_ SG_ 941 EPB_RED_LAMP_ALERT "[PSA-RE AEE2010.full/HS.IS] EPB red warning lamp alert";
+CM_ SG_ 941 EPB_DISPLAY_WAKEUP_REQUEST "[PSA-RE AEE2010.full/HS.IS] Network wake-up request (RCD) for EPB display needs";
+CM_ SG_ 941 EPB_SWITCH_STATE "[PSA-RE AEE2010.full/HS.IS] EPB switch state";
+CM_ SG_ 941 EPB_FAULT "[PSA-RE AEE2010.full/HS.IS] EPB (electric parking brake) malfunction";
+CM_ SG_ 941 PARK_BRAKE_FUNCTION_STATUS_HMI "[PSA-RE AEE2010.full/HS.IS] Parking brake function status for the HMI";
+CM_ SG_ 941 CALIBRATED_LONGITUDINAL_ACCELERA "[PSA-RE AEE2010.full/HS.IS] Calibrated longitudinal acceleration";
+CM_ SG_ 941 HYDRAULIC_WHEEL_LOCK_STATUS "[PSA-RE AEE2010.full/HS.IS] 4-wheel automatic locking status by the hydraulic system";
+CM_ SG_ 941 AUTO_LOCKING_MODE_STATE "[PSA-RE AEE2010.full/HS.IS] Automatic locking mode state of the parking brake";
+CM_ SG_ 941 EASY_MOVE_FAULT "[PSA-RE AEE2010.full/HS.IS] Easy Move function fault";
+CM_ SG_ 941 P337_Com_stPrkBrk "[REPO]";
+CM_ SG_ 941 EPB_BUTTON_PRESS_REQUEST "[PSA-RE AEE2010.full/HS.IS] Request to signal that the electric parking brake button must be pressed";
+CM_ SG_ 941 LONGITUDINAL_CONTROL_REQUEST "[PSA-RE AEE2010.full/HS.IS] Signal requesting longitudinal control of the vehicle";
+CM_ SG_ 941 BRAKE_PEDAL_SIGNAL_REQUEST "[PSA-RE AEE2010.full/HS.IS] Request to signal that the brake pedal must be pressed";
+CM_ SG_ 941 P299_Com_bCrCtlInhib "[REPO]";
+CM_ SG_ 941 WHEEL_TORQUE_SETPOINT_REQUEST "[PSA-RE AEE2010.full/HS.IS] Request to the engine ECU to deliver a specific wheel torque";
+CM_ SG_ 941 MAX_WHEEL_TORQUE_CAPABILITY "[PSA-RE AEE2010.full/HS.IS] Maximum wheel torque that can be requested during the manoeuvre, given to the engine ECU";
+CM_ SG_ 941 EPB_REAR_LEFT_FORCE_ESTIMATE "[PSA-RE AEE2010.full/HS.IS] Estimated electric parking brake (EPB) force applied at the rear left caliper";
+CM_ SG_ 941 EPB_REAR_RIGHT_FORCE_ESTIMATE "[PSA-RE AEE2010.full/HS.IS] Estimated electric parking brake (EPB) force applied at the rear right caliper";
+CM_ BO_ 973 "Firmware CAN ID 0x3CD. Repo: Dyn2_FRE; PSA-RE: BRAKE_IN_PROGRESS_STATUS (AEE2010.full/HS.IS).";
+CM_ SG_ 973 P319_FrmMng_rClthPos "[REPO]";
+CM_ SG_ 973 BRAKING_IN_PROGRESS "[PSA-RE AEE2010.full/HS.IS] Braking in progress";
+CM_ SG_ 973 BRAKE_PRESSURE "[REPO] [PSA-RE: MASTER_CYLINDER_PRESSURE]";
+CM_ SG_ 973 P224_Com_stBrkRaw_1 "[REPO]";
+CM_ SG_ 973 EASYMOVE_RESTART_INHIBIT_REQUEST "[PSA-RE AEE2010.full/HS.IS] Engine restart inhibition request from Easymove";
+CM_ SG_ 973 P225_Com_stBrkRaw_0 "[REPO]";
+CM_ SG_ 973 MU_SPLIT_SITUATION "[PSA-RE AEE2010.full/HS.IS] Mu-split situation (asymmetric road grip braking)";
+CM_ SG_ 973 YAW_RATE "[PSA-RE AEE2010.full/HS.IS] Yaw rate";
+CM_ SG_ 973 P226_Com_stBrkActv "[REPO]";
+CM_ BO_ 1010 "Firmware CAN ID 0x3F2. Repo: LANE_KEEP_ASSIST; PSA-RE: BSI_CABIN_DATA_3 (AEE2010.full/HS.IS).";
+CM_ SG_ 1010 unknown4 "[REPO]";
+CM_ SG_ 1010 SET_ANGLE "[REPO] [PSA-RE: STEERING_COLUMN_ANGLE_SETPOINT]";
+CM_ SG_ 1010 LXA_ACTIVATION "[REPO] Set = 0, no activity seen in routes [PSA-RE: LKA_LPA_STEERING_SELECTION]";
+CM_ SG_ 1010 TORQUE_FACTOR "[REPO] [PSA-RE: LKA_TORQUE_FACTOR_REQUEST]";
+CM_ SG_ 1010 LANE_DEPARTURE "[REPO] UNUSED in HDA";
+CM_ SG_ 1010 STATUS "[REPO] 0=LKA OFF (button in console) [PSA-RE: LKA_GLOBAL_STATE]";
+CM_ SG_ 1010 TORQUE "[REPO] Set to ~2043 when active [PSA-RE: LKA_REQUESTED_YAW_RATE]";
+CM_ SG_ 1010 unknown2 "[REPO]";
+CM_ SG_ 1010 COUNTER "[REPO] [PSA-RE: PROCESS_COUNTER_3F2]";
+CM_ SG_ 1010 CHECKSUM "[REPO] [PSA-RE: FRAME_CHECKSUM_3F2]";
+CM_ SG_ 1010 DEMISTING_REQUEST "[PSA-RE AEE2010.full/HS.IS] Demisting request";
+CM_ SG_ 1010 ABS_ESP_POWER_CUT_REQUEST "[PSA-RE AEE2010.full/HS.IS] ABS/ESP power cut (load shedding) request";
+CM_ SG_ 1010 POWER_STEERING_CUT_REQUEST "[PSA-RE AEE2010.full/HS.IS] Power steering power cut (load shedding) request";
+CM_ SG_ 1010 EASYMOVE_POWER_CUT_REQUEST "[PSA-RE AEE2010.full/HS.IS] EASYMOVE power cut (load shedding) request";
+CM_ SG_ 1010 SUSPENSION_POWER_CUT_REQUEST "[PSA-RE AEE2010.full/HS.IS] Suspension power cut (load shedding) request";
+CM_ SG_ 1010 ZEV_MODE_PROHIBITION "[PSA-RE AEE2010.full/HS.IS] Prohibition of entering zero-emission (ZEV) mode";
+CM_ SG_ 1010 DRIVE "[REPO] [PSA-RE: BRAKE_MODE_CONFIGURATION]";
+CM_ SG_ 1010 TRAILER_DETECTION "[PSA-RE AEE2010.full/HS.IS] Trailer presence detection";
+CM_ BO_ 1035 "Firmware CAN ID 0x40B. Repo: SECONDARY_LANE_LINE_DATA; PSA-RE: - (-).";
+CM_ SG_ 1035 SECONDARY_RIGHT_LINE_LKA_STATUS "[REPO]";
+CM_ SG_ 1035 SECONDARY_RIGHT_LINE_TYPE "[REPO]";
+CM_ SG_ 1035 SECONDARY_LEFT_LINE_LKA_STATUS "[REPO]";
+CM_ SG_ 1035 SECONDARY_LEFT_LINE_TYPE "[REPO]";
+CM_ SG_ 1035 SECONDARY_RIGHT_LINE_DISTANCE "[REPO]";
+CM_ SG_ 1035 SECONDARY_LEFT_LINE_DISTANCE "[REPO]";
+CM_ BO_ 1042 "Firmware CAN ID 0x412. Repo: Dat_BSI; PSA-RE: BSI_CABIN_DATA_4 (AEE2010.full/HS.IS).";
+CM_ SG_ 1042 FAP_DOWNSTREAM_TEMPERATURE "[PSA-RE AEE2010.full/HS.IS] Temperature downstream of the particulate filter (FAP), monitored by the CMM";
+CM_ SG_ 1042 MIN_ADDITIVE_LEVEL_REACHED "[PSA-RE AEE2010.full/HS.IS] Minimum exhaust additive (AdBlue) level reached";
+CM_ SG_ 1042 REAR_WINDOW_STATUS "[PSA-RE AEE2010.full/HS.IS] Rear window status";
+CM_ SG_ 1042 DRIVER_DOOR "[REPO]";
+CM_ SG_ 1042 DOORS_STATUS "[REPO] Doors/trunk bitmask, set = open: 1 driver, 2 passenger, 4 rear-left, 8 rear-right, 16 trunk; PSA-RE DOORS_STATUS.";
+CM_ SG_ 1042 PASSENGER_DOOR "[REPO]";
+CM_ SG_ 1042 ENGINE_OIL_TEMPERATURE_BSI "[PSA-RE AEE2010.full/HS.IS] Engine oil temperature, as acquired by the BSI";
+CM_ SG_ 1042 SLIDING_ROOF_STATE "[PSA-RE AEE2010.full/HS.IS] Sliding roof position state";
+CM_ SG_ 1042 P104_Dspl_stAOHt "[REPO] P104  Ansteuerung Zusatzheizer";
+CM_ SG_ 1042 P328_Com_stEHRPmp "[REPO]";
+CM_ SG_ 1042 P086_Com_stFlLvlDia "[REPO] P086 Minimum fuel level diagnosis status. (00 Minimum fuel is valid / 01 Minimum fuel is not valid / others are not defined)";
+CM_ SG_ 1042 P012_Com_bFlMin "[REPO] P012 Minimum fuel level detected. If fuel level < 15 % signal P012 will be set to one.";
+CM_ SG_ 1042 GEARBOX_SNOW_SWITCH "[PSA-RE AEE2010.full/HS.IS] Gearbox snow mode switch pressed";
+CM_ SG_ 1042 GEARBOX_SPORT_SWITCH "[PSA-RE AEE2010.full/HS.IS] Gearbox sport mode switch pressed";
+CM_ SG_ 1042 GEARBOX_PADDLE_INFO "[PSA-RE AEE2010.full/HS.IS] Gearbox paddle shifter information (upshift/downshift request)";
+CM_ SG_ 1042 ASR_ESP_DISCONNECT_REQUEST "[PSA-RE AEE2010.full/HS.IS] ASR or ESP disconnection request";
+CM_ SG_ 1042 BRAKE_SWITCH_DIAGNOSTIC_CONDITIO "[PSA-RE AEE2010.full/HS.IS] Brake pedal switch diagnostic window condition";
+CM_ SG_ 1042 P298_Req_RTE_Ena "[REPO]";
+CM_ SG_ 1042 ADAPTIVE_DAMPING_MODE_REQUEST "[PSA-RE AEE2010.full/HS.IS] Adaptive damping mode request";
+CM_ SG_ 1042 P277_Com_bOilLvlDem "[REPO]";
+CM_ SG_ 1042 GEARBOX_MANUAL_MODE_PUSH_REQUEST "[PSA-RE AEE2010.full/HS.IS] Manual gearbox mode request via push button";
+CM_ SG_ 1042 P013_MainBrake "[REPO] P013 main brake signal";
+CM_ SG_ 1042 PARKING_BRAKE "[REPO] [PSA-RE: PARKING_BRAKE_SWITCH]";
+CM_ SG_ 1042 DYNAMIC_PACK_ACTIVATION_COMPLEME "[PSA-RE AEE2010.full/HS.IS] Complement of the dynamic pack activation signal";
+CM_ SG_ 1042 P103_Com_bRevGear "[REPO] P013 main brake signal";
+CM_ SG_ 1042 DYNAMIC_PACK_ACTIVATION "[PSA-RE AEE2010.full/HS.IS] Dynamic driving pack activation request";
+CM_ SG_ 1042 ELECTRICAL_SYSTEM_NEED_FAULT "[PSA-RE AEE2010.full/HS.IS] Electrical system need management fault";
+CM_ SG_ 1042 P040_MainBrakeFault "[REPO] P040  Main brake switch is defect.";
+CM_ BO_ 1067 "Firmware CAN ID 0x42B. Repo: LEFT_LANE_LINE_INFO; PSA-RE: - (-).";
+CM_ SG_ 1067 LEFT_LINE_VALIDITY_LKA "[REPO]";
+CM_ SG_ 1067 DISTANCE_TO_LEFT_LINE "[REPO]";
+CM_ SG_ 1067 LEFT_LINE_VALIDITY_DAA "[REPO]";
+CM_ SG_ 1067 LEFT_LINE_TYPE "[REPO]";
+CM_ SG_ 1067 LEFT_LINE_HEADING_ANGLE "[REPO]";
+CM_ SG_ 1067 LEFT_LINE_CURVATURE_DERIVATIVE "[REPO]";
+CM_ SG_ 1067 LEFT_LINE_ESTIMATED_CURVATURE "[REPO]";
+CM_ BO_ 1099 "Firmware CAN ID 0x44B. Repo: RIGHT_LANE_LINE_INFO; PSA-RE: - (-).";
+CM_ SG_ 1099 RIGHT_LINE_VALIDITY_LKA "[REPO]";
+CM_ SG_ 1099 DISTANCE_TO_RIGHT_LINE "[REPO]";
+CM_ SG_ 1099 RIGHT_LINE_VALIDITY_DAA "[REPO]";
+CM_ SG_ 1099 RIGHT_LINE_TYPE "[REPO]";
+CM_ SG_ 1099 RIGHT_LINE_HEADING_ANGLE "[REPO]";
+CM_ SG_ 1099 RIGHT_LINE_CURVATURE_DERIVATIVE "[REPO]";
+CM_ SG_ 1099 RIGHT_LINE_ESTIMATED_CURVATURE "[REPO]";
+CM_ BO_ 1106 "Firmware CAN ID 0x452. Repo: HS2_DAT_MDD_CMD_452; PSA-RE: CRUISE_CONTROL_COMMAND_DATA (AEE2010.full/HS.IS).";
+CM_ SG_ 1106 CHECKSUM "[REPO] CHK_INI = 0xB [PSA-RE: CHECKSUM_FRAME_452]";
+CM_ SG_ 1106 COCKPIT_GO_ACC_REQUEST "[REPO] [PSA-RE: ACC_RESUME_DRIVING_REQUEST]";
+CM_ SG_ 1106 ACC_PROGRAM_MODE "[REPO] [PSA-RE: ACC_DRIVE_MODE]";
+CM_ SG_ 1106 FRONT_WASH_STATUS "[REPO] [PSA-RE: FRONT_WASHER_STATE]";
+CM_ SG_ 1106 FORCE_ACTIVATION_HAB_CMD "[REPO] [PSA-RE: FARC_AUTHORIZATION_FROM_CABIN]";
+CM_ SG_ 1106 INTER_VEHICLE_TIME_SETPOINT "[REPO] [PSA-RE: INTER_VEHICLE_TIME_SETPOINT]";
+CM_ SG_ 1106 ARC_HABIT_SENSITIVITY "[REPO] [PSA-RE: ARC_SENSITIVITY_LEVEL]";
+CM_ SG_ 1106 ARC_HABIT_ACTIVATION_REQ "[REPO] [PSA-RE: ARC_ACTIVATION_REQUEST]";
+CM_ SG_ 1106 COUNTER "[REPO] [PSA-RE: BSI_FRAME_COUNTER_2]";
+CM_ SG_ 1106 CHECKSUM_CONS_RVV_LVV2 "[REPO] Used to secure the RVV or LVV setpoint sent via the CAN network (signal SPEED_SETPOINT). [PSA-RE: CRUISE_CONTROL_SPEED_LIMITER_SETPOINT_CHECKSUM]";
+CM_ SG_ 1106 BRAKE_ONLY_CMD_BSI "[REPO] [PSA-RE: BRAKE_ONLY_REQUEST_BSI]";
+CM_ SG_ 1106 LVV_ACTIVATION_REQ "[REPO] [PSA-RE: SPEED_LIMITER_ACTIVATION_REQUEST]";
+CM_ SG_ 1106 RVV_ACC_ACTIVATION_REQ "[REPO] [PSA-RE: CRUISE_CONTROL_ACC_ACTIVATION_REQUEST]";
+CM_ SG_ 1106 SPEED_SETPOINT "[REPO] Setpoint or limit: based on the value of the 'requested speed type' bit. [PSA-RE: VEHICLE_SPEED_SETPOINT_OR_LIMIT]";
+CM_ SG_ 1106 LONGITUDINAL_REGULATION_TYPE "[REPO] Defines if the system is in RVV (Vehicle Speed Governor) or LVV (Vehicle Speed Limiter) or ACC (Adaptive Cruise Control) or without regulation. [PSA-RE: LONGITUDINAL_REGULATION_TYPE]";
+CM_ SG_ 1106 TURN_SIGNAL_STATUS "[REPO] [PSA-RE: BLINKERS_STATUS]";
+CM_ SG_ 1106 FRONT_WIPER_STATUS "[REPO] Emitted when the rain sensor is active. [PSA-RE: FRONT_WIPER_STATE]";
+CM_ BO_ 1128 "Firmware CAN ID 0x468. Repo: Dyn3_CMM; PSA-RE: ENGINE_DYNAMIC_DATA_3 (AEE2010.full/HS.IS).";
+CM_ SG_ 1128 STUBBED_SIGNAL_1 "[PSA-RE AEE2010.full/HS.IS] Removed signal, stubbed to a fixed value";
+CM_ SG_ 1128 CREEP_AUTHORIZATION "[PSA-RE AEE2010.full/HS.IS] Creep (idle crawl) authorization";
+CM_ SG_ 1128 P408_Com_bRly3CtlReq "[REPO]";
+CM_ SG_ 1128 RELAY_R3_CONTROL_REQUEST "[PSA-RE AEE2010.full/HS.IS] Request to energize relay R3";
+CM_ SG_ 1128 RELAY_R2_CONTROL_REQUEST "[PSA-RE AEE2010.full/HS.IS] Request to energize relay R2";
+CM_ SG_ 1128 RELAY_R1_CONTROL_REQUEST "[PSA-RE AEE2010.full/HS.IS] Request to energize relay R1";
+CM_ SG_ 1128 GENERATOR_PRODUCTION_FAULT "[PSA-RE AEE2010.full/HS.IS] Generator production fault";
+CM_ SG_ 1128 P347_Alt_uSetPoint "[REPO] [PSA-RE: DCDC_LV_VOLTAGE_SETPOINT]";
+CM_ SG_ 1128 P346_Alt_enumPwrProd "[REPO]";
+CM_ SG_ 1128 GENERATOR_PRODUCTION_STATUS "[PSA-RE AEE2010.full/HS.IS] Generator production status (on/off)";
+CM_ SG_ 1128 BOOST_PRESSURE "[PSA-RE AEE2010.full/HS.IS] Turbocharger boost pressure";
+CM_ SG_ 1128 ELECTRICAL_CONSUMER_ACTIVATION_R "[PSA-RE AEE2010.full/HS.IS] Electrical consumer activation request, for the energy management system";
+CM_ SG_ 1128 P234_Com_stAcvWarn "[REPO] [PSA-RE: CMM_FAULT]";
+CM_ SG_ 1128 P401_Com_stStrtAuth "[REPO]";
+CM_ SG_ 1128 TURBO_TRANSITION_IN_PROGRESS "[PSA-RE AEE2010.full/HS.IS] Turbo transition in progress (single-turbo to twin-turbo mode or vice versa)";
+CM_ SG_ 1128 P400_Com_stDrvTrnTx "[REPO]";
+CM_ SG_ 1128 P244_Com_bSta "[REPO] Starter state";
+CM_ SG_ 1128 P245_Com_stRedBrkPlaus "[REPO] Uncertain redendant brake contact";
+CM_ SG_ 1128 P246_Com_bStaPrt "[REPO] Starter protection";
+CM_ SG_ 1128 P247_Com_stStaFunc "[REPO] CMM DAMP function state";
+CM_ BO_ 1293 "Firmware CAN ID 0x50D. Repo: Dat_ABR; PSA-RE: BRAKE_ABR_STATUS (AEE2010.full/HS.IS).";
+CM_ SG_ 1293 ESP_DISCONNECT_REQUEST "[PSA-RE AEE2010.full/HS.IS] ESP disconnection status requested by a diagnostic tool";
+CM_ SG_ 1293 BRAKE_ASSIST_FAULT_LAMP_REQUEST "[PSA-RE AEE2010.full/HS.IS] Brake assist fault warning lamp activation request";
+CM_ SG_ 1293 STATIC_SLOPE_STATE "[PSA-RE AEE2010.full/HS.IS] Static road slope state (uphill/downhill)";
+CM_ SG_ 1293 P415_Com_stABSSTTReqRaw "[REPO]";
+CM_ SG_ 1293 BRAKE_ECU_POWER_MANAGEMENT_FAULT "[PSA-RE AEE2010.full/HS.IS] Electrical power management fault detected by the brake ECU";
+CM_ SG_ 1293 EMERGENCY_BRAKING_SIGNALIZATION_ "[PSA-RE AEE2010.full/HS.IS] Indicates whether the emergency braking signal function is implemented in the brake ECU";
+CM_ SG_ 1293 BATTERY_VOLTAGE_UC_BRAKE "[PSA-RE AEE2010.full/HS.IS] Battery voltage measured by the brake ECU";
+CM_ SG_ 1293 REAR_RIGHT_WHEEL_SPIN_COUNTER "[PSA-RE AEE2010.full/HS.IS] Free-running rear right wheel speed sensor pulse counter";
+CM_ SG_ 1293 REAR_RIGHT_WHEEL_SPEED_SENSOR_FA "[PSA-RE AEE2010.full/HS.IS] Rear right wheel-speed pulse counter malfunction";
+CM_ SG_ 1293 REAR_LEFT_WHEEL_SPIN_COUNTER "[PSA-RE AEE2010.full/HS.IS] Free-running rear left wheel speed sensor pulse counter";
+CM_ SG_ 1293 REAR_LEFT_WHEEL_SPEED_SENSOR_FAU "[PSA-RE AEE2010.full/HS.IS] Rear left wheel-speed pulse counter malfunction";
+CM_ SG_ 1293 ABS_FAULT_LAMP_REQUEST "[PSA-RE AEE2010.full/HS.IS] ABS fault warning lamp activation request";
+CM_ SG_ 1293 BRAKE_FLUID_LEVEL_ALERT "[PSA-RE AEE2010.full/HS.IS] Brake fluid level alert";
+CM_ SG_ 1293 WORN_BRAKE_PADS_INDICATOR "[PSA-RE AEE2010.full/HS.IS] Brake pad wear indicator";
+CM_ SG_ 1293 P351_Com_bABSIntvActv "[REPO]";
+CM_ SG_ 1293 REF_IN_PROGRESS "[PSA-RE AEE2010.full/HS.IS] Electronic brake force distribution (REF) regulation in progress";
+CM_ SG_ 1293 AUTOMATIC_HAZARD_LIGHTS_BY_UC_BR "[PSA-RE AEE2010.full/HS.IS] Indicates whether the automatic hazard warning lights function is implemented in the brake ECU";
+CM_ SG_ 1293 REF_FAULT_LAMP "[PSA-RE AEE2010.full/HS.IS] Electronic brake force distribution (REF) fault warning lamp activation request";
+CM_ BO_ 1326 "Firmware CAN ID 0x52E. Repo: AUTONOMY_RANGE; PSA-RE: BSI_CABIN_DATA_12 (AEE2010.full/HS.IS).";
+CM_ SG_ 1326 CRUISE_CONTROL_SPEED "[PSA-RE AEE2010.full/HS.IS] speed limiter/cruise control speed setpoint";
+CM_ SG_ 1326 DISTANCE "[PSA-RE AEE2010.full/HS.IS] Mileage before maintenance";
+CM_ SG_ 1326 DISTANCE_TRAVELLED "[PSA-RE AEE2010.full/HS.IS] Rolling distance counter, 0.1 m per bit, wraps after 0xFFFF (6553.5 m); no invalid value, frozen when unknown";
+CM_ SG_ 1326 AUTONOMY_KM "[REPO] [PSA-RE: AUTONOMY]";
+CM_ BO_ 1358 "Firmware CAN ID 0x54E. Repo: BSI_CABIN_DATA_13; PSA-RE: BSI_CABIN_DATA_13 (AEE2010.full/HS.IS).";
+CM_ SG_ 1358 ECO_TIME "[PSA-RE AEE2010.full/HS.IS] ECO time";
+CM_ SG_ 1358 FILTERED_FUEL_LEVEL "[REPO] Filtered fuel level in % from the vehicle; PSA-RE, verified on boot 5947697942259516551. [PSA-RE: FILTERED_FUEL_LEVEL]";
+CM_ SG_ 1358 TOTAL_MILEAGE "[PSA-RE AEE2010.full/HS.IS] Vehicle odometer, 0.1 km per bit; invalid when all bits set";
+CM_ SG_ 1358 ODOMETER_PARTIAL "[PSA-RE AEE2010.full/HS.IS] Partial odometer (trip meter)";
+CM_ BO_ 1362 "Firmware CAN ID 0x552. Repo: DAT4_BSI_AEE2010; PSA-RE: BSI_ODOMETER_DATA (AEE2010.full/HS.IS).";
+CM_ SG_ 1362 P326_Com_ctTmrRst "[REPO] [PSA-RE: TIME_COUNTER_RESET_COUNTER]";
+CM_ SG_ 1362 P015_Com_lTotDst "[REPO] P015: covered distance from dashboard [PSA-RE: ODOMETER]";
+CM_ SG_ 1362 P325_Com_tiEngOff "[REPO] [PSA-RE: VEHICLE_TIME_COUNTER]";
+CM_ BO_ 1390 "Firmware CAN ID 0x56E. Repo: DRIVER; PSA-RE: BSI_CABIN_DATA_14 (AEE2010.full/HS.IS).";
+CM_ SG_ 1390 FREEWHEELING_AUTHORIZATION_BSI "[PSA-RE AEE2010.full/HS.IS] BSI authorization for the freewheeling function";
+CM_ SG_ 1390 FRAME_CHECKSUM_56E "[PSA-RE AEE2010.full/HS.IS] Checksum of frame 0x56E (initial value 0xD)";
+CM_ SG_ 1390 PROCESS_COUNTER_56E "[PSA-RE AEE2010.full/HS.IS] 4-bit rolling process counter of frame 0x56E";
+CM_ SG_ 1390 GAS_PEDAL "[REPO] Max 99.5% [PSA-RE: ACCELERATOR_PEDAL_POSITION]";
+CM_ SG_ 1390 ELECTRIC_COMPRESSOR_CURRENT "[PSA-RE AEE2010.full/HS.IS] Electric compressor current consumption";
+CM_ SG_ 1390 BRAKE_SWITCH2_STUCK_PRESSED_FAUL "[PSA-RE AEE2010.full/HS.IS] Main brake pedal switch 2 stuck-pressed fault";
+CM_ SG_ 1390 DRIVER_SELECTED_DRIVE_MODE "[REPO] Driver-selected drive mode; user-confirmed 2026-10-06, ADR-0062.";
+CM_ SG_ 1390 BRAKE_SWITCH2_STUCK_RELEASED_FAU "[PSA-RE AEE2010.full/HS.IS] Main brake pedal switch 2 stuck-released fault";
+CM_ SG_ 1390 BRAKE_SWITCH1_STUCK_PRESSED_FAUL "[PSA-RE AEE2010.full/HS.IS] Main brake pedal switch 1 stuck-pressed fault";
+CM_ SG_ 1390 BRAKE_SWITCH1_STUCK_RELEASED_FAU "[PSA-RE AEE2010.full/HS.IS] Main brake pedal switch 1 stuck-released fault";
+CM_ SG_ 1390 NEW_SIGNAL_2 "[REPO] [PSA-RE: BRAKE_DIAG_RELEASED_WINDOW_REACHED]";
+CM_ SG_ 1390 NEW_SIGNAL_3 "[REPO] [PSA-RE: BRAKE_DIAG_PRESSED_WINDOW_REACHED]";
+CM_ SG_ 1390 HYBRID_MODE_SETPOINT "[PSA-RE AEE2010.full/HS.IS] Hybrid mode setpoint (EAWD, sport, auto, ZEV)";
+CM_ SG_ 1390 DAYNIGHT_STATUS "[PSA-RE AEE2010.full/HS.IS] Day/night state";
+CM_ SG_ 1390 BRIGHTNESS_SETTING "[REPO] [PSA-RE: BRIGHTNESS]";
+CM_ BO_ 1394 "Firmware CAN ID 0x572. Repo: RESTRAINTS; PSA-RE: BSI_CABIN_DATA_15 (AEE2010.full/HS.IS).";
+CM_ SG_ 1394 DMTR_BATTERY_CURRENT "[PSA-RE AEE2010.full/HS.IS] Battery current measured by the DMTR";
+CM_ SG_ 1394 GEI_NEEDS_GROUP_3 "[PSA-RE AEE2010.full/HS.IS] Group 3 of power reduction needs from the electrical system quality management (GEI)";
+CM_ SG_ 1394 GEI_NEEDS_GROUP_2 "[PSA-RE AEE2010.full/HS.IS] Group 2 of power reduction needs from the electrical system quality management (GEI)";
+CM_ SG_ 1394 IGNITION "[REPO] doesn't turn off straight away";
+CM_ SG_ 1394 AFS_FUNCTION_STATE "[PSA-RE AEE2010.full/HS.IS] Adaptive Frontlight System (AFS) function state";
+CM_ SG_ 1394 NEW_SIGNAL_1 "[REPO] [PSA-RE: BATTERY_RESTART_PREDICTED_VOLTAGE]";
+CM_ SG_ 1394 ENGINE_STOP_IMPACT_SCREEN_INHIBI "[PSA-RE AEE2010.full/HS.IS] Impact detected during engine stop (screen inhibition)";
+CM_ SG_ 1394 STUBBED_SIGNAL_1 "[PSA-RE AEE2010.full/HS.IS] Removed signal, stubbed to a fixed value";
+CM_ SG_ 1394 BATTERY_VOLTAGE_SENSOR_FAULT "[PSA-RE AEE2010.full/HS.IS] 12V battery voltage sensor fault";
+CM_ SG_ 1394 BATTERY_TEMPERATURE_CALC_FAULT "[PSA-RE AEE2010.full/HS.IS] 12V battery internal temperature calculation fault";
+CM_ SG_ 1394 BATTERY_CURRENT_SENSOR_FAULT "[PSA-RE AEE2010.full/HS.IS] 12V battery current sensor fault";
+CM_ SG_ 1394 VEHICLE_CONFIGURATION_STATE "[PSA-RE AEE2010.full/HS.IS] Vehicle configuration state (assembly, factory, inspection, storage/transport, customer)";
+CM_ SG_ 1394 PASSENGER_AIRBAG_INHIBITION_STAT "[PSA-RE AEE2010.full/HS.IS] Passenger airbag real inhibition state";
+CM_ SG_ 1394 POWERTRAIN_STATE_CABIN_SIDE "[PSA-RE AEE2010.full/HS.IS] Powertrain running state, cabin-side signal (engine off, starting, running, stopped in stop-start phase)";
+CM_ SG_ 1394 PASSENGER_SEATBELT "[REPO] [PSA-RE: BELT_BUCKLE_PASSENGER]";
+CM_ SG_ 1394 REVERSE_STATUS "[REPO] Reverse gear engaged (1); PSA-RE 0x572 bit 1.1, same frames as P103_Com_bRevGear on boot 10818081212844440399.";
+CM_ SG_ 1394 DRIVER_SEATBELT "[REPO] [PSA-RE: BELT_BUCKLE_DRIVER]";
+CM_ BO_ 1416 "Firmware CAN ID 0x588. Repo: Dat2_CMM; PSA-RE: ENGINE_DATA (AEE2010.full/HS.IS).";
+CM_ SG_ 1416 P359_SITUATION_VIE "[REPO] [PSA-RE: LIFE_SITUATION]";
+CM_ SG_ 1416 P358_SENS_CHGMT_RAP "[REPO] [PSA-RE: GEAR_CHANGE_DIRECTION]";
+CM_ SG_ 1416 P357_RAP_CIBLE_TRANSMIS "[REPO] [PSA-RE: GEARBOX_TARGET_RATIO_TRANSMITTED]";
+CM_ SG_ 1416 P422_Com_bSyncDlyStSp "[REPO]";
+CM_ SG_ 1416 P425_Com_stVltgSysLd "[REPO]";
+CM_ SG_ 1416 P446_Com_bAuthAdPmp "[REPO]";
+CM_ SG_ 1416 CMM_READINESS_CODE_STATUS "[PSA-RE AEE2010.full/HS.IS] Engine ECU readiness code diagnostic state";
+CM_ SG_ 1416 P366_CoEom_stEngOpm "[REPO]";
+CM_ SG_ 1416 P288_Com_bSVSLmp "[REPO]";
+CM_ SG_ 1416 P338_EnvP_p "[REPO]";
+CM_ SG_ 1416 P414_Com_stSTTFunc "[REPO]";
+CM_ SG_ 1416 P373_CoETS_rTrq "[REPO]";
+CM_ SG_ 1416 P316_FlSys_volFlConsVirt "[REPO]";
+CM_ SG_ 1416 P423_Com_bMMIStSpAvl "[REPO]";
+CM_ SG_ 1416 NEUTRAL_DISPLAY_REQUEST_GSI "[PSA-RE AEE2010.full/HS.IS] Powertrain request to display neutral via the GSI function";
+CM_ SG_ 1416 P424_Com_bMMIClthReq "[REPO]";
+CM_ SG_ 1416 VALVETRONIC_POWER_COMMAND "[PSA-RE AEE2010.full/HS.IS] Valvetronic power command";
+CM_ SG_ 1416 WATER_PUMP_STATE "[PSA-RE AEE2010.full/HS.IS] Water pump state";
+CM_ SG_ 1416 RED_LED_REQUEST "[PSA-RE AEE2010.full/HS.IS] Red LED request, signalling approach of maximum engine speed";
+CM_ SG_ 1416 ORANGE_LED_REQUEST "[PSA-RE AEE2010.full/HS.IS] Orange LED request, signalling approach of maximum engine power";
+CM_ SG_ 1416 P278_Oil_stPSwmp "[REPO]";
+CM_ SG_ 1416 P268_AdPmp_volAddInjStp "[REPO]";
+CM_ SG_ 1416 P275_EngOilLvl "[REPO] [PSA-RE: ENGINE_OIL_LEVEL]";
+CM_ BO_ 1458 "Firmware CAN ID 0x5B2. Repo: Contexte1_5B2; PSA-RE: CONTEXT (AEE2010.full/HS.IS).";
+CM_ SG_ 1458 OUTSIDE_TEMP_SENSOR_DIAG "[PSA-RE AEE2010.full/HS.IS] Outside temperature sensor diagnostic";
+CM_ SG_ 1458 SERVICE_RESET_OK "[PSA-RE AEE2010.full/HS.IS] Service reset acknowledged";
+CM_ SG_ 1458 SCR_LOAD_SHEDDING_REQUEST "[PSA-RE AEE2010.full/HS.IS] SCR system load-shedding request";
+CM_ SG_ 1458 P__Com_stEOBD "[REPO] Pxxx: EOBD relevant errors in the network [PSA-RE: EOBD_INFO_STATUS_BSI]";
+CM_ SG_ 1458 P100_Com_stAddPmpDef "[REPO] P100: Status of additive for FAP";
+CM_ SG_ 1458 P146_Com_tEnvT "[REPO] P146: Environment air temperature";
+CM_ SG_ 1458 TOTAL_ADDITIVE_QUANTITY "[PSA-RE AEE2010.full/HS.IS] Mass of metal additive retained in the particulate filter since commissioning";
+CM_ BO_ 1528 "Firmware CAN ID 0x5F8. Repo: -; PSA-RE: ENGINE_ECU_DATA_19 (AEE2010.full/HS.IS).";
+CM_ SG_ 1528 ICE_LOAD_SHED_REQUEST_GROUP_1 "[PSA-RE AEE2010.full/HS.IS] Electrical network load-shedding request group 1 from the combustion engine ECU";
+CM_ SG_ 1528 SEEM_LOAD_SHED_REQUEST_GROUP_2 "[PSA-RE AEE2010.full/HS.IS] Electrical network load-shedding request group 2 from the energy management system (SEEM)";
+CM_ SG_ 1528 SEEM_LOAD_SHED_REQUEST_GROUP_1 "[PSA-RE AEE2010.full/HS.IS] Electrical network load-shedding request group 1 from the energy management system (SEEM)";
+CM_ SG_ 1528 REAR_EAXLE_LOAD_SHED_REQUEST_GRO "[PSA-RE AEE2010.full/HS.IS] Electrical network load-shedding request group 1 from the rear electric axle unit";
+CM_ SG_ 1528 FRONT_EAXLE_LOAD_SHED_REQUEST_GR "[PSA-RE AEE2010.full/HS.IS] Electrical network load-shedding request group 1 from the front axle unit";
+CM_ BO_ 1554 "Firmware CAN ID 0x612. Repo: HS2_DAT7_BSI_612; PSA-RE: BSI_DATA_3 (AEE2010.full/HS.IS).";
+CM_ SG_ 1554 LPG_PETROL_SWITCH_STATE "[PSA-RE AEE2010.full/HS.IS] LPG/petrol mode push-button state";
+CM_ SG_ 1554 CONFIG_VHL "[REPO] [PSA-RE: VEHICLE_CONFIGURATION_STATE]";
+CM_ SG_ 1554 D_LIGNE_REL_R3 "[REPO] [PSA-RE: RELAY_R3_LINE_DIAGNOSTIC]";
+CM_ SG_ 1554 UB_D_LIGNE_REL_RX "[REPO] [PSA-RE: RELAY_LINE_DIAGNOSTIC_UPDATE_BIT]";
+CM_ SG_ 1554 D_LIGNE_REL_R2 "[REPO] [PSA-RE: RELAY_R2_LINE_DIAGNOSTIC]";
+CM_ SG_ 1554 D_LIGNE_REL_R1 "[REPO] [PSA-RE: RELAY_R1_LINE_DIAGNOSTIC]";
+CM_ SG_ 1554 U_PRED_DEMARRAGE "[REPO] [PSA-RE: STARTING_PREDICTED_VOLTAGE]";
+CM_ SG_ 1554 POS_DEFLEC_MOBILE "[REPO] [PSA-RE: MOBILE_DEFLECTOR_POSITION]";
+CM_ SG_ 1554 INFO_REQ_OLVI_REAR_ACT "[REPO] [PSA-RE: OLVI_REAR_HMI_ACTIVATION_REQUEST]";
+CM_ SG_ 1554 INFO_NIV_CARB "[REPO] [PSA-RE: FUEL_LEVEL]";
+CM_ SG_ 1554 MODE_ECO "[REPO] [PSA-RE: ECO_MODE]";
+CM_ SG_ 1554 MODE_ASR_PLUS_SELECT "[REPO] [PSA-RE: ASR_PLUS_MODE_SELECTED]";
+CM_ SG_ 1554 DEF_FEU_ROUTE_G "[REPO] [PSA-RE: HIGH_BEAM_LEFT_FAULT]";
+CM_ SG_ 1554 DEF_FEU_ROUTE_D "[REPO] [PSA-RE: HIGH_BEAM_RIGHT_FAULT]";
+CM_ SG_ 1554 DEF_FEU_CROISMNT_G "[REPO] [PSA-RE: LOW_BEAM_LEFT_FAULT]";
+CM_ SG_ 1554 DEF_FEU_CROISMNT_D "[REPO] [PSA-RE: LOW_BEAM_RIGHT_FAULT]";
+CM_ SG_ 1554 ETAT_FEUX_CROIST "[REPO] [PSA-RE: LOW_BEAM_STATE]";
+CM_ SG_ 1554 ETAT_FEUX_ROUTE "[REPO] [PSA-RE: HIGH_BEAM_STATE]";
+CM_ SG_ 1554 MODE_CONF_VEH "[REPO] [PSA-RE: VEHICLE_CONFIGURATION_MODE]";
+CM_ SG_ 1554 CDE_CLG_ET_HDC "[REPO]";
+CM_ SG_ 1554 INH_ECLAIRAGE_VIRAGE_DYN "[REPO] [PSA-RE: DYNAMIC_CURVE_LIGHTING_INHIBIT]";
+CM_ SG_ 1554 INH_ECLAIRAGE_AUTOROUTE "[REPO] [PSA-RE: MOTORWAY_LIGHTING_INHIBIT]";
+CM_ SG_ 1554 INH_DIURNE_ECLRGE "[REPO] [PSA-RE: DYNAMIC_LIGHTING_DAYTIME_INHIBIT]";
+BA_DEF_ SG_  "SystemSignalLongSymbol" STRING ;
+BA_DEF_DEF_  "SystemSignalLongSymbol" "";
+BA_ "SystemSignalLongSymbol" SG_ 520 ACTUAL_TORQUE_WITHOUT_GEARBOX_RE "ACTUAL_TORQUE_WITHOUT_GEARBOX_REDUCTION";
+BA_ "SystemSignalLongSymbol" SG_ 773 STEERING_WHEEL_ANGLE_SENSOR_STAT "STEERING_WHEEL_ANGLE_SENSOR_STATUS";
+BA_ "SystemSignalLongSymbol" SG_ 773 STEERING_WHEEL_ANGLE_SENSOR_CALI "STEERING_WHEEL_ANGLE_SENSOR_CALIBRATION";
+BA_ "SystemSignalLongSymbol" SG_ 773 STEERING_WHEEL_ANGLE_SENSOR_ADJU "STEERING_WHEEL_ANGLE_SENSOR_ADJUSTMENT_STATUS";
+BA_ "SystemSignalLongSymbol" SG_ 773 STEERING_WHEEL_ANGLE_SENSOR_FAUL "STEERING_WHEEL_ANGLE_SENSOR_FAULT_CODE";
+BA_ "SystemSignalLongSymbol" SG_ 840 ELECTRICAL_GENERATION_SUPPORT_ST "ELECTRICAL_GENERATION_SUPPORT_STATUS";
+BA_ "SystemSignalLongSymbol" SG_ 845 FARC_DECELERATION_FUNCTION_STATU "FARC_DECELERATION_FUNCTION_STATUS";
+BA_ "SystemSignalLongSymbol" SG_ 845 P088_CutOffForbidden_OR_ESP_STAT "P088_CutOffForbidden_OR_ESP_STATUS_INV";
+BA_ "SystemSignalLongSymbol" SG_ 941 CALIBRATED_LONGITUDINAL_ACCELERA "CALIBRATED_LONGITUDINAL_ACCELERATION";
+BA_ "SystemSignalLongSymbol" SG_ 1042 BRAKE_SWITCH_DIAGNOSTIC_CONDITIO "BRAKE_SWITCH_DIAGNOSTIC_CONDITION";
+BA_ "SystemSignalLongSymbol" SG_ 1042 DYNAMIC_PACK_ACTIVATION_COMPLEME "DYNAMIC_PACK_ACTIVATION_COMPLEMENT";
+BA_ "SystemSignalLongSymbol" SG_ 1128 ELECTRICAL_CONSUMER_ACTIVATION_R "ELECTRICAL_CONSUMER_ACTIVATION_REQUEST";
+BA_ "SystemSignalLongSymbol" SG_ 1293 EMERGENCY_BRAKING_SIGNALIZATION_ "EMERGENCY_BRAKING_SIGNALIZATION_BY_UC_BRAKE";
+BA_ "SystemSignalLongSymbol" SG_ 1293 REAR_RIGHT_WHEEL_SPEED_SENSOR_FA "REAR_RIGHT_WHEEL_SPEED_SENSOR_FAULT";
+BA_ "SystemSignalLongSymbol" SG_ 1293 REAR_LEFT_WHEEL_SPEED_SENSOR_FAU "REAR_LEFT_WHEEL_SPEED_SENSOR_FAULT";
+BA_ "SystemSignalLongSymbol" SG_ 1293 AUTOMATIC_HAZARD_LIGHTS_BY_UC_BR "AUTOMATIC_HAZARD_LIGHTS_BY_UC_BRAKE";
+BA_ "SystemSignalLongSymbol" SG_ 1390 BRAKE_SWITCH2_STUCK_PRESSED_FAUL "BRAKE_SWITCH2_STUCK_PRESSED_FAULT";
+BA_ "SystemSignalLongSymbol" SG_ 1390 BRAKE_SWITCH2_STUCK_RELEASED_FAU "BRAKE_SWITCH2_STUCK_RELEASED_FAULT";
+BA_ "SystemSignalLongSymbol" SG_ 1390 BRAKE_SWITCH1_STUCK_PRESSED_FAUL "BRAKE_SWITCH1_STUCK_PRESSED_FAULT";
+BA_ "SystemSignalLongSymbol" SG_ 1390 BRAKE_SWITCH1_STUCK_RELEASED_FAU "BRAKE_SWITCH1_STUCK_RELEASED_FAULT";
+BA_ "SystemSignalLongSymbol" SG_ 1394 ENGINE_STOP_IMPACT_SCREEN_INHIBI "ENGINE_STOP_IMPACT_SCREEN_INHIBIT";
+BA_ "SystemSignalLongSymbol" SG_ 1394 PASSENGER_AIRBAG_INHIBITION_STAT "PASSENGER_AIRBAG_INHIBITION_STATUS";
+BA_ "SystemSignalLongSymbol" SG_ 1528 REAR_EAXLE_LOAD_SHED_REQUEST_GRO "REAR_EAXLE_LOAD_SHED_REQUEST_GROUP_1";
+BA_ "SystemSignalLongSymbol" SG_ 1528 FRONT_EAXLE_LOAD_SHED_REQUEST_GR "FRONT_EAXLE_LOAD_SHED_REQUEST_GROUP_1";
+VAL_ 757 CITYPARK_DEACTIVATION_CAUSE 0 "No control interruption" 1 "Driver takeover" 2 "Vehicle speed too high" 3 "Angular error too high" 4 "Obstacle at the wheel" 5 "Manoeuvring number too high" 6 "DAE thermal safety cut-off" 7 "Other faults" ;
+VAL_ 757 EPS_STATUS_FOR_CITYPARK 0 "Unavailable" 1 "Available" 2 "Control in progress" 3 "Invalid" ;
+VAL_ 773 STEERING_WHEEL_ANGLE_SOURCE 0 "Estimator" 1 "CAV3" 2 "Integrated CAV3" 3 "other" ;
+VAL_ 773 STEERING_WHEEL_ANGLE_SENSOR_FAUL 0 "No fault, or fault no longer present" 1 "Inconsistency detected by ESP on steering wheel rotation speed information" 2 "Inconsistency detected by ESP on steering-wheel angle info (if sensor state and calibration OK)" 3 "Inconsistency detected by ESP on steering-wheel angle and rotation speed" 12 "Internal faults detected by the steering wheel angle sensor (if Etat_capt_vol and Calibration_vol = 0)" ;
+VAL_ 840 ENGINE_DEGRADED_MODE 0 "Thermal engine normal mode" 1 "Combustion engine performance limitation - level 1" 2 "Combustion engine limitation - level 2" 3 "Combustion engine degraded mode" ;
+VAL_ 840 P134_Com_stEng 7 "RESERVED" 6 "DegradedGO" 5 "GO" 4 "Stopped" 3 "Running" 2 "Starting" 1 "Cut" 0 "Locked" ;
+VAL_ 840 ENGINE_ECU_DYNAMIC_STATUS 0 "Normal mode" 1 "Dynamic mode" 3 "Invalid" ;
+VAL_ 845 HILL_ASSIST_STATUS 0 "No Hill Assist regulation in progress" 1 "Hill Assist hold in progress" 3 "Fault" ;
+VAL_ 845 GEAR_CHANGE_AUTHORIZATION 0 "Shifting not allowed" 1 "Downshift allowed" 2 "Upshift allowed" 3 "Upshift or downshift allowed" ;
+VAL_ 845 FARC_DECELERATION_FUNCTION_STATU 0 "Inhibited" 1 "Waiting" 2 "Active" 3 "Faulty" ;
+VAL_ 845 ASR_PLUS_MODE 0 "ASR+ in ESP OFF mode" 1 "ASR+ normal mode" 2 "ASR+ in snow mode" 3 "ASR+ in mud mode" 4 "ASR+ in sand mode" 5 "Reserved value" 6 "ASR+ selector failure" 7 "ESP ASR+ selector failure" ;
+VAL_ 909 HADC_FAULTY 0 "Nominal" 1 "Low" 2 "Serious" ;
+VAL_ 909 HADC_STATUS 0 "HADC not selected" 1 "HADC on standby" 2 "HADC active" 3 "HADC regulating hydraulic braking" ;
+VAL_ 909 HADC_CLUTCH_CONDITION 0 "No clutch condition active" 1 "Clutch function possible" 2 "Clutch function active" ;
+VAL_ 909 VHL_MVT 0 "Invalid" 1 "Vehicle moving" 2 "Vehicle stopped" 3 "Invalid" ;
+VAL_ 909 VVH_INDISP 0 "Invalid" 1 "Speed information available" 2 "Speed information unavailable" 3 "Invalid" ;
+VAL_ 909 SENS_ROULAGE 0 "Unspecified" 1 "Toward the front" 2 "Toward the rear" 3 "Invalid" ;
+VAL_ 909 VITESSE_VEHICULE_ROUES 65535 "Invalid" ;
+VAL_ 941 EPB_SWITCH_STATE 0 "Button released" 1 "Switch pressed" 2 "Switch faulty and pressed" 3 "Switch faulty and released" 4 "Switch pulled" 5 "Switch faulty and pulled" ;
+VAL_ 941 PARK_BRAKE_FUNCTION_STATUS_HMI 0 "Initialisation" 1 "Parking brake released" 2 "Park brake applied" 3 "Parking brake static locking in progress" 4 "Parking brake in static release" 5 "Park brake static pre-release in progress" 6 "Parking brake static re-tightening in progress" 7 "Dynamic braking in progress" 8 "Parking brake applied at maximum force (long press of the EPB switch)" 15 "Invalid" ;
+VAL_ 941 AUTO_LOCKING_MODE_STATE 0 "Parking brake in automatic-apply mode" 1 "Parking brake in manual-apply mode" 2 "Parking brake in automatic (forced) apply mode" ;
+VAL_ 941 EPB_REAR_LEFT_FORCE_ESTIMATE 0 "Zero force" 1 "Medium force" 2 "Maximum force" 3 "Invalid" ;
+VAL_ 941 EPB_REAR_RIGHT_FORCE_ESTIMATE 0 "Zero force" 1 "Medium force" 2 "Maximum force" 3 "Invalid" ;
+VAL_ 973 BRAKING_IN_PROGRESS 0 "No braking" 1 "Braking in progress (driver action)" 2 "Dynamic braking in progress" 3 "Braking in progress (controlled action)" ;
+VAL_ 973 EASYMOVE_RESTART_INHIBIT_REQUEST 3 "No restart inhibition request" 5 "Restart inhibition requested for EPB locking" 6 "Restart inhibition requested for EPB releasing" ;
+VAL_ 1010 LANE_DEPARTURE 0 "NOT_DEPARTED" 1 "DEPARTED_RIGHT" 2 "DEPARTED_LEFT" ;
+VAL_ 1010 STATUS 0 "UNAVAILABLE" 1 "UNSELECTED" 2 "SELECTED" 3 "AUTHORIZED" 4 "ACTIVE" 5 "DEFECT" 6 "COLLISION" 7 "RESERVED" ;
+VAL_ 1042 MIN_ADDITIVE_LEVEL_REACHED 0 "Invalid data" 1 "Minimum level reached" 2 "Minimum level not reached" 3 "Invalid data" ;
+VAL_ 1042 SLIDING_ROOF_STATE 0 "Sliding roof closed" 1 "Sliding roof half-open / open" 2 "Sliding roof in convertible position" 3 "Fault / invalid" ;
+VAL_ 1042 GEARBOX_PADDLE_INFO 0 "No change" 1 "Gear up" 2 "Gear down" 3 "Invalid" ;
+VAL_ 1042 ADAPTIVE_DAMPING_MODE_REQUEST 0 "Normal mode request" 1 "Dynamic mode request" 2 "Comfort mode requested" ;
+VAL_ 1106 COCKPIT_GO_ACC_REQUEST 0 "VALUE_1" 1 "VALUE_2" ;
+VAL_ 1106 ACC_PROGRAM_MODE 0 "Comfort" 1 "Sport" 2 "Eco" 3 "Reserved" ;
+VAL_ 1106 FRONT_WASH_STATUS 0 "Off" 1 "Wash" ;
+VAL_ 1106 FORCE_ACTIVATION_HAB_CMD 0 "Deactivation" 1 "Activation" ;
+VAL_ 1106 ARC_HABIT_SENSITIVITY 0 "Unused value" 1 "1" 2 "2" 3 "3" 4 "Unused value" 5 "Unused value" 6 "Unused value" 7 "Unused value" ;
+VAL_ 1106 ARC_HABIT_ACTIVATION_REQ 0 "ARC deactivation" 1 "ARC activation" ;
+VAL_ 1106 CHECKSUM_CONS_RVV_LVV2 0 "Most significant nibble of SPEED_SETPOINT is even AND least significant nibble of SPEED_SETPOINT is even" 1 "Most significant nibble of SPEED_SETPOINT is even AND least significant nibble of SPEED_SETPOINT is odd" 2 "Most significant nibble of SPEED_SETPOINT is odd AND least significant nibble of SPEED_SETPOINT is even" 3 "Most significant nibble of SPEED_SETPOINT is odd AND least significant nibble of SPEED_SETPOINT is odd" ;
+VAL_ 1106 BRAKE_ONLY_CMD_BSI 0 "No brake-only command requested by BSI" 1 "Brake-only command requested by BSI" ;
+VAL_ 1106 LVV_ACTIVATION_REQ 0 "No LVV activation request" 1 "LVV activation requested" ;
+VAL_ 1106 RVV_ACC_ACTIVATION_REQ 0 "No RVV/ACC activation request" 1 "RVV/ACC activation requested" ;
+VAL_ 1106 LONGITUDINAL_REGULATION_TYPE 0 "None" 1 "RVV: Vehicle Speed Governor" 2 "LVV: Vehicle Speed Limiter" 3 "ACC: Adaptive Cruise Control" ;
+VAL_ 1106 TURN_SIGNAL_STATUS 0 "Turn signal inactive" 1 "Right turn signal active" 2 "Left turn signal active" 3 "Both turn signals active" ;
+VAL_ 1106 FRONT_WIPER_STATUS 0 "Off" 1 "Front wiper confirmed" 2 "Low speed" 3 "High speed" ;
+VAL_ 1128 GENERATOR_PRODUCTION_STATUS 0 "Off" 1 "On" 6 "Unavailable" 7 "Invalid" ;
+VAL_ 1128 ELECTRICAL_CONSUMER_ACTIVATION_R 1 "No request" 2 "Requested" ;
+VAL_ 1128 P234_Com_stAcvWarn 0 "No fault" 1 "G3 fault" 2 "G4 fault" 3 "Unavailable" ;
+VAL_ 1128 TURBO_TRANSITION_IN_PROGRESS 0 "No active turbo transition" 1 "Single-turbo to twin-turbo mode transition" 2 "Biturbo to monoturbo mode transition" 3 "Invalid" ;
+VAL_ 1293 STATIC_SLOPE_STATE 0 "Low slope" 1 "Steep uphill slope" 2 "high downhill slope" 3 "Slope undefined" ;
+VAL_ 1390 DRIVER_SELECTED_DRIVE_MODE 0 "NORMAL" 1 "SPORT" 2 "ECO" ;
+VAL_ 1390 HYBRID_MODE_SETPOINT 0 "EAWD" 1 "Sport" 2 "Automatic" 3 "ZEV" ;
+VAL_ 1394 GEI_NEEDS_GROUP_3 1 "Need number 6" 2 "Need item 7" 4 "Need number 8" 8 "Need number 9" 16 "Need no. 10 (QRDB GEI)" 32 "Need number 11" 64 "Need number 12" 128 "Need number 13" ;
+VAL_ 1394 GEI_NEEDS_GROUP_2 1 "City Park need level" 2 "Final factory need" 4 "Ground-link safety need" 8 "Need for QRDB GEI 1" 16 "GEI need, number 2" 32 "GEI need, number 3" 64 "Need number 4" 128 "GEI need, number 5" ;
+VAL_ 1394 AFS_FUNCTION_STATE 0 "Off" 1 "Pedestrian area light (DAG)" 2 "Pedestrian area light (DAD)" 3 "Town light" 4 "Adverse weather light (DAG)" 5 "Adverse weather light DAD" 6 "Country light" 7 "Motorway" 8 "Tourist mode" 9 "Invalid" 10 "Invalid" 11 "Invalid" 12 "Invalid" 13 "Invalid" 14 "Invalid" 15 "Invalid" ;
+VAL_ 1394 VEHICLE_CONFIGURATION_STATE 0 "Fitting" 1 "Factory" 2 "Check" 3 "Storage / transport" 4 "Customer (normal)" 5 "After-sales" 6 "Showroom mode" 7 "Invalid" ;
+VAL_ 1394 POWERTRAIN_STATE_CABIN_SIDE 0 "Engine not running" 1 "Engine start in progress" 2 "Engine running" 3 "Engine stopped (Stop & Start stop phase)" ;
+VAL_ 1394 PASSENGER_SEATBELT 0 "Unspecified" 1 "Seatbelt not buckled" 2 "Seatbelt buckled" 3 "Invalid" ;
+VAL_ 1394 DRIVER_SEATBELT 0 "Unspecified" 1 "Seatbelt not buckled" 2 "Seatbelt buckled" 3 "Invalid" ;
+VAL_ 1416 P359_SITUATION_VIE 0 "SVV1" 1 "SVV2" 2 "SVV3" 3 "SVV4" 4 "SVV5" 5 "SVV6" 6 "SVV7" 7 "SVV8" ;
+VAL_ 1416 P358_SENS_CHGMT_RAP 0 "No change" 1 "Upshift" 2 "Downshift" 3 "Gear change OK" ;
+VAL_ 1416 P357_RAP_CIBLE_TRANSMIS 0 "No change" 1 "7" 2 "6" 3 "5" 4 "4" 5 "3" 6 "2" ;
+VAL_ 1458 OUTSIDE_TEMP_SENSOR_DIAG 0 "No fault on the outside temperature sensor" 2 "Outside temperature sensor short-circuited" 3 "External temperature sensor open circuit" ;
+VAL_ 1458 P__Com_stEOBD 0 "No network fault" 1 "Not entered in the ACCESS database" 2 "LIN network failure" 4 "Communication fault with the ECU on the LIN network" 8 "MIL warning lamp network fault" 16 "CAN LS CAR network fault" 32 "ADDGO or body VAN bus 2 network fault" 64 "VAN body network 1 or BSM failure" 128 "CMB or VAN CONF network fault" ;
+VAL_ 1528 ICE_LOAD_SHED_REQUEST_GROUP_1 1 "Fuel pump gauge unit need" 2 "Engine cooling fan need" 4 "Engine sensors need" 8 "Pneumatic MTH need (QRDB)" 16 "Need level 1" 32 "Need for QRDB MTH 2" 64 "Need number 3" 128 "Need number 4" ;
+VAL_ 1528 SEEM_LOAD_SHED_REQUEST_GROUP_2 1 "Anti-stall load-shedding need" 2 "Battery load-shedding need (BRIO)" 4 "Load shedding need (optimisation, empty)" 8 "High load-shedding need" 16 "Medium load-shedding need" 32 "Freezing need" 64 "SEEM need, number 3" 128 "Need no. 4 (QRDB SEEM)" ;
+VAL_ 1528 SEEM_LOAD_SHED_REQUEST_GROUP_1 1 "Battery protection need" 2 "Battery anti-sulphating need" 4 "Battery preparation request for engine-stopped state" 8 "12V battery excessive load dump/charge protection need" 16 "12V battery low-SOC protection need" 32 "Sliding belt need" 64 "Open drivetrain need" 128 "Need number 1" ;
+VAL_ 1528 REAR_EAXLE_LOAD_SHED_REQUEST_GRO 1 "Need for dog-clutch engagement" 2 "Need number 2 (rear right)" 4 "Need number 3" 8 "Need number 4" 16 "Need for QRDB TAR 5" 32 "Need number 6" 64 "Need number 7" 128 "Need number 8" ;
+VAL_ 1528 FRONT_EAXLE_LOAD_SHED_REQUEST_GR 1 "Need number: gearbox stage change" 2 "Need for QRDB TAV 2" 4 "QRDB front need 3" 8 "Need number 4" 16 "Need number 5" 32 "Need level 6" 64 "Need number 7" 128 "Need number 8" ;
+VAL_ 1554 CONFIG_VHL 0 "Fitting" 1 "Factory" 2 "Check" 3 "Storage / transport" 4 "Customer (normal)" 5 "After-sales" 6 "Showroom mode" 7 "Invalid" ;
+VAL_ 1554 D_LIGNE_REL_R3 0 "Unspecified" 1 "No fault / Relay control inactive" 2 "No fault / relay control active" 3 "Short circuit to ground" 4 "Short circuit to +BAT" 5 "OC (over-current)" 6 "Unidentified fault" ;
+VAL_ 1554 D_LIGNE_REL_R2 0 "Unspecified" 1 "No fault / Relay control inactive" 2 "No fault / relay control active" 3 "Short circuit to ground" 4 "Short circuit to +BAT" 5 "OC (over-current)" 6 "Unidentified fault" ;
+VAL_ 1554 D_LIGNE_REL_R1 0 "Unspecified" 1 "No fault / Relay control inactive" 2 "No fault / relay control active" 3 "Short circuit to ground" 4 "Short circuit to +BAT" 5 "OC (over-current)" 6 "Unidentified fault" ;
+VAL_ 1554 POS_DEFLEC_MOBILE 0 "Unspecified" 1 "In position 0" 3 "In position 1" 5 "In position 2" 6 "In maintenance position" ;
+VAL_ 1554 MODE_ECO 0 "Initialization value" 1 "No eco mode" 2 "Eco mode requested" 3 "Invalid" ;
+VAL_ 1554 MODE_ASR_PLUS_SELECT 0 "Normal mode" 1 "Snow mode" 2 "Mud mode" 3 "Sand mode" ;
+VAL_ 1554 MODE_CONF_VEH 0 "Factory" 1 "Showroom mode" 2 "Customer (normal)" ;
+VAL_ 1554 CDE_CLG_ET_HDC 0 "Off" 1 "Left indicator (verified, trip 12)" 2 "Right indicator (verified, trip 12)" 3 "Invalid" ;
+
+
+

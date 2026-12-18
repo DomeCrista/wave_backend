@@ -1,0 +1,95 @@
+//- Adapted from CoolAdmin _default.pug: sidebar/topbar/main and Dashboard 1 cards.
+doctype html
+html(lang='it')
+  head
+    meta(charset='utf-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1')
+    meta(name='theme-color' content='#4272d7')
+    - const pageTitles = {live: 'WAVE · Live', trips: 'WAVE · Storico Viaggi', trip: 'WAVE · Dettaglio viaggio', guide: 'WAVE · Guida', notifications: 'WAVE · Notifiche', assistant: 'WAVE · Assistente', coaching: 'WAVE · Coaching', system: 'WAVE · Sistema', costs: 'WAVE · Costi', maintenance: 'WAVE · Manutenzione', settings: 'WAVE · Impostazioni'}
+    title= pageTitles[pageKind]
+    script(src='/gui/js/theme.js')
+    each href in ['css/font-face.css', 'vendor/fontawesome-7.3.1/css/all.min.css', 'vendor/bootstrap-5.3.8.min.css', 'vendor/css-hamburgers/hamburgers.min.css', 'css/theme.css', 'css/app.css', 'css/wave.css']
+      link(rel='stylesheet' href='/gui/'+href)
+    - const commonScripts = ['/gui/vendor/bootstrap-5.3.8.bundle.min.js','/gui/vendor/chartjs/chart.umd.js-4.5.1.min.js','/gui/js/loading.js','/gui/js/icons.js','/gui/js/shell.js','/gui/js/driving-tile.js','/gui/js/notify-bell.js','/gui/js/pet.js']
+    - const pageScripts = pageKind === 'guide' ? ['/gui/js/guide.js'] : pageKind === 'notifications' ? ['/gui/js/push-client.js','/gui/js/notifications.js'] : pageKind === 'assistant' ? ['/gui/js/layout-grid.js','/gui/js/model-label.js','/gui/js/assistant.js'] : pageKind === 'coaching' ? ['/gui/js/layout-grid.js','/gui/js/coaching.js'] : pageKind === 'system' ? ['/gui/js/layout-grid.js','/gui/js/car208.js','/gui/js/system.js'] : pageKind === 'costs' ? ['/gui/js/layout-grid.js','/gui/js/costs-model.js','/gui/js/costs.js'] : pageKind === 'maintenance' ? ['/gui/js/buildings.js','/gui/js/roadplan.js','/gui/js/city.js','/gui/js/world.js','/gui/js/groundmap.js','/gui/js/car208.js','/gui/js/layout-grid.js','/gui/js/maintenance-model.js','/gui/js/maintenance3d.js','/gui/js/maintenance.js'] : pageKind === 'settings' ? ['/gui/js/settings.js'] : (pageKind === 'trips' || pageKind === 'trip') ? ['/gui/js/buildings.js','/gui/js/roadplan.js','/gui/js/city.js','/gui/js/world.js','/gui/js/drivepath.js','/gui/js/roadgraph.js','/gui/js/osmroads.js','/gui/js/groundmap.js','/gui/js/car208.js','/gui/js/layout-grid.js','/live-model.js','/live-map.js','/gui/js/trip-replay-model.js','/gui/js/static-route.js','/gui/js/maneuvers.js','/gui/js/model-label.js','/gui/js/ai-insight.js','/gui/js/trips.js'] : ['/gui/js/buildings.js','/gui/js/roadplan.js','/gui/js/city.js','/gui/js/world.js','/gui/js/groundmap.js','/gui/js/car208.js','/gui/js/chart.js','/gui/js/layout-grid.js','/gui/js/gauges.js','/live-model.js','/live-map.js','/gui/js/model-label.js','/gui/js/ai-insight.js','/gui/js/live-home.js','/live.js','/gui/js/trip-replay-model.js','/gui/js/static-route.js','/gui/js/maneuvers.js']
+    each src in commonScripts.concat(pageScripts)
+      script(defer src=src)
+  body.app.wave(class=pageKind === 'trip' ? 'trip-detail-page' : (pageKind === 'live' || pageKind === 'guide' || pageKind === 'notifications' || pageKind === 'assistant' || pageKind === 'coaching' || pageKind === 'system' || pageKind === 'costs' || pageKind === 'maintenance' || pageKind === 'settings') ? 'live-page' : undefined)
+    a.visually-hidden-focusable.skip-link(href='#main-content') Vai al contenuto
+    .page-wrapper
+      aside#main-sidebar.menu-sidebar(aria-label='Navigazione principale')
+        .logo
+          a.logo-link(href='/' aria-label='WAVE home')
+            span.logo-mark(aria-hidden='true') W
+            span.logo-text WAVE
+          button.sidebar-close.js-sidebar-toggle(type='button' aria-label='Chiudi menu' aria-controls='main-sidebar')
+            i(class=icon('nav.close') aria-hidden='true')
+        .menu-sidebar__content
+          nav.navbar-sidebar(aria-label='Sezioni')
+            ul.list-unstyled.navbar__list
+              li(class=(pageKind === 'live') ? 'active' : '')
+                a(href='/' aria-current=(pageKind === 'live') ? 'page' : undefined aria-label='Live' data-bs-toggle='tooltip' data-bs-title='Live')
+                  i(class=icon('nav.live') aria-hidden='true')
+                  span Live
+              li(class=(pageKind === 'trips' || pageKind === 'trip') ? 'active' : '')
+                a(href='/trips' aria-current=(pageKind === 'trips' || pageKind === 'trip') ? 'page' : undefined)
+                  i(class=icon('nav.section02') aria-hidden='true')
+                  span Storico Viaggi
+              li(class=pageKind === 'assistant' ? 'active' : '')
+                a(href='/assistant' aria-current=pageKind === 'assistant' ? 'page' : undefined)
+                  i(class=icon('nav.assistant') aria-hidden='true')
+                  span Assistente
+              li(class=pageKind === 'coaching' ? 'active' : '')
+                a(href='/coaching' aria-current=pageKind === 'coaching' ? 'page' : undefined)
+                  i(class=icon('nav.coaching') aria-hidden='true')
+                  span Coaching
+              li(class=pageKind === 'costs' ? 'active' : '')
+                a(href='/costs' aria-current=pageKind === 'costs' ? 'page' : undefined)
+                  i(class=icon('nav.costs') aria-hidden='true')
+                  span Costi
+              li(class=pageKind === 'maintenance' ? 'active' : '')
+                a(href='/maintenance' aria-current=pageKind === 'maintenance' ? 'page' : undefined)
+                  i(class=icon('nav.maintenance') aria-hidden='true')
+                  span Manutenzione
+          nav.navbar-sidebar.navbar-sidebar--footer(aria-label='Altro')
+            ul.list-unstyled.navbar__list
+              li(class=pageKind === 'settings' ? 'active' : '')
+                a(href='/settings' aria-current=pageKind === 'settings' ? 'page' : undefined)
+                  i(class=icon('nav.settings') aria-hidden='true')
+                  span Impostazioni
+              li(class=pageKind === 'notifications' ? 'active' : '')
+                a(href='/notifications' aria-current=pageKind === 'notifications' ? 'page' : undefined)
+                  i(class=icon('nav.notifications') aria-hidden='true')
+                  span Notifiche
+              li(class=pageKind === 'system' ? 'active' : '')
+                a(href='/system' aria-current=pageKind === 'system' ? 'page' : undefined)
+                  i(class=icon('nav.system') aria-hidden='true')
+                  span Sistema
+              li
+                a(href='/debug' aria-label='Debug / Backup' data-bs-toggle='tooltip' data-bs-title='Debug / Backup')
+                  i(class=icon('nav.debug') aria-hidden='true')
+                  span Debug / Backup
+              li(class=pageKind === 'guide' ? 'active' : '')
+                a(href='/guide' aria-current=pageKind === 'guide' ? 'page' : undefined)
+                  i(class=icon('legend.help') aria-hidden='true')
+                  span Guida
+      #wave-page.page-container
+        header.header-desktop
+          .section__content.section__content--p30
+            .container-fluid
+              .header-wrap
+                button#menu-toggle.sidebar-toggle.js-sidebar-toggle(type='button' aria-label='Collassa menu' aria-expanded='true' aria-controls='main-sidebar')
+                  span.sidebar-toggle__bars(aria-hidden='true')
+                span.wave-topbar-title=pageTitles[pageKind]
+                a#notif-bell.notif-bell(href='/notifications' aria-label='Notifiche' data-bs-toggle='tooltip' data-bs-title='Notifiche')
+                  i(class=icon('nav.notifications') aria-hidden='true')
+                  span#notif-badge.notif-badge(hidden aria-live='polite')
+        main#main-content.main-content
+          .section__content.section__content--p30
+            .container-fluid
+              .page-header
+                div
+                  h1=({live: 'Live', trips: 'Storico Viaggi', trip: 'Dettaglio viaggio', guide: 'Guida', notifications: 'Notifiche', assistant: 'Assistente', coaching: 'Coaching', system: 'Sistema', costs: 'Costi', maintenance: 'Manutenzione', settings: 'Impostazioni'})[pageKind]
+                  p.subtitle=({live: 'Telemetria ricevuta · qualità e origine preservate', trips: 'Cerca e consulta i viaggi registrati', trip: 'Percorso, eventi e replay del viaggio selezionato', guide: 'Significato dei nomi del sito e stato di avanzamento', assistant: 'Commenti e previsioni scritti da Gemini: richieste fatte e rimaste', coaching: 'Le tue abitudini di guida contro il tuo solito: cosa migliorare, a che punto sei e il coach a cui chiedere', system: 'Salute del backend: database, disco, memoria, MQTT e code', costs: 'Rifornimenti e costo reale dei viaggi, con il prezzo pagato alla pompa', maintenance: 'Scadenze, interventi e fatture: i componenti da tenere sotto controllo sul modello 3D', settings: 'Preferenze del sito e del backend'})[pageKind]
+              != content
+    .sidebar-backdrop(aria-hidden='true')

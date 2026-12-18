@@ -1,0 +1,5 @@
+// WAVE Next — clima e consumi del viaggio (WI-164, GUI-088): la striscia dei tratti del viaggio col clima acceso.
+.clim-strip { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1px; height: 22px; margin: 10px 0 2px; border-radius: 6px; overflow: hidden; background: var(--surface-3); }
+.clim-strip i { display: block; background: var(--accent); opacity: calc(.1 + var(--v, 0) * .009); }
+.clim-strip i[data-n] { background: var(--faint); opacity: .12; }
+.clim-axis { display: flex; justify-content: space-between; font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }

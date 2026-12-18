@@ -1,0 +1,20 @@
+<section class="m-card live-section" id="maneuver-panel" aria-labelledby="maneuver-title">
+  <div class="live-section-heading maneuver-heading"><div class="maneuver-title-wrap" tabindex="0" aria-describedby="maneuver-hint"><h2 id="maneuver-title"><i data-gui-icon="nav.live" aria-hidden="true"></i> Manovre di guida</h2><p id="maneuver-hint" class="maneuver-hint" role="tooltip">Frenate, accelerazioni, sterzate e strattoni rilevati dall’ESP e inviati a fine manovra, con la traccia di ciò che è successo. Nessun punteggio: le soglie non sono ancora calibrate.</p></div><div class="live-heading-actions"><span class="btn-spinner" id="maneuver-spinner" hidden aria-hidden="true"></span><button class="trip-icon-action" id="maneuver-refresh" title="Aggiorna manovre" aria-label="Aggiorna manovre"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i></button></div></div>
+  <p id="maneuver-status" class="live-feedback subtle" role="status" aria-live="polite">Caricamento manovre…</p>
+  <div class="maneuver-filters" role="group" aria-label="Filtra manovre">
+    <label class="maneuver-filter"><select id="maneuver-filter-type" class="form-select form-select-sm" aria-label="Tipo"><option value="">Tutti i tipi</option></select></label>
+    <label class="maneuver-filter"><select id="maneuver-filter-severity" class="form-select form-select-sm" aria-label="Intensità"><option value="">Tutte le intensità</option></select></label>
+    <button type="button" class="btn btn-sm btn-outline-secondary" id="maneuver-filter-reset" hidden>Azzera filtri</button>
+  </div>
+  <div class="maneuver-layout">
+    <div id="maneuver-list" class="maneuver-list" aria-label="Manovre ricevute"></div>
+    <div class="maneuver-pane" id="maneuver-evidence">
+      <div id="maneuver-detail" aria-live="polite"><div class="maneuver-empty"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i><p class="subtle">Seleziona una manovra per consultare dettaglio e traccia.</p></div></div>
+      <div class="maneuver-trace">
+        <div class="maneuver-tabs" id="maneuver-tabs" role="group" aria-label="Segnale della traccia"></div>
+        <select class="visually-hidden" id="maneuver-channel" aria-label="Segnale della traccia" tabindex="-1"></select>
+        <div class="driving-chart"><canvas id="maneuver-chart" aria-label="Traccia della manovra a 20 Hz" hidden></canvas></div>
+      </div>
+    </div>
+  </div>
+</section>

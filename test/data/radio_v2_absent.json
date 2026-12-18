@@ -1,0 +1,13 @@
+{
+  "schema_version": 2,
+  "power": {
+    "observation": {
+      "absence_reason": "NEVER_OBSERVED"
+    }
+  },
+  "connection": {
+    "observation": {
+      "absence_reason": "NEVER_OBSERVED"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+﻿[
+    {
+        "source":  "https://raw.githubusercontent.com/chartjs/Chart.js/v4.5.1/LICENSE.md",
+        "file":  "chartjs-MIT.txt",
+        "sha256":  "41a84aa2caba645f966a18d9c2056b73e6d3a81d80bc0046bc0011a2634d4cce"
+    },
+    {
+        "source":  "https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/OFL.txt",
+        "file":  "poppins-OFL.txt",
+        "sha256":  "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573"
+    },
+    {
+        "source":  "https://raw.githubusercontent.com/rsms/inter/v4.1/LICENSE.txt",
+        "file":  "inter-OFL.txt",
+        "sha256":  "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+    },
+    {
+        "source":  "https://raw.githubusercontent.com/twbs/bootstrap/v5.3.8/LICENSE",
+        "file":  "bootstrap-MIT.txt",
+        "sha256":  "4620c84ad5ce8602ff65640ed6b7c8b78ebb9e036584f0ebc1ccc88206a4bb51"
+    },
+    {
+        "source":  "https://raw.githubusercontent.com/fullcalendar/fullcalendar/v7.0.2/LICENSE.md",
+        "file":  "fullcalendar-MIT.txt",
+        "sha256":  "000882c713ee4c9729c7eeafbebb04a98a633517c2e95f1258fc488853124df3"
+    },
+    {
+        "source":  "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/7.3.1/LICENSE.txt",
+        "file":  "fontawesome-LICENSE.txt",
+        "sha256":  "20c6f40715a567c97b80f6944beb8bb325835cab47ea7dcab89ee3b8e077eced"
+    },
+    {
+        "source":  "https://raw.githubusercontent.com/Leaflet/Leaflet/v1.9.4/LICENSE",
+        "file":  "leaflet-BSD.txt",
+        "sha256":  "53e8dc25862014e4324741ca18fbe3611e11d42ef69f59f86ea8c5389647d4cb"
+    },
+    {
+        "source":  "https://raw.githubusercontent.com/jonsuh/hamburgers/v1.2.1/LICENSE",
+        "file":  "hamburgers-MIT.txt",
+        "sha256":  "710301aa7e862f7eb7bf464cb81f51f3ecc54da74774e3fedc7418a574bbb214"
+    }
+]

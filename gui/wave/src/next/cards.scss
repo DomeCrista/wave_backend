@@ -1,0 +1,136 @@
+// WAVE Next — griglia a quadrati e standard interno delle schede (ADR-0131, GUI-063 consegna 8).
+// Scala degli spazi, una sola: 4 (etichetta-valore), 8 (tra righe), 12 (tra blocchi e tra schede), 16 (bordo interno).
+// La griglia (grid.js) misura ogni scheda: larghezza naturale (max-content) e altezza a quella larghezza, arrotondate a celle quadrate.
+// Perché la misura sia giusta: dimensioni dei caratteri fisse (niente unità che dipendono dalla larghezza della scheda), testi lunghi che possono andare a capo
+// esclusi dalla larghezza naturale (`contain: inline-size`), intestazioni e valori su una riga.
+
+// ---- griglia ------------------------------------------------------------------------------------------------------------------------------
+// «Personalizza» è un'icona nella barra in alto (desktop.js, mobile.js); in modifica la barra degli strumenti resta in fondo allo schermo, sopra le schede
+.grid-tools { position: sticky; z-index: 45; bottom: 16px; display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 8px 8px 8px 18px; border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--line-2); box-shadow: var(--shadow-l); }
+.grid-tools[hidden] { display: none; }
+.grid-tools__hint { min-width: 0; }
+.icon-btn.edit-btn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-text); }
+body.is-grid-editing .pet, body.is-grid-editing .pet-panel { display: none; }
+.grid { position: relative; overflow-x: clip; overflow-clip-margin: 6px; opacity: 0; transition: opacity .3s; } .grid.is-ready { opacity: 1; }
+.wg { position: absolute; left: 0; top: 0; will-change: transform; }
+// si anima solo ciò che fa l'utente (Personalizza, aggiungi, togli, adatta): i cambi dovuti ai dati arrivano senza far scivolare le schede
+.grid.is-editing .wg, .grid.is-animating .wg { transition: transform .28s var(--ease), width .28s var(--ease), height .28s var(--ease); }
+.wg > * { min-width: 0; }
+// la scheda riempie la sua cella
+.wg > :where(.card, .hero, .wcard, .wrapcard), .wg > .wrapcard > .wtile, .wg > .wrapcard .wtile > .wcard { width: 100%; height: 100%; }
+// misura: larghezza naturale…
+.wg.is-measuring { width: max-content !important; height: auto !important; transition: none !important; }
+.wg.is-measuring > *, .wg.is-measuring .wtile, .wg.is-measuring .wtile > .wcard { width: max-content !important; height: auto !important; }
+// …e altezza a una larghezza data
+.wg.is-measuring-h { height: auto !important; transition: none !important; }
+.wg.is-measuring-h > *, .wg.is-measuring-h .wtile, .wg.is-measuring-h .wtile > .wcard { height: auto !important; }
+.wg.is-manual > .wcard, .wg.is-manual > .wrapcard, .wg.is-manual > .wrapcard > .wtile, .wg.is-manual > .wrapcard .wtile > .wcard { overflow: hidden; }
+.wg .map-card .b-body > .map { flex: 1; min-height: 220px; }
+.wg > .home-hero { min-height: 0; }
+.wg > .wrapcard > .b-card { height: 100%; }
+// niente barre di scorrimento dentro le schede: la griglia non le fa mai più piccole del contenuto
+.wg, .wg * { scrollbar-width: none; } .wg *::-webkit-scrollbar { display: none; }
+
+// ---- standard interno delle schede: i blocchi di blocks.js -----------------------------------------------------------------------------------
+// Scheda (`.b-card`): intestazione in alto, poi il corpo (`.b-body`) che prende lo spazio avanzato. Nel corpo il dato (stat, value) sta al centro;
+// elenchi, coppie, griglie di valori, grafici e stati vuoti crescono, e le righe si dividono l'altezza; la frase (note) sta in alto, il piede (foot) in basso.
+// Le regole valgono per tipo di blocco, non per forma della struttura: una scheda nuova fatta di blocchi è giusta per costruzione.
+.wg .b-card { display: flex; flex-direction: column; gap: 8px; padding: 16px; overflow: hidden; }
+.b-card > .card__head { flex: none; margin: 0; }
+.b-body, .b-slot { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+.b-body { flex: 1 0 auto; }
+:is(.b-body, .b-slot) > :is(.b-list, .b-kv, .b-facts, .b-chart, .b-empty, .b-slot, .b-skel) { flex: 1 0 auto; }
+:is(.b-body, .b-slot) > :is(.b-stat, .b-value) { margin-block: auto; }
+.b-foot { margin-top: auto; } :is(.b-stat, .b-value) ~ .b-foot { margin-top: 0; }
+.b-list, .dl.b-kv { display: flex; flex-direction: column; gap: 0; }
+.b-list > .item, .b-kv > div { flex: 1 0 auto; }
+// righe compatte al minimo: l'aria in più la dà la cella quando è più alta (così la misura minima è il contenuto, non lo spazio intorno)
+.wg .b-list > .item { padding: 6px 4px; min-height: 40px; }
+.wg .b-kv > div { padding: 2px 0; align-items: center; }
+.b-facts { align-content: center; }
+.b-chart { display: flex; flex-direction: column; justify-content: center; gap: 8px; min-width: 0; }
+.b-empty { justify-content: center; padding-block: 12px; }
+.b-stat { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.b-stat__t { min-width: 0; } .b-stat__t strong { display: block; font: 700 1.2rem/1.2 var(--display); } .b-stat__t span { display: block; color: var(--muted); font-size: .82rem; }
+.b-value { font: 600 2.1rem/1.15 var(--display); font-variant-numeric: tabular-nums; } .b-value small { font-size: .5em; font-weight: 600; color: var(--muted); margin-left: 3px; }
+.b-note, .b-foot { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.4; }
+.b-note { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.b-foot strong { color: var(--text); }
+// schede a riga intera (cruscotto, previsione): il contenuto si distribuisce sull'altezza della cella
+.wg[data-kind="full"] > .card { display: flex; flex-direction: column; justify-content: space-between; }
+// barre: colore per tono (ok verde, warn ambra, bad rossa)
+.meter.is-warn > i { background: var(--warn); } .meter.is-bad > i { background: var(--bad); }
+.b-body > .meter { flex: none; }
+// tessere (blocco `kpi`: etichetta, valore, dettaglio): l'aria avanzata si distribuisce — etichetta in alto, valore al centro, dettaglio in basso;
+// la barra (meter), se c'è, resta in fondo
+.wg .tile { display: flex; flex-direction: column; gap: 8px; padding: 16px; min-height: 0; }
+.wg .tile > .kpi { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
+.wg .tile > .meter { flex: none; }
+// testi su una riga: il carattere non si rimpicciolisce mai. Se avanza poco testo: «…»; se ne avanza molto (almeno un terzo) scorre piano avanti e indietro
+// (grid.js `fitText`, classe `mq-on`); con «riduci movimento» resta «…».
+.wg .kpi__label { white-space: nowrap; overflow: hidden; }
+.wg :where(.kpi__value, .b-value, .b-stat__t > *, .card__head h2, .item__main > strong, .item__main > span, .kv dt, .kv dd) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.wg .kpi__value { line-height: 1.15; }
+// anche fuori dalla griglia (tessere della Guida) i valori stanno su una riga con «…»
+.tile .kpi__value { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
+.wg .kv > div > :where(dt, dd) { flex: 0 1 auto; }
+.wg .mq-on { text-overflow: clip !important; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 18px), transparent); }
+.wg .mq-on > .mq { display: inline-block; animation: mq var(--mq-t, 8s) ease-in-out infinite alternate; }
+@keyframes mq { 0%, 16% { transform: translateX(0); } 84%, 100% { transform: translateX(var(--mq-d, 0)); } }
+@media (prefers-reduced-motion: reduce) { .wg .mq-on > .mq { animation: none; } }
+// testi che vanno a capo: non allargano la scheda
+.wg :where(.b-body p, .kpi__sub, .empty, .item__main > span) { contain: inline-size; }
+.b-text { margin: 0; line-height: 1.45; }
+// azioni di una riga (blocco `acts`): sotto il valore, a destra
+.b-acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin-top: 4px; }
+.b-acts .chip { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+// sul telefono una riga con azioni va su due righe: nome e dettaglio sopra, valore e azioni sotto (il nome resta leggibile)
+@media (max-width: 560px) {
+  .item:has(> .item__side .b-acts) { flex-wrap: wrap; }
+  .item:has(> .item__side .b-acts) > .item__side { flex: 1 0 100%; flex-direction: row; justify-content: space-between; align-items: center; }
+  .item__side > .b-acts { margin-top: 0; }
+}
+// tendine nell'intestazione o accanto alle schede della pagina: larghe quanto serve
+.select--sm { width: auto; min-width: 140px; max-width: 220px; min-height: 36px; }
+
+// ---- pagine a griglia: Guida, Manutenzione, Sistema, Assistente (GUI-063 consegna 9) ------------------------------------------------------
+.coach-card .b-text:first-child { font-size: 1.1rem; }
+.coach-goal { color: var(--muted); font-size: .88rem; }
+.card__head > .select--sm { flex: 0 1 180px; min-width: 120px; }
+.coach-card[data-mood="contento"] > .card__head > svg { color: var(--ok); }
+.coach-card[data-mood="preoccupato"] > .card__head > svg { color: var(--bad); }
+.wg .habit .item__main > span { display: block; }
+.donut-row { align-items: center; gap: 16px; }
+.b-value.status-word { font: 700 2.1rem/1.15 var(--display); letter-spacing: .02em; }
+// 3D della manutenzione (tipo `scene`): riempie la scheda, il minimo lo dà il tipo
+.wg .m3d-card .b-chart { justify-content: stretch; }
+.wg .m3d-card .m3d-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.wg .m3d-card .m3d { flex: 1; height: auto; min-height: 0; }
+.wg .m3d-card .row.wrap { margin-top: 0; }
+
+// ---- «Personalizza»: anello sottile, barra compatta con i pulsanti, maniglie discrete -----------------------------------------------------
+.grid.is-dragging .wg { transition: none; } .grid.is-dragging .wg:not(.is-active) { transition: transform .22s var(--ease); }
+.wg.is-active { z-index: 40; opacity: .92; } .wg.is-active > .wcard, .wg.is-active > .wrapcard { box-shadow: var(--shadow-l); }
+.grid__ghost { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 0; }
+.grid__ghost::after { content: ""; display: block; height: 100%; border-radius: var(--r-l); border: 2px dashed var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+// l'anello sta dentro la scheda visibile (mai sul contenitore delle tessere, che è quadrato) e dentro il bordo, così non viene tagliato ai margini della pagina
+.grid.is-editing .wg > .wcard, .grid.is-editing .wg > .wrapcard .wcard { outline: 0; box-shadow: inset 0 0 0 1.5px var(--accent); }
+.grid.is-editing .wg > .wcard::after, .grid.is-editing .wg > .wrapcard .wcard::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: color-mix(in srgb, var(--accent) 4%, transparent); pointer-events: none; z-index: 1; }
+.grid.is-editing .wg > .wcard a, .grid.is-editing .wg > .wrapcard a { pointer-events: none; }
+.wg__bar, .wg__rs { display: none; }
+.grid.is-editing .wg__bar { display: flex; align-items: center; position: absolute; z-index: 5; right: 10px; top: 10px; padding: 3px; gap: 3px; border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--line-2); box-shadow: var(--shadow-m); }
+.wg__name { display: none; }
+.wg__btn { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: var(--surface-3); border: 1px solid transparent; color: var(--text-2); }
+.wg__btn[hidden] { display: none; } .wg__btn svg { width: 1.05em; height: 1.05em; }
+@media (hover: hover) { .wg__btn:hover { background: var(--accent-soft); color: var(--accent-text); } }
+.wg__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.wg__grip { cursor: grab; touch-action: none; background: var(--accent); color: var(--on-accent); } .wg__grip:active { cursor: grabbing; }
+.grid.is-editing .wg__rs { display: block; position: absolute; z-index: 6; touch-action: none; }
+.wg__rs--e { right: 4px; top: 56px; bottom: 30px; width: 12px; cursor: ew-resize; } .wg__rs--s { bottom: 4px; left: 30px; right: 30px; height: 12px; cursor: ns-resize; }
+.wg__rs--e::after, .wg__rs--s::after { content: ""; position: absolute; inset: 0; margin: auto; border-radius: 4px; background: var(--accent); opacity: .75; }
+.wg__rs--e::after { width: 3px; height: 28px; } .wg__rs--s::after { height: 3px; width: 28px; }
+.wg__rs--se { right: 6px; bottom: 6px; width: 20px; height: 20px; border-radius: 7px; cursor: nwse-resize; background: var(--accent); box-shadow: 0 4px 10px -3px color-mix(in srgb, var(--accent) 70%, transparent); }
+.wg__rs--se::after { content: ""; position: absolute; right: 5px; bottom: 5px; width: 8px; height: 8px; border-right: 2px solid var(--on-accent); border-bottom: 2px solid var(--on-accent); border-radius: 0 0 4px 0; }
+@media (prefers-reduced-motion: reduce) { .wg, .grid { transition: none; } }

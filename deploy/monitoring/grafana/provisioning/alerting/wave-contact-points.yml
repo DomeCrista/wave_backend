@@ -1,0 +1,13 @@
+apiVersion: 1
+contactPoints:
+  - orgId: 1
+    name: wave-telegram
+    receivers:
+      - uid: wave-telegram
+        type: telegram
+        disableResolveMessage: false
+        settings:
+          bottoken: $__env{TG_BOT_TOKEN}
+          chatid: "$__env{TG_CHAT_ID}"
+          messagethreadid: "$__env{TG_THREAD_GRAFANA}"
+          message: '{{ template "wave.message" . }}'

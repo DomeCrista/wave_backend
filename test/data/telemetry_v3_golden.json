@@ -1,0 +1,117 @@
+{
+  "schema_version": 3,
+  "device_id": "esp32s3_telem_001",
+  "boot_id": "72623859790382856",
+  "sequence_number": 42,
+  "uptime_ms": "123456",
+  "firmware_version": "0.1.0-dev",
+  "gps": {
+    "latitude": 45.5,
+    "longitude": 9.25,
+    "sats_total": 8,
+    "fix_mode": 2,
+    "fix_valid": true
+  },
+  "can_health": {
+    "frames_received": "1000",
+    "read_errors": "2",
+    "queue_high_watermark": 7
+  },
+  "network_health": {
+    "state": "NETWORK_STATE_PUBLISH",
+    "action_attempts": 20,
+    "action_failures": 3,
+    "publish_attempts": 10,
+    "publish_failures": 1,
+    "last_publish_uptime_ms": "120000",
+    "last_publish_latency_ms": 45
+  },
+  "raw_frames": [
+    {
+      "can_id": 520,
+      "data": "GpAxAAAAAAA=",
+      "age_ms": 100,
+      "observed": true
+    },
+    {
+      "can_id": 757,
+      "age_ms": 4294967295
+    },
+    {
+      "can_id": 773,
+      "age_ms": 4294967295
+    },
+    {
+      "can_id": 781,
+      "data": "AAAAAAAAAAA=",
+      "age_ms": 2500,
+      "observed": true
+    },
+    {
+      "can_id": 840,
+      "age_ms": 4294967295
+    },
+    {
+      "can_id": 909,
+      "age_ms": 4294967295
+    },
+    {
+      "can_id": 941,
+      "age_ms": 4294967295
+    },
+    {
+      "can_id": 973,
+      "age_ms": 4294967295
+    },
+    {
+      "can_id": 1010,
+      "age_ms": 4294967295
+    },
+    {
+      "can_id": 1042,
+      "age_ms": 4294967295
+    },
+    {
+      "can_id": 1293,
+      "age_ms": 4294967295
+    },
+    {
+      "can_id": 1362,
+      "age_ms": 4294967295
+    },
+    {
+      "can_id": 1326,
+      "age_ms": 4294967295
+    },
+    {
+      "can_id": 1390,
+      "data": "nCAAAgAAAA==",
+      "age_ms": 200,
+      "observed": true
+    },
+    {
+      "can_id": 1394,
+      "age_ms": 4294967295
+    },
+    {
+      "can_id": 1416,
+      "age_ms": 4294967295
+    },
+    {
+      "can_id": 1458,
+      "age_ms": 4294967295
+    },
+    {
+      "can_id": 1554,
+      "age_ms": 4294967295
+    },
+    {
+      "can_id": 1106,
+      "age_ms": 4294967295
+    },
+    {
+      "can_id": 1528,
+      "age_ms": 4294967295
+    }
+  ]
+}

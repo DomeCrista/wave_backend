@@ -1,0 +1,113 @@
+<div id="ai-page-bar" class="live-section-nav"></div>
+<p id="ai-message" class="notif-message is-error" role="status" hidden></p>
+<div id="ai-layout" class="layout-grid">
+  <section id="ai-ask" class="m-card layout-card ai-panel ai-ask" aria-labelledby="ai-ask-title">
+    <div class="m-card__header panel-heading"><h2 id="ai-ask-title"><i class="fa-solid fa-robot" aria-hidden="true"></i> Chiedi ai tuoi dati</h2></div>
+    <p class="subtle ai-note">Scrivi una domanda su viaggi, consumi, rifornimenti, spese o manutenzione. L'assistente capisce la domanda, i numeri li calcola il sito dai tuoi dati: a Gemini arriva solo la tua frase.</p>
+    <form id="ai-ask-form" class="ai-ask__form" autocomplete="off">
+      <input id="ai-ask-input" class="form-control" type="text" maxlength="300" enterkeyhint="send" placeholder="Es. Quanto ho speso di benzina a ottobre?" aria-label="Domanda sui tuoi dati">
+      <button id="ai-ask-send" class="m-btn" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Chiedi</button>
+    </form>
+    <div id="ai-ask-chips" class="ai-ask__chips" role="group" aria-label="Domande di esempio"></div>
+    <ol id="ai-ask-log" class="ai-ask__log" aria-live="polite"></ol>
+    <p id="ai-ask-empty" class="empty-state">Nessuna domanda ancora: prova una di quelle sopra.</p>
+  </section>
+  <section id="ai-settings" class="m-card layout-card ai-panel" aria-labelledby="ai-settings-title">
+    <div class="m-card__header panel-heading"><h2 id="ai-settings-title"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Modello e ragionamento</h2></div>
+    <div class="ai-set">
+      <label>Modello <select id="ai-set-model" class="form-select" aria-label="Modello che scrive i commenti"></select></label>
+      <label>Ragionamento <select id="ai-set-thinking" class="form-select" aria-label="Livello di ragionamento"></select></label>
+    </div>
+    <p id="ai-set-note" class="subtle ai-note"></p>
+    <p id="ai-set-message" class="subtle ai-note" role="status"></p>
+    <p class="subtle ai-note">Valgono per i commenti dei viaggi e dei riepiloghi, dalla prossima richiesta. «Chiedi ai tuoi dati» resta sul modello più leggero, senza ragionamento. Più ragionamento = testi più curati ma più lenti.</p>
+  </section>
+  <section id="ai-test" class="m-card layout-card ai-panel" aria-labelledby="ai-test-title">
+    <div class="m-card__header panel-heading"><h2 id="ai-test-title"><i class="fa-solid fa-vial" aria-hidden="true"></i> Test dei modelli</h2></div>
+    <p class="subtle ai-note">Manda una richiesta minuscola a ogni modello per vedere se risponde. Ogni prova conta nella quota di oggi.</p>
+    <div class="ai-set">
+      <label>Ragionamento della prova <select id="ai-test-thinking" class="form-select" aria-label="Ragionamento della prova"></select></label>
+      <button id="ai-test-all" class="m-btn" type="button"><i class="fa-solid fa-vial" aria-hidden="true"></i> Prova tutti i modelli</button>
+    </div>
+    <div class="table-responsive"><table class="table ai-table"><thead><tr><th>Modello</th><th>Esito</th><th></th></tr></thead><tbody id="ai-test-body"></tbody></table></div>
+    <p id="ai-test-empty" class="empty-state" hidden>Nessun modello configurato.</p>
+  </section>
+  <section id="ai-filters" class="m-card layout-card costs-filters" aria-labelledby="ai-filters-title">
+    <header class="m-card__header"><div><h3 id="ai-filters-title" class="m-card__title"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Periodo e modello</h3>
+      <p id="ai-updated" class="m-card__subtitle" role="status"></p></div>
+      <button id="ai-refresh" class="m-btn m-btn--ghost" type="button"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Aggiorna</button></header>
+    <div id="ai-presets" class="costs-presets" role="group" aria-label="Periodo"></div>
+    <label class="costs-group-row">Modello <select id="ai-model-filter" class="form-select" aria-label="Modello"><option value="">Tutti i modelli</option></select></label>
+  </section>
+  <article id="ai-kpi-requests" class="stat-card trip-kpi" aria-label="Richieste al modello"><div class="trip-kpi__body"></div></article>
+  <article id="ai-kpi-success" class="stat-card trip-kpi" aria-label="Tasso di successo"><div class="trip-kpi__body"></div></article>
+  <article id="ai-kpi-errors" class="stat-card trip-kpi" aria-label="Richieste con errore"><div class="trip-kpi__body"></div></article>
+  <article id="ai-kpi-latency" class="stat-card trip-kpi" aria-label="Latenza media"><div class="trip-kpi__body"></div></article>
+  <article id="ai-kpi-input" class="stat-card trip-kpi" aria-label="Token di input"><div class="trip-kpi__body"></div></article>
+  <article id="ai-kpi-output" class="stat-card trip-kpi" aria-label="Token di output"><div class="trip-kpi__body"></div></article>
+  <article id="ai-kpi-quota" class="stat-card trip-kpi" aria-label="Richieste rimaste oggi"><div class="trip-kpi__body"></div></article>
+  <article id="ai-kpi-reset" class="stat-card trip-kpi" aria-label="Azzeramento della quota"><div class="trip-kpi__body"></div></article>
+  <section id="ai-chart-requests" class="m-card layout-card chart-panel">
+    <header class="m-card__header"><div><h3 class="m-card__title"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Richieste e successo</h3>
+      <p class="m-card__subtitle">Riuscite e con errore, con la percentuale di successo</p></div></header>
+    <div class="ai-chart"><canvas id="ai-requests-canvas" role="img" aria-label="Richieste riuscite e con errore nel tempo, con il tasso di successo"></canvas></div>
+    <p class="empty-state ai-empty" hidden>Nessuna richiesta nel periodo scelto.</p>
+  </section>
+  <section id="ai-chart-errors" class="m-card layout-card chart-panel">
+    <header class="m-card__header"><div><h3 class="m-card__title"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Errori per tipo</h3>
+      <p class="m-card__subtitle">Perché una richiesta non è andata a buon fine</p></div></header>
+    <div class="ai-chart"><canvas id="ai-errors-canvas" role="img" aria-label="Errori nel tempo divisi per tipo"></canvas></div>
+    <p class="empty-state ai-empty" hidden>Nessuna richiesta nel periodo scelto.</p>
+  </section>
+  <section id="ai-chart-models" class="m-card layout-card chart-panel">
+    <header class="m-card__header"><div><h3 class="m-card__title"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Richieste per modello</h3>
+      <p class="m-card__subtitle">Quante ne ha ricevute ogni modello della catena</p></div></header>
+    <div class="ai-chart"><canvas id="ai-models-canvas" role="img" aria-label="Richieste nel tempo divise per modello"></canvas></div>
+    <p class="empty-state ai-empty" hidden>Nessuna richiesta nel periodo scelto.</p>
+  </section>
+  <section id="ai-chart-latency" class="m-card layout-card chart-panel">
+    <header class="m-card__header"><div><h3 class="m-card__title"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i> Latenza media</h3>
+      <p class="m-card__subtitle">Tempo medio di risposta delle richieste riuscite</p></div></header>
+    <div class="ai-chart"><canvas id="ai-latency-canvas" role="img" aria-label="Latenza media nel tempo"></canvas></div>
+    <p class="empty-state ai-empty" hidden>Nessuna richiesta nel periodo scelto.</p>
+  </section>
+  <section id="ai-chart-input" class="m-card layout-card chart-panel">
+    <header class="m-card__header"><div><h3 class="m-card__title"><i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i> Token di input per modello</h3>
+      <p class="m-card__subtitle">Quanto testo è stato inviato a ogni modello</p></div></header>
+    <div class="ai-chart"><canvas id="ai-input-canvas" role="img" aria-label="Token di input nel tempo divisi per modello"></canvas></div>
+    <p class="empty-state ai-empty" hidden>Nessuna richiesta nel periodo scelto.</p>
+  </section>
+  <section id="ai-chart-output" class="m-card layout-card chart-panel">
+    <header class="m-card__header"><div><h3 class="m-card__title"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> Token di output per modello</h3>
+      <p class="m-card__subtitle">Testo scritto, ragionamento incluso</p></div></header>
+    <div class="ai-chart"><canvas id="ai-output-canvas" role="img" aria-label="Token di output nel tempo divisi per modello"></canvas></div>
+    <p class="empty-state ai-empty" hidden>Nessuna richiesta nel periodo scelto.</p>
+  </section>
+  <section id="ai-models-panel" class="m-card layout-card ai-panel" aria-labelledby="ai-models-title">
+    <div class="m-card__header panel-heading"><h2 id="ai-models-title"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Quota di oggi per modello</h2></div>
+    <div id="ai-models" data-skeleton-rows="2" class="ai-models"></div>
+    <p id="ai-reset" class="subtle ai-note"></p>
+  </section>
+  <section id="ai-status-panel" class="m-card layout-card ai-panel" aria-labelledby="ai-status-title">
+    <div class="m-card__header panel-heading"><h2 id="ai-status-title"><i class="fa-solid fa-robot" aria-hidden="true"></i> Stato dell'assistente <span id="ai-state" class="m-badge tag">…</span></h2></div>
+    <p id="ai-disabled-note" class="subtle ai-note" hidden>L'assistente è spento: manca <b>WAVECAR_GEMINI_API_KEY</b> nell'ambiente del backend. Senza chiave i report numerici funzionano come sempre.</p>
+    <dl id="ai-facts" class="ai-facts" aria-label="Impostazioni dell'assistente"></dl>
+    <p id="ai-last-error" class="ai-error" hidden></p>
+    <p class="subtle ai-note">Il commento dopo ogni viaggio e la sua copia su Telegram si attivano dalla pagina <a href="/notifications">Notifiche</a>, tra gli eventi automatici. Ogni testo è salvato nel database: non si rigenera se i dati non cambiano.</p>
+  </section>
+  <section id="ai-history-panel" class="m-card layout-card ai-panel" aria-labelledby="ai-history-title">
+    <div class="m-card__header panel-heading"><h2 id="ai-history-title"><i class="fa-solid fa-clock" aria-hidden="true"></i> Ultimi giorni</h2></div>
+    <div class="table-responsive"><table id="ai-history-table" class="table ai-table" hidden><thead><tr id="ai-history-head"></tr></thead><tbody id="ai-history-body" data-skeleton-rows="3"></tbody></table></div>
+    <p id="ai-history-empty" class="empty-state" hidden>Nessuna richiesta fatta finora.</p>
+  </section>
+  <section id="ai-errors-panel" class="m-card layout-card ai-panel" aria-labelledby="ai-errors-title">
+    <div class="m-card__header panel-heading"><h2 id="ai-errors-title"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Ultimi errori</h2></div>
+    <ul id="ai-error-list" data-skeleton-rows="3" class="ai-recent" aria-label="Ultime richieste non riuscite"></ul>
+    <p id="ai-errors-empty" class="empty-state" hidden>Nessun errore nel periodo scelto.</p>
+  </section>
+  <section id="ai-recent-panel" class="m-card layout-card ai-panel" aria-labelledby="ai-recent-title">
+    <div class="m-card__header panel-heading"><h2 id="ai-recent-title"><i class="fa-solid fa-bell" aria-hidden="true"></i> Ultimi commenti</h2></div>
+    <ul id="ai-recent" data-skeleton-rows="3" class="ai-recent" aria-label="Ultimi commenti scritti"></ul>
+    <p id="ai-recent-empty" class="empty-state" hidden>Nessun commento scritto finora: compaiono qui dopo il primo viaggio concluso.</p>
+  </section>
+</div>

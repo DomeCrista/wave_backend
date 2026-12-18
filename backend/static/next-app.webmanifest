@@ -1,0 +1,33 @@
+{
+  "id": "/next/app/",
+  "name": "WAVE Next · la tua 208",
+  "short_name": "WAVE",
+  "description": "Stato dell'auto, Live, viaggi, costi e assistente",
+  "lang": "it",
+  "start_url": "/next/app/",
+  "scope": "/next/app/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0e11",
+  "theme_color": "#0a0e11",
+  "icons": [
+    {
+      "src": "/gui/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/gui/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/gui/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

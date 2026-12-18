@@ -1,0 +1,35 @@
+.pio
+.venv/
+__pycache__/
+*.py[cod]
+.vscode/.browse.c_cpp.db*
+.vscode/c_cpp_properties.json
+.vscode/launch.json
+.vscode/ipch
+deprecated/firmware/include/NetworkConfig.local.h
+config/mqtt.local.json
+config/mqtt-ca.local.pem
+config/device-visibility.local.json
+*.pre-wi040-*.sqlite3
+*.pre-wi042-*.sqlite3
+
+# Runtime data and shell caches stay local, including SQLite WAL sidecars.
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+Microsoft/Windows/PowerShell/
+
+# Isolated CoolAdmin provenance/build verification (GUI-001).
+.tmp/gui-001-*/
+.tmp/gui-001-*.json
+gui/cooladmin-upstream/node_modules/
+gui/wave/node_modules/
+.tmp/gui-003-*/
+.tmp/gui-024-*/
+
+# OpenStreetMap extract and the road cells made from it (WI-130): downloaded and rebuilt locally, never committed.
+osm/
+
+# 3D kit sources supplied by the user (1.4 GB): gui/wave/build-city-model.mjs converts them into backend/static/gui/models/city.bin (ADR-0100).
+3dModel/
+tile-cache/

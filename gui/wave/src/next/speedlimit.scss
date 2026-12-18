@@ -1,0 +1,82 @@
+// WAVE Next — limiti di velocità dalla telecamera (WI-173, GUI-097): cartello rotondo (scheda e cockpit) e fasce dell'eccesso.
+.sl-sign {
+  --sl: 44px;
+  flex: none; display: inline-grid; place-items: center; width: var(--sl); height: var(--sl); border-radius: 50%;
+  background: #fff; color: #111; border: calc(var(--sl) * .12) solid #d4202a; box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+  font: 800 calc(var(--sl) * .4)/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -.02em;
+}
+.sl-sign--sm { --sl: 26px; box-shadow: none; }
+// il numero resta nero anche dentro righe e sottotitoli che colorano gli span di grigio (contrasto sul cartello bianco)
+.sl-sign .sl-sign__n { color: #111; }
+// fine del limite: bianco con la barra diagonale nera, come il cartello; nessun cartello o telecamera ferma: grigio
+.sl-sign[data-kind="end"] { border-color: #222; background: linear-gradient(135deg, #fff 44%, #222 44%, #222 56%, #fff 56%); }
+.sl-sign[data-kind="none"], .sl-sign[data-kind="fault"] { border-color: #8a949b; background: #e4e8ea; opacity: .75; }
+.sl-sign[data-kind="fault"]::after { content: "?"; color: #4d575d; }
+.sl-signbox { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; }
+.sl-signbox[hidden] { display: none; }
+.sl-sign__cap { font-size: 10px; line-height: 1.1; white-space: nowrap; color: var(--faint); }
+.sl-row { display: inline-flex; align-items: center; gap: 10px; }
+.sl-bands .sl-band--up_to_10, .legend i.sl-band--up_to_10 { background: var(--warn); }
+.sl-bands .sl-band--10_40, .legend i.sl-band--10_40 { background: var(--bad); }
+.sl-bands .sl-band--over_40, .legend i.sl-band--over_40 { background: color-mix(in srgb, var(--bad) 60%, #000); }
+.legend i.sl-band--up_to_10, .legend i.sl-band--10_40, .legend i.sl-band--over_40 { display: inline-block; height: 8px; width: 8px; border-radius: 50%; }
+// pillola orizzontale (GUI-099): cartello a sinistra, didascalia e chip accanto
+.sl-signbox--row { flex-direction: row; align-items: center; gap: 8px; }
+.sl-signbox__txt { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.sl-signbox--row .sl-chip { align-items: flex-start; gap: 3px; }
+
+// ---- GUI-099: chip del cockpit, scheda «Limite corrente» della Live e «Limiti» del Replay -------------------------------------------------
+.sl-sign--lg { --sl: 84px; }
+.sl-chip { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.sl-chip:empty, .sl-chip:not(:has(> :not([hidden]))) { display: none; }
+.sl-chip__m, .sl-chip__n { font-weight: 700; line-height: 1.25; white-space: nowrap; padding: 1px 7px; border-radius: 99px; font-variant-numeric: tabular-nums; }
+.sl-chip__m[hidden], .sl-chip__n[hidden] { display: none; }
+.sl-chip__m[data-level="warn"] { background: var(--warn); color: #1d1300; }
+.sl-chip__m[data-level="bad"] { background: var(--bad); color: #fff; }
+.sl-chip__m[data-level="doubt"] { background: rgba(255, 255, 255, .18); color: inherit; }
+.sl-chip__n { background: rgba(0, 0, 0, .45); color: #fff; font-weight: 600; }
+
+.sl-live { display: grid; gap: 12px; min-width: 0; }
+.sl-live__main { display: flex; align-items: center; gap: 18px; min-width: 0; }
+.sl-live__now { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sl-live__k { font-size: .78rem; font-weight: 600; color: var(--muted); }
+.sl-live__vv { display: flex; align-items: baseline; gap: 6px; }
+.sl-live__v { font: 800 2.4rem/1.1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.sl-live__u { color: var(--muted); font-weight: 600; }
+.sl-live__m { font-weight: 700; line-height: 1.3; color: var(--text-2); transition: color .4s var(--ease); }
+.sl-live__m[data-level="warn"] { color: var(--warn); }
+.sl-live__m[data-level="bad"] { color: var(--bad); }
+.sl-live__m[data-level="doubt"], .sl-live__m[data-level="none"] { color: var(--muted); }
+.sl-live__msg { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.4; }
+.sl-live__msg[hidden] { display: none; }
+.sl-live__next { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--r-m, 12px); background: var(--surface-2); border: 1px dashed var(--line-2); min-width: 0; }
+.sl-live__next[hidden] { display: none; }
+.sl-live__next > .icon, .sl-live__next > svg { flex: none; color: var(--muted); }
+.sl-live__nt { display: flex; flex-direction: column; gap: 1px; min-width: 0; font-weight: 600; line-height: 1.3; }
+.sl-live__nt small { font-weight: 500; color: var(--muted); font-size: .76rem; }
+// barra della velocità rispetto al limite: tacca sul limite e fascia chiara della tolleranza
+.sl-gauge { position: relative; height: 10px; border-radius: 99px; background: var(--surface-3); overflow: visible; }
+.sl-gauge__fill { position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); border-radius: inherit; background: var(--accent); transition: background-color .4s var(--ease); }
+.sl-gauge__tol { position: absolute; top: 0; bottom: 0; left: var(--l, 0%); width: var(--w, 0%); background: var(--warn-soft); }
+.sl-gauge__mark { position: absolute; top: -4px; bottom: -4px; left: var(--l, 0%); width: 3px; margin-left: -1.5px; border-radius: 2px; background: #d4202a; box-shadow: 0 0 0 1.5px var(--surface); }
+.sl-gauge.is-unknown .sl-gauge__mark, .sl-gauge.is-unknown .sl-gauge__tol { display: none; }
+.sl-gauge.is-unknown .sl-gauge__fill, .sl-gauge[data-level="doubt"] .sl-gauge__fill, .sl-gauge[data-level="none"] .sl-gauge__fill { background: var(--faint); }
+.sl-gauge[data-level="warn"] .sl-gauge__fill { background: var(--warn); }
+.sl-gauge[data-level="bad"] .sl-gauge__fill { background: var(--bad); }
+// striscia dei limiti del Replay: un tratto per limite, sopra i tratti oltre, la testina al cursore
+.sl-stripbox { position: relative; padding-top: 2px; }
+.sl-stripbox[hidden] { display: none; }
+.sl-strip { position: relative; height: 22px; border-radius: 6px; background: var(--surface-3); overflow: hidden; cursor: pointer; }
+.sl-strip__seg { position: absolute; top: 0; bottom: 0; display: grid; place-items: center; background: var(--surface-2); border-right: 1px solid var(--line-2);
+  font: 700 .7rem/1 var(--display); font-style: normal; color: var(--text-2); overflow: hidden; }
+.sl-strip__seg.is-none { background: repeating-linear-gradient(135deg, transparent 0 4px, var(--line) 4px 6px); }
+.sl-strip__over { position: absolute; bottom: 0; height: 5px; min-width: 2px; }
+.sl-strip__over.sl-band--up_to_10 { background: var(--warn); }
+.sl-strip__over.sl-band--10_40 { background: var(--bad); }
+.sl-strip__over.sl-band--over_40 { background: color-mix(in srgb, var(--bad) 60%, #000); }
+.sl-strip__head { position: absolute; top: -2px; bottom: -2px; left: 0; width: 2px; margin-left: -1px; background: var(--text); border-radius: 1px; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .sl-live__m, .sl-gauge__fill { transition: none; } }
+// larghezza naturale: cartello grande, velocità e margine su una riga (la griglia misura la scheda a contenuto minimo)
+.sl-live { min-width: min(300px, 100%); }
+.sl-live__m, .sl-live__k { white-space: nowrap; }
+@container (max-width: 300px) { .sl-sign--lg { --sl: 64px; } .sl-live__v { font-size: 2rem; } .sl-live__main { gap: 12px; } }

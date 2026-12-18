@@ -1,0 +1,9 @@
+.git
+.pio
+.venv
+**/__pycache__
+*.sqlite3*
+gui/*/node_modules
+deprecated
+exports
+test

@@ -1,0 +1,7 @@
+{
+  "source": "wave_test/proto/driving_v3.proto",
+  "sha256": "cca7824e86ae43b95df9e5205a4ce0cc106f8d56f68a5361f825c85071e52671",
+  "schema_version": 3,
+  "transport": "QoS0 RAM/PSRAM, topic driving/maneuvers",
+  "verified_on": "2026-11-04"
+}

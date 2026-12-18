@@ -1,0 +1,39 @@
+# Prometheus dello stack in <stack-dir> (WI-148, ADR-0134). Sorgente versionata: copiare in <stack-dir>\monitoring\ (DEPLOYMENT §9).
+# Tutti i target sono nella rete interna del compose: nessuno è pubblicato sull'host né dietro Caddy.
+global:
+  scrape_interval: 15s
+  scrape_timeout: 10s
+  evaluation_interval: 30s
+
+scrape_configs:
+  - job_name: wave-backend
+    static_configs:
+      - targets: ["backend:9464"]
+
+  - job_name: caddy
+    static_configs:
+      - targets: ["caddy:9180"]
+
+  - job_name: cadvisor
+    scrape_interval: 30s
+    static_configs:
+      - targets: ["cadvisor:8080"]
+    metric_relabel_configs:
+      # solo i container con nome (lo stack), non le cgroup di sistema della VM di Docker
+      - source_labels: [name]
+        regex: ""
+        action: drop
+
+  - job_name: node
+    scrape_interval: 30s
+    static_configs:
+      - targets: ["node-exporter:9100"]
+
+  - job_name: grafana
+    metrics_path: /grafana/metrics
+    static_configs:
+      - targets: ["grafana:3000"]
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

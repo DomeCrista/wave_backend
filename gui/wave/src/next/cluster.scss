@@ -1,0 +1,329 @@
+// WAVE Next — cockpit (GUI-076, integrato in GUI-078, schermo di bordo in GUI-080, `cluster.js`): un oggetto scuro in ogni tema e stile, con la sua
+// cornice, senza la scheda attorno. Colori della scena dello stile (--hero-*). Una sola unità (--u) per testi, pedali, volante e controlli, che
+// segue la larghezza del contenitore (scheda o schermo intero), non della finestra; i testi non scendono sotto gli 11 px.
+.cl-card .b-body { container: cl / inline-size; }
+.cl-full { container: cl / size; } // a schermo intero anche l'altezza è nota: le misure seguono lo schermo vero (cqh), non `vh` (su iOS sbaglia con le barre visibili)
+// la scheda non si vede: resta il cockpit, con il titolo solo per i lettori di schermo (in «Personalizza» il nome sta nella barra della griglia)
+:root .cl-card.b-card.wcard.card { padding: 0; gap: 0; background: transparent; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; overflow: visible; }
+.cl-card > .card__head { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cl-card .b-body { gap: 0; display: flex; flex-direction: column; }
+// la scheda riempie la cella della griglia (GUI-081): se in «Personalizza» la cella è più alta del contenuto, lo spazio in più va metà alla scena
+// e metà alla mappa (le due righe si allungano insieme); misurata senza altezza resta alla sua misura naturale
+.cl-card .cl { flex: 1 1 auto; grid-template-rows: auto auto; grid-template-areas: "top" "map"; }
+
+.cl {
+  --cl-ink: #eef4f7; --cl-dim: rgba(238, 244, 247, .68); --cl-faint: rgba(238, 244, 247, .5); --cl-line: rgba(255, 255, 255, .1);
+  --cl-glass: rgba(6, 10, 13, .66); --cl-shade: rgba(3, 7, 10, .8); --cl-live: #5fd7a6;
+  --cl-fade: 72px; // fascia in cui scena e mappa si sovrappongono e si dissolvono l'una nell'altra
+  --cl-map-hue: 154deg; // tinta della mappa «a tema»: seppia (≈38°) ruotata verso il colore della scena dello stile
+  --u: clamp(10px, calc(.55cqw + 6px), 14px);
+  --cl-lbl: max(11px, var(--u)); --cl-pad: calc(var(--u) * 1.4);
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; grid-template-areas: "top" "map" "tr";
+  border-radius: var(--r-l); overflow: hidden; isolation: isolate; color: var(--cl-ink);
+  background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--scene-glow-a) 10%, #070b0e) 0%, #05080a 72%);
+  box-shadow: 0 24px 48px -32px rgba(0, 0, 0, .7);
+}
+// cornice: un filo di luce sopra tutto, come il vetro di un display
+.cl::after { content: ""; position: absolute; inset: 0; z-index: 6; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), inset 0 1px 0 rgba(255, 255, 255, .06); }
+:root[data-skin="c"] .cl { --cl-map-hue: -38deg; }
+:root[data-skin="e"] .cl, :root[data-skin="f"] .cl, :root[data-skin="g"] .cl { --cl-map-hue: 176deg; }
+:root[data-skin="j"] .cl { --cl-map-hue: 152deg; }
+
+// ---- parte alta: la scena e, sopra, gli strumenti --------------------------------------------------------------------------------------------
+.cl-top {
+  grid-area: top; position: relative; display: grid; min-height: calc(clamp(300px, 34cqw, 480px) + var(--cl-fade)); // la fascia della dissolvenza si aggiunge: gli strumenti non perdono spazio
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr) auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "bar bar bar bar bar" "speed brake . gas rpm" "speed brake steer gas rpm";
+  column-gap: calc(var(--u) * 1.2); padding: calc(var(--u) * 1.1) var(--cl-pad) var(--cl-fade);
+}
+.cl-top > :not(.cl-view) { position: relative; z-index: 2; pointer-events: none; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); } // valori leggibili anche sulla strada chiara
+// la scena va da bordo a bordo e scende nella fascia della dissolvenza (il riempimento della griglia sta fuori dalla sua area)
+.cl-view { grid-area: 1 / 1 / -1 / -1; position: relative; margin: calc(var(--u) * -1.1) calc(-1 * var(--cl-pad)) calc(-1 * var(--cl-fade)); min-height: 0; z-index: 0; }
+// ombre laterali: gli strumenti si leggono sulla scena senza cornici
+.cl-view::before, .cl-view::after { content: ""; position: absolute; top: 0; bottom: 0; width: 32%; z-index: 1; pointer-events: none; }
+.cl-view::before { left: 0; background: linear-gradient(90deg, var(--cl-shade) 28%, transparent); }
+.cl-view::after { right: 0; background: linear-gradient(270deg, var(--cl-shade) 28%, transparent); }
+.cl-view__3d { position: absolute; inset: 0; opacity: 0; transition: opacity .8s var(--ease);
+  // dissolvenza con la mappa (GUI-079): la scena svanisce nella fascia dove la mappa compare, niente linea fra i due
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - var(--cl-fade)), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - var(--cl-fade)), transparent); }
+.cl-view__3d.is-ready { opacity: 1; }
+.cl-view__3d canvas { width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.cl-view__3d[data-state="unavailable"] { opacity: 1; display: grid; place-items: center; }
+.cl-view__3d[data-state="unavailable"]::after { content: "Il 3D non è disponibile su questo dispositivo"; font-size: var(--cl-lbl); color: var(--cl-dim); }
+
+// riga di stato e pillole: stesso vetro, stessa altezza, stesso testo
+.cl-bar { grid-area: bar; display: flex; align-items: center; justify-content: space-between; gap: var(--u); min-height: calc(var(--u) * 2.6); }
+.cl-bar > * { pointer-events: auto; }
+.cl-bar__end { display: flex; align-items: center; gap: calc(var(--u) * .5); }
+.cl-status, .cl-lane { display: inline-flex; align-items: center; gap: calc(var(--u) * .55); min-width: 0; height: calc(var(--u) * 2.4); padding: 0 calc(var(--u) * .9);
+  border-radius: 999px; background: var(--cl-glass); border: 1px solid var(--cl-line); font-size: var(--cl-lbl); line-height: 1; color: var(--cl-dim);
+  white-space: nowrap; text-shadow: none; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.cl-status strong { font-weight: 650; color: var(--cl-ink); }
+.cl-status span { font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; }
+.cl-status span:empty { display: none; }
+.cl-status__dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--cl-faint); }
+.cl-status[data-tone="live"] .cl-status__dot { background: var(--cl-live); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cl-live) 22%, transparent); }
+.cl-status[data-tone="play"] .cl-status__dot { background: var(--hero-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--hero-accent) 22%, transparent); }
+.cl-status[data-tone="pause"] .cl-status__dot { background: var(--cl-dim); }
+@media (prefers-reduced-motion: no-preference) { .cl-status[data-tone="live"] .cl-status__dot { animation: cl-beat 2.4s ease-in-out infinite; } }
+@keyframes cl-beat { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--cl-live) 0%, transparent); } }
+
+// spia delle corsie: in mezzo alla riga di stato
+.cl-lane { grid-row: 1; grid-column: 2 / 5; justify-self: center; align-self: center; max-width: 100%; }
+.cl-lane.is-empty { visibility: hidden; } // tiene il posto: la scheda non cambia altezza
+.cl-lane__t { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.cl-lane__ic { flex: none; width: calc(var(--u) * 1.7); height: calc(var(--u) * 1.3); fill: none; stroke-width: 2.6; stroke-linecap: round; }
+.cl-lane__ic path { stroke: rgba(255, 255, 255, .28); stroke-dasharray: 3 3; transition: stroke .3s; }
+.cl-lane__ic path.is-on { stroke: var(--hero-accent); stroke-dasharray: none; }
+
+// strumenti ad arco: dentro, le misure seguono la larghezza dello strumento (cqw del contenitore «dial»)
+.cl-dial { position: relative; width: 100%; max-width: calc(var(--u) * 22); aspect-ratio: 300 / 250; align-self: center; justify-self: center; container: dial / inline-size; }
+.cl-dial--speed { grid-area: speed; } .cl-dial--rpm { grid-area: rpm; }
+.cl .cp-arc__track { stroke: var(--cl-line); }
+.cl .cp-arc__val { stroke: var(--hero-accent); transition: stroke .3s; }
+.cl .cp-arc__val[data-zone="mid"] { stroke: var(--hero-warn); } .cl .cp-arc__val[data-zone="hi"] { stroke: var(--hero-bad); }
+.cl .cp-arc__tick { fill: var(--cl-faint); font-size: 15px; }
+.cl-dial__in { position: absolute; left: 0; right: 0; top: 52%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; }
+.cl-dial__n { font: 800 22cqw/.9 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; transition: opacity .3s; text-shadow: 0 2px 18px rgba(0, 0, 0, .5); }
+.cl-dial__u { margin-top: 1.6cqw; font-size: max(11px, 5cqw); font-weight: 600; color: var(--cl-dim); }
+.cl-dial__sub { position: absolute; left: 16%; right: 16%; bottom: 0; display: flex; justify-content: center; }
+.cl-stat { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.cl-stat__v { display: flex; align-items: baseline; gap: 1.6cqw; }
+.cl-stat__v strong { font: 700 max(13px, 8cqw)/1.1 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cl-stat__u { font-size: max(11px, 4.4cqw); color: var(--cl-dim); white-space: nowrap; }
+.cl-stat__s { font-size: max(11px, 4.2cqw); color: var(--cl-faint); white-space: nowrap; }
+.cl-gear { display: flex; flex-direction: column; align-items: center; }
+.cl-gear__n { font: 800 max(16px, 11cqw)/1 var(--display); color: var(--hero-accent); min-width: 1.4ch; text-align: center; }
+// strumento piccolo: via le scale e la riga di spiegazione, restano numero, unità e valore
+@container dial (max-width: 230px) { .cl .cp-arc__tick { display: none; } }
+@container dial (max-width: 200px) { .cl-dial--speed .cl-stat__s { display: none; } }
+.cl.is-stale .cl-dial__n, .cl.is-stale .cl-stat__v strong, .cl.is-stale .cl-pedal__v { opacity: .45; }
+
+// pedali: barre verticali accanto agli strumenti, si riempiono dal basso; valore e nome sotto, come negli strumenti
+.cl-pedal { align-self: center; display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * .7); min-width: calc(var(--u) * 4.6); }
+.cl-pedal--brake { grid-area: brake; } .cl-pedal--gas { grid-area: gas; }
+.cl-pedal__bar { position: relative; width: max(8px, calc(var(--u) * .7)); height: calc(var(--u) * 11); border-radius: 99px; overflow: hidden; background: var(--cl-line); }
+.cl-pedal__bar > i { position: absolute; left: 0; right: 0; bottom: 0; height: var(--h, 0%); border-radius: inherit; background: var(--cl-ink); }
+.cl-pedal--gas .cl-pedal__bar > i { background: var(--hero-accent); box-shadow: 0 0 12px var(--hero-accent); }
+.cl-pedal__bar.is-warn > i { background: var(--hero-warn); } .cl-pedal__bar.is-bad > i { background: var(--hero-bad); }
+.cl-pedal__bar.is-lamp > i { background: var(--hero-bad); opacity: .45; }
+.cl-pedal__txt { display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+.cl-pedal__v { font: 700 calc(var(--u) * 1.45)/1.1 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cl-pedal__v.is-word { font-size: max(12px, calc(var(--u) * 1.05)); font-family: inherit; font-weight: 650; }
+.cl-pedal__s { font-size: var(--cl-lbl); color: var(--cl-faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cl-pedal__s:empty { display: none; }
+.cl-pedal__k { font-size: var(--cl-lbl); font-weight: 600; color: var(--cl-dim); white-space: nowrap; }
+.cl-short { display: none; }
+
+// volante: arco sotto l'auto, sopra la fascia della mappa
+.cl-steer { grid-area: steer; justify-self: center; align-self: end; display: flex; flex-direction: column; align-items: center; }
+.cl-steer__arc { width: calc(var(--u) * 13); height: calc(var(--u) * 4); overflow: visible; fill: none; stroke-linecap: round; }
+.cl-steer__track { stroke: rgba(255, 255, 255, .16); stroke-width: 4; } .cl-steer__mid { stroke: rgba(255, 255, 255, .35); stroke-width: 2; }
+.cl-steer__val { stroke: var(--hero-accent); stroke-width: 4; }
+.cl-steer__dot { fill: var(--hero-accent); stroke: rgba(0, 0, 0, .5); stroke-width: 2; }
+.cl-steer__v { display: flex; align-items: center; gap: calc(var(--u) * .45); margin-top: calc(var(--u) * -1.5); }
+.cl-steer__v strong { font: 700 calc(var(--u) * 1.3)/1 var(--display); font-variant-numeric: tabular-nums; }
+.cl-wheel { display: inline-flex; color: var(--hero-accent); } .cl-wheel svg { width: 1.3em; height: 1.3em; }
+.cl-steer.is-off .cl-wheel, .cl-steer.is-off .cl-steer__dot, .cl-steer.is-off .cl-steer__val { opacity: .35; }
+
+// limite letto dalla telecamera dentro il tachimetro (GUI-101): la tacca sull'arco dice dove sta il limite sulla scala, il tratto oltre si colora
+// col margine (avviso o fuori); il cartello sta in alto nel quadrante con il segno della telecamera, sotto il prossimo cambio; il margine accanto a «km/h»
+.cl .cp-arc__over { fill: none; stroke-width: 16; stroke-linecap: butt; stroke: var(--hero-warn); transition: stroke .3s; }
+.cl .cp-arc__over[data-level="bad"] { stroke: var(--hero-bad); }
+.cl .cp-arc__lim { fill: none; stroke: var(--cl-ink); stroke-width: 4; stroke-linecap: round; filter: drop-shadow(0 0 2px rgba(0, 0, 0, .9)); }
+.cl .cp-arc__lim[data-level="doubt"] { stroke: var(--cl-dim); stroke-dasharray: 3 4; }
+.cl-limit { position: absolute; left: 50%; top: 9.5%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 1cqw; text-shadow: none; }
+.cl-limit[hidden] { display: none; }
+.cl-limit__disc { position: relative; display: inline-flex; }
+.cl-limit .sl-sign { --sl: max(28px, 12.5cqw);   // numero ≥ 11 px (0,4 × il cartello)
+   box-shadow: 0 2px 10px rgba(0, 0, 0, .55); transition: opacity .3s; }
+.cl-limit[data-level="doubt"] .sl-sign { opacity: .55; }
+.cl-limit__cam { position: absolute; right: -16%; bottom: -10%; display: grid; place-items: center; width: 44%; aspect-ratio: 1; border-radius: 50%;
+  background: #0a0f12; color: var(--cl-dim); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .16); }
+.cl-limit__cam svg { width: 62%; height: 62%; }
+.cl-limit .sl-chip__n { padding: 0; background: none; font-size: max(11px, 4.2cqw); font-weight: 600; color: var(--cl-dim); }
+.cl-dial__urow { display: flex; align-items: center; gap: 1.8cqw; margin-top: 1.6cqw; }
+.cl-dial__urow .cl-dial__u { margin-top: 0; }
+.cl-dial__urow .sl-chip__m { font: 700 max(11px, 4.6cqw)/1.15 var(--display); padding: .5cqw 1.8cqw; text-shadow: none; }
+.cl-dial__urow .sl-chip__m[data-level="warn"] { background: var(--hero-warn); }
+.cl-dial__urow .sl-chip__m[data-level="bad"] { background: var(--hero-bad); }
+@container dial (max-width: 240px) { .cl-limit .sl-chip__n { display: none; } } // quadrante piccolo: il prossimo cambio resta nella scheda «Limiti»
+
+// vento (GUI-101): nella riga di stato accanto allo schermo intero, stesso vetro; la freccia gira col vento rispetto al muso dell'auto
+.cl-wind { display: inline-flex; align-items: center; gap: calc(var(--u) * .4); height: calc(var(--u) * 2.4); padding: 0 calc(var(--u) * .9) 0 calc(var(--u) * .6);
+  border-radius: 999px; background: var(--cl-glass); border: 1px solid var(--cl-line); font-size: var(--cl-lbl); line-height: 1; color: var(--cl-dim);
+  white-space: nowrap; text-shadow: none; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.cl-wind[hidden] { display: none; }
+.cl-wind strong { font-weight: 650; color: var(--cl-ink); font-variant-numeric: tabular-nums; }
+.cl-wind__ic { flex: none; width: calc(var(--u) * 1.5); height: calc(var(--u) * 1.5); fill: none; stroke: var(--hero-accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform .8s var(--ease); }
+.cl-wind__ic[data-k="calm"] { stroke: var(--cl-dim); stroke-width: 2; }
+.cl-wind__w:empty { display: none; }
+.cl-wind.is-strong .cl-wind__ic { stroke: var(--hero-warn); } .cl-wind.is-strong strong { color: var(--hero-warn); }
+@media (prefers-reduced-motion: reduce) { .cl-wind__ic { transition: none; } }
+// marcia consigliata accanto alla marcia: freccia e numero più piccoli, nel colore dell'avviso
+.cl-gear__row { display: flex; align-items: baseline; gap: 1.6cqw; }
+.cl-gear__adv { display: inline-flex; align-items: center; gap: .6cqw; padding: .4cqw 1.8cqw; border-radius: 99px; font: 800 max(12px, 6cqw)/1 var(--display);
+  color: var(--hero-warn); background: color-mix(in srgb, var(--hero-warn) 16%, transparent); font-variant-numeric: tabular-nums; }
+.cl-gear__adv[hidden] { display: none; }
+.cl-gear__ic { display: inline-flex; } .cl-gear__ic svg { width: max(11px, 5cqw); height: max(11px, 5cqw); }
+
+// messaggio al centro (viaggio senza dati, errore)
+.cl-msg { grid-area: 2 / 1 / -1 / -1; place-self: center; z-index: 3; pointer-events: auto !important; max-width: min(36ch, 90%); padding: calc(var(--u) * 1.2) calc(var(--u) * 1.6);
+  display: flex; flex-direction: column; align-items: center; gap: var(--u); text-align: center; font-size: max(12px, calc(var(--u) * 1.05)); line-height: 1.4;
+  border-radius: var(--r-m); background: rgba(4, 8, 11, .82); border: 1px solid var(--cl-line); text-shadow: none; }
+.cl-msg[hidden] { display: none; }
+.cl-msg p { margin: 0; }
+
+// ---- mappa a fascia: entra nella scena sfumando ----------------------------------------------------------------------------------------------
+.cl-map { grid-area: map; position: relative; z-index: 1; min-height: clamp(170px, 20cqw, 260px); margin-top: calc(-1 * var(--cl-fade)); overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 var(--cl-fade)); mask-image: linear-gradient(180deg, transparent 0, #000 var(--cl-fade)); }
+// vista 3D (GUI-079): la mappa è un quadrato grande centrato sull'auto (che «Segui» tiene al centro), girato nel senso di marcia e inclinato;
+// l'auto resta in basso al centro della fascia. Si guarda e basta: niente trascinamento né zoom (si torna in 2D per quello).
+.cl-map[data-view="3d"] { perspective: 640px; perspective-origin: 50% 30%; }
+.cl .cl-map[data-view="3d"] > * { position: absolute; --cl-s: max(170cqw, 940px); width: var(--cl-s); height: var(--cl-s); left: calc(50% - var(--cl-s) / 2); top: calc(70% - var(--cl-s) / 2);
+  transform-origin: 50% 50%; transform: rotateX(56deg) rotateZ(var(--cl-hd, 0deg)); pointer-events: none; }
+.cl-map[data-view="3d"] .leaflet-control-container { display: none; }
+// la mappa occupa tutta la fascia, qualunque sia la sua altezza
+.cl-map > .map-wrap, .cl-map > .map { position: absolute; inset: 0; margin: 0; border-radius: 0; }
+.cl-map > .map-wrap { height: auto; }
+.cl-map .map { flex: 1; width: 100%; height: 100%; min-height: 0; border-radius: 0; }
+// lo zoom sta nel gruppo dei controlli del cockpit; l'attribuzione resta, piccola e senza fondo
+.cl .cl-map .leaflet-control-zoom { display: none; }
+.cl .cl-map .leaflet-control-attribution { font-size: 10px; line-height: 1.5; padding: 0 6px; background: rgba(0, 0, 0, .35) !important; color: var(--cl-faint) !important; border-radius: 6px 0 0 0; }
+.cl .cl-map .leaflet-control-attribution a { color: var(--cl-dim) !important; }
+// stili: «a tema» = scura e tinta col colore della scena; «minimale» = strade tenui sul fondo del pannello; «classica» = come le altre mappe.
+// Cambia solo il fondo (le tile): percorso, colori della velocità e segni restano quelli di sempre. La specificità supera il filtro del tema scuro.
+.cl .cl-map[data-map="theme"] .leaflet-container, .cl .cl-map[data-map="minimal"] .leaflet-container { background: transparent; }
+.cl .cl-map[data-map="theme"] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) grayscale(1) brightness(.78) contrast(1.08) sepia(.55) hue-rotate(var(--cl-map-hue)) saturate(1.5); }
+.cl .cl-map[data-map="minimal"] .leaflet-tile-pane { filter: invert(1) grayscale(1) brightness(.8) contrast(1.4); opacity: .38; }
+
+// ---- controlli: un solo stile per il gruppo della mappa e lo schermo intero ------------------------------------------------------------------
+.cl-tool { display: inline-grid; place-items: center; flex: none; width: 34px; height: 34px; padding: 0; border-radius: 10px; border: 1px solid transparent;
+  background: transparent; color: var(--cl-ink); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.cl-tool[hidden] { display: none; }
+.cl-tool svg { width: 17px; height: 17px; }
+.cl-tool__3d { font: 800 .78rem/1 var(--display); letter-spacing: .02em; }
+.cl-tool[aria-pressed="true"], .cl-tool[aria-expanded="true"] { color: var(--hero-accent); background: color-mix(in srgb, var(--hero-accent) 16%, transparent); }
+@media (hover: hover) { .cl-tool:hover { background: rgba(255, 255, 255, .1); } }
+.cl-tool:focus-visible, .cl-ms__opt:focus-visible { outline: 2px solid var(--hero-accent); outline-offset: 2px; }
+.cl-fs { background: var(--cl-glass); border-color: var(--cl-line); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+@media (pointer: coarse) { .cl-tool { width: 44px; height: 44px; border-radius: 12px; } }
+
+.cl-tools { grid-area: map; z-index: 4; align-self: end; justify-self: start; position: relative; margin: 0 0 var(--u) var(--u); }
+.cl-tools__row { display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 13px; background: var(--cl-glass); border: 1px solid var(--cl-line);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.cl-tools__zoom { display: flex; gap: 2px; margin-left: 2px; padding-left: 4px; border-left: 1px solid var(--cl-line); }
+.cl-tools__zoom[hidden] { display: none; }
+.cl-ms__panel { position: absolute; left: 0; bottom: calc(100% + 8px); width: min(300px, calc(100cqw - 20px)); padding: 10px; display: flex; flex-direction: column; gap: 6px;
+  border-radius: var(--r-l); background: rgba(10, 14, 18, .94); border: 1px solid var(--cl-line); box-shadow: 0 20px 50px -18px #000; }
+.cl-ms__panel[hidden] { display: none; }
+.cl-ms__head { display: flex; align-items: center; justify-content: space-between; padding: 0 0 2px 6px; font: 650 .9rem var(--display); }
+.cl-ms__head .icon-btn { color: inherit; }
+.cl-ms__opt { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 10px; border-radius: var(--r-m); border: 1px solid var(--cl-line);
+  background: rgba(255, 255, 255, .04); color: var(--cl-ink); text-align: left; cursor: pointer; }
+.cl-ms__opt[aria-pressed="true"] { border-color: var(--hero-accent); background: color-mix(in srgb, var(--hero-accent) 14%, transparent); }
+@media (hover: hover) { .cl-ms__opt:hover { border-color: rgba(255, 255, 255, .24); } }
+.cl-ms__txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.cl-ms__txt strong { font-size: .88rem; font-weight: 650; } .cl-ms__txt small { font-size: .74rem; color: var(--cl-dim); }
+// anteprime: un pezzo di mappa disegnato in CSS (fondo, una strada, il percorso)
+.cl-ms__sw { position: relative; flex: none; width: 52px; height: 38px; border-radius: 10px; overflow: hidden; border: 1px solid var(--cl-line); }
+.cl-ms__sw i { position: absolute; left: -10%; right: -10%; top: 55%; height: 5px; transform: rotate(-14deg); }
+.cl-ms__sw b { position: absolute; left: 20%; top: -10%; bottom: -10%; width: 4px; border-radius: 2px; transform: rotate(28deg); background: var(--hero-accent); box-shadow: 0 0 6px var(--hero-accent); }
+.cl-ms__sw[data-style="theme"] { background: color-mix(in srgb, var(--scene-glow-a) 22%, #0d1216); } .cl-ms__sw[data-style="theme"] i { background: rgba(255, 255, 255, .22); }
+.cl-ms__sw[data-style="minimal"] { background: #05080b; } .cl-ms__sw[data-style="minimal"] i { height: 2px; background: rgba(255, 255, 255, .2); }
+.cl-ms__sw[data-style="classic"] { background: linear-gradient(135deg, #f2efe9 55%, #add19e 55%); } .cl-ms__sw[data-style="classic"] i { background: #fff; box-shadow: 0 0 0 1px #cfc8bc; }
+
+// ---- comandi del replay: bordo inferiore del quadro, solo a schermo intero (nella pagina sono nella scheda «Comandi», GUI-079) ----------------------
+.cl-transport { grid-area: tr; display: flex; align-items: center; gap: var(--u); padding: calc(var(--u) * .6) var(--cl-pad) var(--u); }
+.cl-transport[hidden] { display: none; }
+.cl-card .cl-transport { display: none; }
+.cl-transport__t { font: 600 calc(var(--u) * 1.15)/1 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--cl-ink); } .cl-transport__t span { color: var(--cl-faint); }
+.cl-transport .rp-ribbon { flex: 1; min-width: 0; height: 48px; }
+.cl .cl-rate { flex: none; min-height: 40px; min-width: 52px; justify-content: center; font-variant-numeric: tabular-nums; font-weight: 700;
+  background: var(--cl-glass); border: 1px solid var(--cl-line); color: var(--cl-ink); }
+
+// ---- scheda di media larghezza: strumenti più vicini
+@container cl (max-width: 760px) {
+  .cl-top { grid-template-columns: minmax(0, 1fr) auto minmax(0, .7fr) auto minmax(0, 1fr); }
+}
+// ---- telefono o scheda stretta: riga di stato, i due strumenti, la spia, poi l'auto con i pedali ai lati e il volante sotto
+@container cl (max-width: 560px) {
+  .cl { --cl-fade: 48px; --cl-pad: 10px; }
+  .cl-top { min-height: 0; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto; grid-template-rows: auto auto auto minmax(200px, 1fr) auto;
+    grid-template-areas: "bar bar bar bar" "speed speed rpm rpm" "lane lane lane lane" "brake . . gas" "steer steer steer steer"; column-gap: 6px; row-gap: 6px; }
+  .cl-lane { grid-area: lane; }
+  // sul telefono la scena scende meno nella dissolvenza: l'auto resta sopra il volante
+  .cl-view { grid-area: 3 / 1 / -1 / -1; margin-top: -6px; margin-bottom: calc(-.5 * var(--cl-fade)); }
+  .cl-view::before, .cl-view::after { width: 22%; }
+  .cl-view__3d { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 36px, #000 calc(100% - var(--cl-fade)), transparent); mask-image: linear-gradient(180deg, transparent 0, #000 36px, #000 calc(100% - var(--cl-fade)), transparent); }
+  .cl-dial { max-width: 200px; }
+  .cl-pedal { min-width: 44px; } .cl-pedal__bar { height: 110px; }
+  .cl-pedal .cl-long { display: none; } .cl-pedal .cl-short { display: inline; }
+  .cl-map { min-height: clamp(150px, 46cqw, 220px); }
+  .cl-wind__u, .cl-wind__w { display: none; }
+  .cl-transport { gap: 8px; } .cl-transport .rp-ribbon { height: 40px; }
+}
+
+// ---- schermo intero: il pannello occupa tutto lo schermo, sopra barre e dock; i controlli spariscono quando non servono
+.cl-full { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; background: #000; color: #eef4f7;
+  // zone sicure in variabili: le prove nel browser (che le dà a 0) le simulano
+  --cl-sa-t: env(safe-area-inset-top, 0px); --cl-sa-r: env(safe-area-inset-right, 0px); --cl-sa-b: env(safe-area-inset-bottom, 0px); --cl-sa-l: env(safe-area-inset-left, 0px);
+  padding: var(--cl-sa-t) var(--cl-sa-r) var(--cl-sa-b) var(--cl-sa-l); }
+.cl-full .cl { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr) auto auto; border-radius: 0; }
+.cl-full .cl::after { display: none; }
+.cl-full .cl-top { min-height: 0; } .cl-full .cl-dial { max-width: calc(var(--u) * 26); }
+.cl-full .cl-map { min-height: clamp(140px, 28cqh, 320px); }
+.cl-full :is(.cl-tools, .cl-fs, .cl-transport) { transition: opacity .4s var(--ease); }
+.cl-full.is-idle { cursor: none; }
+.cl-full.is-idle :is(.cl-tools, .cl-fs, .cl-transport) { opacity: 0; pointer-events: none; }
+@container cl (max-width: 560px) { .cl-full .cl-dial { max-width: 200px; } }
+// ---- telefono in orizzontale a schermo intero (GUI-102): l'altezza è poca, la larghezza tanta. Strumenti ai lati alti quanto lo schermo, in mezzo
+// ---- posizioni scelte dall'utente nel playground (GUI-103): ogni elemento è nel suo punto, in % dello schermo (angolo in alto a sinistra, larghezza);
+// la scena e la mappa vanno da bordo a bordo, testi e comandi stanno dentro le zone sicure. Il pannello a schermo intero è lo schermo.
+@media (orientation: landscape) and (max-height: 520px) {
+  .cl-full { padding: 0; }
+  .cl-full .cl {
+    --cl-fade: 40px;
+    display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "." "tr"; padding: 0;
+  }
+  .cl-full .cl-top, .cl-full .cl-bar, .cl-full .cl-bar__end { display: contents; } // i pezzi entrano nel quadro e si posano ognuno al suo posto
+  .cl-full .cl-top > :not(.cl-view), .cl-full .cl-bar > *, .cl-full .cl-bar__end > *, .cl-full .cl-map, .cl-full .cl-tools { position: absolute; margin: 0; }
+  // scena: dalla cima fino a dove entra la mappa (l'auto sta a metà strada fra le due righe)
+  .cl-full .cl-view { position: absolute; left: 0; right: 0; top: 0; height: calc(51% + var(--cl-fade)); margin: 0; }
+  .cl-full .cl-view::before, .cl-full .cl-view::after { width: 30%; }
+  // l'auto sta scelta a x 43,5 % · y 38 % (10,7 × 22 %): la scena scende e va un poco a sinistra, con la cima che sfuma
+  .cl-full .cl-view__3d { transform: translate(-1.15%, 13.9%); -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 36px, #000 calc(100% - var(--cl-fade)), transparent); mask-image: linear-gradient(180deg, transparent 0, #000 36px, #000 calc(100% - var(--cl-fade)), transparent); }
+  // righe di stato
+  .cl-full .cl-status { left: max(var(--cl-sa-l), 12px); top: 4.4%; }
+  .cl-full .cl-lane { left: 48.95%; transform: translateX(-50%); min-width: 20.5%; top: 4.4%; justify-content: center; max-width: none; grid-column: auto; } // centrata sul punto scelto; se il testo è più lungo si allarga
+  .cl-full .cl-wind { left: 81%; top: 4%; }
+  .cl-full .cl-wind__w { display: none; }
+  .cl-full .cl-fs { left: 87%; top: 82%; }
+  // strumenti: centrati sul riquadro scelto (la scatola ha le proporzioni 300 × 250)
+  .cl-full .cl-dial { max-width: none; width: 20.8%; top: 32%; transform: translateY(-50%); }
+  .cl-full .cl-dial--speed { left: 14%; } .cl-full .cl-dial--rpm { left: 65%; }
+  .cl-full .cl-pedal { width: 4%; min-width: 44px; top: 32%; transform: translateY(-50%); } .cl-full .cl-pedal__bar { height: min(calc(var(--u) * 11), 34cqh); }
+  .cl-full .cl-pedal--brake { left: 86%; } .cl-full .cl-pedal--gas { left: 10%; }
+  .cl-full .cl-pedal .cl-long { display: none; } .cl-full .cl-pedal .cl-short { display: inline; }
+  .cl-full .cl-steer { left: 43.5%; width: 11%; top: 54%; z-index: 3; } .cl-full .cl-steer__arc { width: 100%; height: auto; }
+  .cl-full .cl-msg { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); }
+  // mappa da bordo a bordo, come nel Replay: entra dalla strada sfumando e passa sotto gli strumenti
+  // la mappa chiara («Classica») si spegne sotto gli strumenti, le scure restano intere; maschera e non velo: in 3D la mappa inclinata passerebbe davanti al velo
+  .cl-full .cl-map { left: 0; right: 0; top: 51%; height: 44%; min-height: 0; }
+  .cl-full .cl-map[data-map="classic"] {
+    --cl-side: linear-gradient(90deg, rgba(0, 0, 0, .14), rgba(0, 0, 0, .22) 27%, #000 37%, #000 63%, rgba(0, 0, 0, .22) 73%, rgba(0, 0, 0, .14));
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 var(--cl-fade)), var(--cl-side); mask-image: linear-gradient(180deg, transparent 0, #000 var(--cl-fade)), var(--cl-side);
+    -webkit-mask-composite: source-in; mask-composite: intersect; }
+  // comandi della mappa in basso a sinistra, sotto il tachimetro; spariscono con gli altri
+  .cl-full .cl-tools { left: max(var(--cl-sa-l), 12px); top: 82%; z-index: 4; }
+  .cl-full .cl-transport { position: relative; z-index: 2; padding: 6px max(var(--cl-sa-r), 12px) 0 max(var(--cl-sa-l), 12px); }
+}
+// ---- telefono in verticale a schermo intero: vento e uscita nel punto scelto (in % dello schermo; le zone sicure stanno nel padding di .cl-full)
+@media (orientation: portrait) and (max-width: 560px) {
+  .cl-full .cl-bar { position: static; } // senza questo il riferimento sarebbe la riga di stato e non lo schermo
+  .cl-full .cl-wind { position: absolute; z-index: 3; left: calc(.81 * (100cqw + var(--cl-sa-l) + var(--cl-sa-r)) - var(--cl-sa-l)); top: calc(.10 * (100cqh + var(--cl-sa-t) + var(--cl-sa-b)) - var(--cl-sa-t)); }
+  .cl-full .cl-fs { position: absolute; z-index: 5; left: calc(.84 * (100cqw + var(--cl-sa-l) + var(--cl-sa-r)) - var(--cl-sa-l)); top: calc(.89 * (100cqh + var(--cl-sa-t) + var(--cl-sa-b)) - var(--cl-sa-t)); }
+}
+html.cl-locked, html.cl-locked body { overflow: hidden; }

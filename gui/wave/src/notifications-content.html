@@ -1,0 +1,47 @@
+<section id="notif-channel-panel" class="m-card notif-panel" aria-labelledby="notif-channel-title">
+  <div class="m-card__header panel-heading"><h2 id="notif-channel-title"><i class="fa-solid fa-bell" aria-hidden="true"></i> Telegram</h2></div>
+  <p id="channel-status" class="subtle notif-intro">Caricamento…</p>
+  <div class="notif-form__actions"><button id="channel-test" class="m-btn m-btn--ghost" type="button" disabled>Invia messaggio di prova</button></div>
+  <p id="channel-message" class="notif-message" role="status" hidden></p>
+</section>
+<section id="notif-push-panel" class="m-card notif-panel" aria-labelledby="notif-push-title">
+  <div class="m-card__header panel-heading"><h2 id="notif-push-title"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> Notifiche sul telefono</h2></div>
+  <p class="subtle notif-intro">Le notifiche push arrivano anche a webapp chiusa. Su iPhone: apri il sito in Safari, Condividi → «Aggiungi alla schermata Home», poi dall'icona WAVE vai in Altro → Notifiche sul telefono. Per ogni evento qui sotto scegli «Telefono».</p>
+  <p id="push-site-status" class="notif-intro" role="status">Controllo…</p>
+  <div class="notif-form__actions"><button id="push-site-toggle" class="m-btn m-btn--primary" type="button" hidden>Attiva su questo dispositivo</button>
+    <button id="push-site-test" class="m-btn m-btn--ghost" type="button" disabled>Invia una prova</button></div>
+  <ul id="push-site-devices" class="notif-rules" aria-label="Dispositivi che ricevono le notifiche"></ul>
+  <p id="push-site-empty" class="empty-state" hidden>Nessun telefono iscritto.</p>
+</section>
+<section id="notif-system-panel" class="m-card notif-panel" aria-labelledby="notif-system-title">
+  <div class="m-card__header panel-heading"><h2 id="notif-system-title"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Eventi automatici</h2></div>
+  <p class="subtle notif-intro">Avvisi che non dipendono da un valore: viaggio, parcheggio, problemi di ESP, MQTT e backend. Per ognuno scegli se è attivo, se compare sul sito e se arriva su Telegram o sul telefono.</p>
+  <ul id="system-list" class="notif-rules" aria-label="Eventi automatici"></ul>
+</section>
+<section id="notif-rules-panel" class="m-card notif-panel" aria-labelledby="notif-rules-title">
+  <div class="m-card__header panel-heading"><h2 id="notif-rules-title"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Regole di notifica</h2></div>
+  <p class="subtle notif-intro">Scegli il valore da controllare, la condizione e la soglia. La notifica compare sul sito (toast e campanella) quando la condizione diventa vera, anche con il browser chiuso: resta nella cronologia fino a quando la leggi. Valori mancanti, scaduti o non validi non generano notifiche.</p>
+  <form id="rule-form" class="notif-form" novalidate>
+    <label class="notif-field notif-field--wide"><span>Valore da controllare</span><select id="rule-metric" class="form-select" required></select><small id="rule-hint" class="subtle"></small></label>
+    <label class="notif-field"><span>Condizione</span><select id="rule-operator" class="form-select"></select></label>
+    <label class="notif-field"><span>Soglia <b id="rule-unit" class="notif-unit"></b></span><input id="rule-threshold" class="form-control" type="number" step="any" inputmode="decimal" required></label>
+    <label class="notif-field"><span>Importanza</span><select id="rule-severity" class="form-select"></select></label>
+    <label class="notif-field"><span>Dispositivo</span><select id="rule-device" class="form-select"><option value="">Tutti i dispositivi</option></select></label>
+    <label class="notif-field"><span>Ripetizione</span><select id="rule-cooldown" class="form-select">
+      <option value="0">Una sola volta per superamento</option><option value="60">Ogni minuto finché persiste</option><option value="300">Ogni 5 minuti finché persiste</option>
+      <option value="900">Ogni 15 minuti finché persiste</option><option value="3600">Ogni ora finché persiste</option></select></label>
+    <label class="notif-field notif-field--wide"><span>Nome (facoltativo)</span><input id="rule-name" class="form-control" type="text" maxlength="60" placeholder="Es. Modulo SIM troppo caldo"></label>
+    <label class="notif-field notif-field--wide notif-check"><input id="rule-telegram" class="notif-checkbox" type="checkbox"><span>Invia anche su Telegram</span></label>
+    <label class="notif-field notif-field--wide notif-check"><input id="rule-push" class="notif-checkbox" type="checkbox"><span>Invia anche sul telefono</span></label>
+    <div class="notif-form__actions"><button id="rule-submit" class="m-btn m-btn--primary" type="submit"><i class="fa-solid fa-plus" aria-hidden="true"></i> Aggiungi regola</button></div>
+  </form>
+  <p id="rule-message" class="notif-message" role="status" hidden></p>
+  <ul id="rule-list" class="notif-rules" aria-label="Regole configurate"></ul>
+  <p id="rule-empty" class="empty-state" hidden>Nessuna regola: non riceverai notifiche finché non ne aggiungi una.</p>
+</section>
+<section id="notif-history-panel" class="m-card notif-panel" aria-labelledby="notif-history-title">
+  <div class="m-card__header panel-heading"><h2 id="notif-history-title"><i class="fa-solid fa-bell" aria-hidden="true"></i> Cronologia <span id="notif-unread" class="m-badge tag" hidden></span></h2>
+    <button id="notif-read-all" class="m-btn m-btn--ghost" type="button"><i class="fa-solid fa-check-double" aria-hidden="true"></i> Segna tutte come lette</button></div>
+  <ul id="notif-list" data-skeleton-rows="4" class="notif-history" aria-label="Notifiche ricevute"></ul>
+  <p id="notif-empty" class="empty-state" hidden>Nessuna notifica ricevuta.</p>
+</section>

@@ -1,0 +1,200 @@
+//- Webapp per il telefono (WI-145, ADR-0130): una pagina sola, schermate a tab, installabile (manifest + service worker).
+doctype html
+html(lang='it')
+  head
+    meta(charset='utf-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover')
+    meta(name='theme-color' content='#0f6b78')
+    meta(name='apple-mobile-web-app-capable' content='yes')
+    meta(name='mobile-web-app-capable' content='yes')
+    meta(name='apple-mobile-web-app-status-bar-style' content='black-translucent')
+    meta(name='apple-mobile-web-app-title' content='WAVE')
+    meta(name='format-detection' content='telephone=no')
+    title WAVE
+    link(rel='manifest' href='/manifest.webmanifest' crossorigin='use-credentials')
+    link(rel='apple-touch-icon' href='/gui/app/icon-180.png')
+    link(rel='icon' type='image/png' href='/gui/app/icon-192.png')
+    script(src='/gui/js/theme.js')
+    each href in ['/gui/css/font-face.css', '/gui/vendor/fontawesome-7.3.1/css/all.min.css', '/gui/css/webapp.css']
+      link(rel='stylesheet' href=href)
+    each src in ['/live-model.js', '/gui/js/costs-model.js', '/gui/js/pet.js', '/gui/js/push-client.js', '/gui/js/webapp-model.js', '/gui/js/car208.js', '/gui/js/webapp.js']
+      script(defer src=src)
+  body.wapp
+    p#wapp-offline.wapp-offline(role='status' hidden)
+      i.fa-solid.fa-cloud-arrow-down(aria-hidden='true')
+      span#wapp-offline-text Sei offline: questi sono gli ultimi dati salvati
+    div#wapp-pull.wapp-pull(aria-hidden='true')
+      i.fa-solid.fa-arrow-rotate-right
+    main#wapp-main.wapp-main
+      //- ---------------------------------------------------------------- Auto
+      section#scr-auto.wapp-screen(data-screen='auto' aria-labelledby='auto-title')
+        div#auto-hero.wapp-hero(data-level='ok')
+          div.wapp-hero__top
+            span#auto-title.wapp-hero__name Peugeot 208 GT
+            a#auto-bell.wapp-icon-btn(href='#notifiche' aria-label='Notifiche')
+              i.fa-solid.fa-bell(aria-hidden='true')
+              span#auto-bell-badge.wapp-badge(hidden)
+          h1#auto-word.wapp-hero__word Controllo…
+          div#auto-car.wapp-hero__car(role='img' aria-label='Peugeot 208 GT grigio metallizzato')
+          p#auto-line.wapp-hero__line
+        div#auto-tiles.wapp-tiles
+        h2.wapp-section-title Ultimo viaggio
+        div#auto-last.wapp-list
+        button#home-add.wapp-btn.wapp-btn--ghost(type='button' aria-haspopup='dialog' aria-controls='wapp-sheet')
+          i.fa-solid.fa-plus(aria-hidden='true')
+          |  Aggiungi altre card
+      //- ---------------------------------------------------------------- Live
+      section#scr-live.wapp-screen(data-screen='live' aria-labelledby='live-title' hidden)
+        header.wapp-head
+          h1#live-title Live
+          p#live-status.wapp-head__sub.wapp-live-status
+            span.wapp-live-dot(aria-hidden='true')
+            span#live-status-text In collegamento…
+        div.wapp-card.wapp-gauge
+          div.wapp-gauge__speed
+            strong#live-speed —
+            span km/h
+          div.wapp-gauge__side
+            span.wapp-gauge__label Marcia
+            strong#live-gear —
+            span#live-advice.wapp-gauge__advice(hidden)
+          div.wapp-rpm(aria-hidden='true')
+            span#live-rpm-bar.wapp-rpm__bar
+          p#live-rpm.wapp-gauge__rpm — giri/min
+        dl#live-stats.wapp-stats
+        div#live-map.wapp-map.wapp-map--live(hidden)
+        div.wapp-card
+          h2.wapp-card__title
+            i.fa-solid.fa-route(aria-hidden='true')
+            |  Viaggio in corso
+          p#live-trip-title.wapp-live-trip
+          dl#live-trip.wapp-stats.wapp-stats--compact
+          p#live-cabin.wapp-note
+        p#live-empty.wapp-empty(hidden) L'auto non ha ancora inviato dati.
+      //- ---------------------------------------------------------------- Viaggi
+      section#scr-viaggi.wapp-screen(data-screen='viaggi' aria-labelledby='viaggi-title' hidden)
+        header.wapp-head
+          h1#viaggi-title Viaggi
+        div#viaggi-list
+        button#viaggi-more.wapp-btn.wapp-btn--ghost(type='button' hidden) Mostra viaggi più vecchi
+        p#viaggi-empty.wapp-empty(hidden) Nessun viaggio negli ultimi mesi.
+      //- ---------------------------------------------------------------- Viaggio
+      section#scr-viaggio.wapp-screen(data-screen='viaggio' aria-labelledby='viaggio-title' hidden)
+        header.wapp-head.wapp-head--back
+          a.wapp-back(href='#viaggi')
+            i.fa-solid.fa-chevron-left(aria-hidden='true')
+            |  Viaggi
+          h1#viaggio-title Viaggio
+          p#viaggio-when.wapp-head__sub
+        div#viaggio-map.wapp-map(hidden)
+        div#viaggio-route.wapp-route
+        dl#viaggio-stats.wapp-stats
+        div#viaggio-ai.wapp-card(hidden)
+        div.wapp-card
+          h2.wapp-card__title Com'è stata la guida?
+          div#viaggio-style.wapp-segmented(role='group' aria-label='Giudizio sulla guida')
+          p#viaggio-style-note.wapp-note
+        a#viaggio-full.wapp-btn.wapp-btn--ghost(href='/trips') Apri nel sito completo
+      //- ---------------------------------------------------------------- Costi
+      section#scr-costi.wapp-screen(data-screen='costi' aria-labelledby='costi-title' hidden)
+        header.wapp-head
+          h1#costi-title Costi
+          p#costi-sub.wapp-head__sub
+        div.wapp-card.wapp-forecast
+          span#costi-eyebrow.wapp-card__eyebrow Previsione a fine mese
+          strong#costi-value.wapp-forecast__value —
+          span#costi-range.wapp-forecast__range
+          div#costi-progress-box.wapp-progress(aria-hidden='true')
+            span#costi-progress.wapp-progress__bar
+          svg#costi-chart.wapp-spark(viewBox='0 0 320 110' preserveAspectRatio='none' role='img' aria-label='Spesa reale e prevista del mese')
+          p#costi-legend.wapp-legend
+            span.wapp-legend__actual Speso finora
+            span.wapp-legend__projected Previsto
+          dl#costi-kpis.wapp-stats.wapp-stats--compact
+          p#costi-note.wapp-note
+        h2.wapp-section-title Rifornimenti
+        div#costi-refuels.wapp-list
+        p#costi-refuels-empty.wapp-empty(hidden) Nessun rifornimento negli ultimi due mesi.
+      //- ---------------------------------------------------------------- Assistente
+      section#scr-assistente.wapp-screen.wapp-screen--chat(data-screen='assistente' aria-labelledby='chat-title' hidden)
+        header.wapp-head.wapp-head--back
+          a#chat-back.wapp-back(href='#auto')
+            i.fa-solid.fa-chevron-left(aria-hidden='true')
+            |  Indietro
+          h1#chat-title Assistente
+          p#chat-context.wapp-head__sub
+        ol#chat-log.wapp-chat(aria-live='polite')
+        div#chat-chips.wapp-chips(role='group' aria-label='Domande suggerite')
+        form#chat-form.wapp-chat-form(autocomplete='off')
+          input#chat-input(type='text' maxlength='300' enterkeyhint='send' placeholder='Chiedi qualcosa sui tuoi dati' aria-label='Domanda')
+          button#chat-send(type='submit' aria-label='Invia')
+            i.fa-solid.fa-arrow-up(aria-hidden='true')
+      //- ---------------------------------------------------------------- Altro
+      section#scr-altro.wapp-screen(data-screen='altro' aria-labelledby='altro-title' hidden)
+        header.wapp-head
+          h1#altro-title Altro
+        div.wapp-card
+          h2.wapp-card__title
+            i.fa-solid.fa-bell(aria-hidden='true')
+            |  Notifiche sul telefono
+          p#push-status.wapp-note
+          div.wapp-row-buttons
+            button#push-toggle.wapp-btn(type='button') Attiva le notifiche
+            button#push-test.wapp-btn.wapp-btn--ghost(type='button' hidden) Invia una prova
+          div#push-events
+            h3.wapp-subtitle Cosa ricevere sul telefono
+            ul#push-event-list.wapp-switches
+        div.wapp-group
+          a.wapp-row(href='#notifiche')
+            i.fa-solid.fa-inbox(aria-hidden='true')
+            span Notifiche ricevute
+            span#altro-unread.wapp-badge(hidden)
+            i.fa-solid.fa-chevron-right.wapp-row__go(aria-hidden='true')
+        div.wapp-card
+          h2.wapp-card__title
+            i.fa-solid.fa-wrench(aria-hidden='true')
+            |  Manutenzione
+          ul#altro-maint.wapp-list.wapp-list--plain
+        div.wapp-card
+          h2.wapp-card__title
+            i.fa-solid.fa-circle-half-stroke(aria-hidden='true')
+            |  Aspetto
+          div#theme-choice.wapp-segmented(role='radiogroup' aria-label='Tema')
+            button(type='button' data-theme-mode='auto') Automatico
+            button(type='button' data-theme-mode='light') Chiaro
+            button(type='button' data-theme-mode='dark') Scuro
+          p.wapp-note Automatico: scuro dalle 19 alle 7.
+        div.wapp-group
+          a.wapp-row(href='/?desktop=1')
+            i.fa-solid.fa-display(aria-hidden='true')
+            span Sito completo
+            i.fa-solid.fa-chevron-right.wapp-row__go(aria-hidden='true')
+        p#altro-version.wapp-version
+      //- ---------------------------------------------------------------- Notifiche
+      section#scr-notifiche.wapp-screen(data-screen='notifiche' aria-labelledby='notifiche-title' hidden)
+        header.wapp-head.wapp-head--back
+          a.wapp-back(href='#altro')
+            i.fa-solid.fa-chevron-left(aria-hidden='true')
+            |  Altro
+          h1#notifiche-title Notifiche
+          button#notifiche-read.wapp-link(type='button') Segna tutte come lette
+        ul#notifiche-list.wapp-list
+        p#notifiche-empty.wapp-empty(hidden) Nessuna notifica.
+    div#wapp-sheet-backdrop.wapp-backdrop(hidden)
+    section#wapp-sheet.wapp-sheet(role='dialog' aria-modal='true' aria-labelledby='sheet-title' hidden)
+      div.wapp-sheet__grip(aria-hidden='true')
+      header.wapp-sheet__head
+        h2#sheet-title Card della home
+        button#sheet-close.wapp-link(type='button') Fatto
+      p.wapp-note Accendi le card che vuoi vedere nella home. Le tieni su questo telefono.
+      ul#sheet-list.wapp-switches
+      button#sheet-reset.wapp-btn.wapp-btn--ghost(type='button') Ripristina le card predefinite
+    a#wapp-pet.wapp-pet(href='#assistente' aria-label="Chiedi all'assistente")
+      i.fa-solid.fa-robot(aria-hidden='true')
+    nav#wapp-tabs.wapp-tabs(aria-label='Sezioni')
+      each tab in [['auto','fa-car-side','Auto'],['live','fa-gauge-high','Live'],['viaggi','fa-route','Viaggi'],['costi','fa-wallet','Costi'],['altro','fa-ellipsis','Altro']]
+        a.wapp-tab(href='#'+tab[0] data-tab=tab[0])
+          i(class='fa-solid '+tab[1] aria-hidden='true')
+          span= tab[2]
+          if tab[0] === 'altro'
+            span#tab-badge.wapp-badge.wapp-badge--dot(hidden)
